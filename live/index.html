@@ -1,0 +1,799 @@
+<!doctype html><html lang="en" data-app="app"><meta charset=utf-8><meta name="robots" content="noindex"><meta property="og:title" content="barber: book your chair"><meta property="og:description" content="Pick a barber or salon, a person and a time."><meta property="og:image" content="https://bcomerd.github.io/barber/og.jpg"><title>Barber</title>
+<meta name=viewport content="width=390"><meta name="theme-color" content="#0A130F">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Barber"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Noto+Sans+Arabic:wdth,wght@62.5..100,100..900&display=swap">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0A130F;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
+body{display:flex;justify-content:center}
+/* on a computer: a phone in the middle of the window */
+body.desk{align-items:center;background:#D9DED9}.desk #r{width:390px;height:844px;border-radius:52px;overflow:hidden;position:relative;transform:translateZ(0);outline:10px solid #0B0F0D;box-shadow:0 30px 70px rgba(7,17,13,.35)}
+button{transition:transform 160ms cubic-bezier(.23,1,.32,1);-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97)}
+button:focus-visible,.r:focus-visible+div{outline:2px solid #fff;outline-offset:3px}
+.r{-webkit-appearance:none;appearance:none;position:absolute;margin:0;opacity:0;cursor:ew-resize;touch-action:none;z-index:5}
+.r::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:120px}
+.r::-moz-range-thumb{width:44px;height:120px;border:0}
+[dir=rtl] .flip{transform:scaleX(-1)}
+[dir=rtl] *:not(.num){letter-spacing:0!important}
+[dir=rtl] .h62{font-size:50px!important}[dir=rtl] .h40{font-size:31px!important}
+[lang=kmr] .h62{font-size:54px!important}
+[dir=rtl] h1:not(.num),[dir=rtl] h2,[dir=rtl] .d{line-height:1.24!important}
+/* the row always stops on whole stories */
+.ads{scroll-snap-type:x mandatory}.ads>button{scroll-snap-align:start}
+@keyframes halo{to{transform:rotate(1turn)}}.halo{animation:halo 4s linear infinite}
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important}.halo{animation:none}}
+</style><body><template id=t><div style="{{ root }}" lang="{{ lang }}" dir="{{ dir }}">
+<div style="{{ photo }}">
+<div style="position: absolute; inset: 0">
+<div style="position: absolute; inset: 0; overflow: hidden"><img src="../img/c_m0.webp" alt="Portrait of a man, before and after a haircut" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; display: block; user-select: none"></div>
+<div style="{{ clip1 }}"><img src="../img/c_m1.webp" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; display: block; user-select: none"></div>
+<div style="{{ clip2 }}"><img src="../img/c_m2.webp" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; display: block; user-select: none"></div>
+<div style="{{ clip3 }}"><img src="../img/c_m3.webp" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; display: block; user-select: none"></div>
+</div>
+<div style="{{ herWipe }}">
+<div style="position: absolute; inset: 0; overflow: hidden"><img src="../img/c_w0.webp" alt="Portrait of a woman, before and after a new hairstyle" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; display: block; user-select: none"></div>
+<div style="{{ clip1 }}"><img src="../img/c_w1.webp" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; display: block; user-select: none"></div>
+<div style="{{ clip2 }}"><img src="../img/c_w2.webp" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; display: block; user-select: none"></div>
+<div style="{{ clip3 }}"><img src="../img/c_w3.webp" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; display: block; user-select: none"></div>
+</div>
+<div style="{{ blade }}" aria-hidden="true"></div>
+</div>
+<div style="{{ sc0 }}" aria-hidden="true"><img src="{{ row0.src }}" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; object-fit: cover; display: block"></div>
+<div style="{{ sc1 }}" aria-hidden="true"><img src="{{ row1.src }}" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; object-fit: cover; display: block"></div>
+<div style="{{ sc2 }}" aria-hidden="true"><img src="{{ row2.src }}" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; object-fit: cover; display: block"></div>
+<div style="{{ sc3 }}" aria-hidden="true"><img src="{{ row3.src }}" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; object-fit: cover; display: block"></div>
+<div style="{{ sc4 }}" aria-hidden="true"><img src="{{ row4.src }}" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; object-fit: cover; display: block"></div>
+<div style="{{ sc5 }}" aria-hidden="true"><img src="{{ row5.src }}" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; object-fit: cover; display: block"></div>
+<div style="{{ sc6 }}" aria-hidden="true"><img src="{{ row6.src }}" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; object-fit: cover; display: block"></div>
+<div style="{{ sc7 }}" aria-hidden="true"><img src="{{ row7.src }}" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; object-fit: cover; display: block"></div>
+<div style="{{ sc8 }}" aria-hidden="true"><img src="{{ row8.src }}" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; object-fit: cover; display: block"></div>
+<div style="{{ sc9 }}" aria-hidden="true"><img src="{{ row9.src }}" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; object-fit: cover; display: block"></div>
+<div style="{{ sc10 }}" aria-hidden="true"><img src="{{ row10.src }}" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; object-fit: cover; display: block"></div>
+<div style="{{ liveCover }}" aria-hidden="true"><img src="{{ liveSrc }}" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; object-fit: cover; display: block"></div><div style="{{ storyCover }}" aria-hidden="true"><img src="{{ storySrc }}" alt="" draggable="false" style="position: absolute; top: 0; left: -43px; width: 476px; height: 846px; max-width: none; object-fit: cover"></div>
+<div style="{{ scrim }}" aria-hidden="true"></div>
+
+<sc-if value="{{ isOpen }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; top: 20px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; z-index: 6">
+<span class="num" lang="en" style="font-size: 22px; font-weight: 700; font-stretch: 125%; letter-spacing: -0.03em">barber</span>
+<div style="{{ pill }}">
+<span style="{{ thumb }}" aria-hidden="true"></span>
+<button type="button" onClick="{{ toHim }}" aria-pressed="{{ him }}" style="{{ himTab }}">{{ t.men }}</button>
+<button type="button" onClick="{{ toHer }}" aria-pressed="{{ her }}" style="{{ herTab }}">{{ t.women }}</button>
+</div>
+</div>
+<sc-if value="{{ langOpen }}" hint-placeholder-val="{{ false }}"><button type="button" tabindex="-1" aria-hidden="true" onClick="{{ langToggle }}" style="position: absolute; inset: 0; border: 0; padding: 0; background: none; transform: none; z-index: 7"></button></sc-if>
+<div role="group" aria-label="{{ t.aShade }}" style="{{ shadeBox }}"><sc-for list="{{ shades }}" as="v" hint-placeholder-count="2"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.style }}">{{ v.name }}</button></sc-for></div>
+<div onKeyDown="{{ langKeys }}" style="position: absolute; top: 72px; inset-inline-start: 12px; z-index: 8">
+<button type="button" onClick="{{ langToggle }}" aria-expanded="{{ langOpen }}" aria-label="{{ langLabel }}" style="{{ langBtn }}">{{ langName }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ langArrow }}"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div role="group" aria-label="{{ t.aLang }}" style="{{ langMenu }}"><sc-for list="{{ langs }}" as="l" hint-placeholder-count="4"><button type="button" lang="{{ l.code }}" onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="{{ l.style }}">{{ l.name }}<span style="{{ l.tooth }}" aria-hidden="true"></span></button></sc-for></div>
+</div>
+<input class="r" type="range" min="0" max="1" step="0.001" value="{{ pos }}" onChange="{{ drag }}" aria-label="{{ t.aCompare }}" style="left: -22px; top: 110px; width: 434px; height: 450px">
+<div style="{{ grip }}" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"></path></svg></div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 28px; z-index: 6">
+<h1 class="h62" style="white-space: pre-line; margin: 0; font-size: 62px; line-height: .94; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em">{{ t.hero }}</h1>
+<button type="button" onClick="{{ skipTry }}" style="{{ cta }}">{{ skipText }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTry }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 20px; inset-inline-start: 16px; inset-inline-end: 24px; display: flex; justify-content: space-between; align-items: center; z-index: 6">
+<button type="button" onClick="{{ toOpen }}" aria-label="{{ t.aBack }}" style="width: 48px; height: 48px; border: 0; background: none; color: inherit; display: grid; place-items: center; cursor: pointer"><svg class="flip" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" onPointerDown="{{ peekOn }}" onPointerUp="{{ peekOff }}" onPointerLeave="{{ peekOff }}" style="height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: rgba(255,255,255,.14); color: inherit; font: 550 15px 'Mona Sans', 'Noto Sans Arabic', system-ui, sans-serif; cursor: pointer; user-select: none; touch-action: none">{{ t.before }}</button>
+</div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 28px; z-index: 6">
+<div style="{{ nameMove }}">
+<h1 class="h62" style="margin: 0; font-size: 62px; line-height: .94; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; white-space: nowrap">{{ lookName }}</h1>
+<p style="margin: 10px 0 0; font-size: 16px; opacity: .9">{{ lookInfo }}</p>
+</div>
+<div role="group" aria-label="{{ t.aLook }}" style="display: flex; gap: 8px; margin: 18px -24px 0; padding: 0 24px; overflow-x: auto; scrollbar-width: none"><sc-for list="{{ lookChips }}" as="v" hint-placeholder-count="4"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.style }}">{{ v.name }}</button></sc-for></div>
+<button type="button" onClick="{{ toBook }}" style="{{ cta }}">{{ t.bookLook }}</button>
+<button type="button" onClick="{{ toLook }}" style="{{ cta2 }}">{{ t.skip }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHeld }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: 24px; right: 24px; bottom: 28px; z-index: 6">
+<p style="margin: 0; font-size: 18px; font-weight: 550">{{ heldTop }}</p>
+<h1 class="num" style="margin: 2px 0 0; margin-inline-start: -4px; font-size: 136px; line-height: .92; font-weight: 640; font-stretch: 75%; letter-spacing: -0.04em">{{ heldTime }}</h1>
+<p style="margin: 10px 0 0; font-size: 18px; line-height: 1.45; text-wrap: balance">{{ heldLine }}</p>
+<sc-if value="{{ hasVisits }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: flex-end; gap: 16px; margin-top: 24px">
+<div style="display: flex; align-items: flex-end; gap: 7px; height: 40px; flex: none" aria-hidden="true"><sc-for list="{{ visits }}" as="v" hint-placeholder-count="5"><span style="{{ v.style }}"></span></sc-for></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.4; opacity: .9; white-space: pre-line">{{ visitLine }}</p>
+</div>
+</sc-if>
+<button type="button" onClick="{{ toHome }}" style="{{ cta }}">{{ t.done }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPhoto }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 24px; right: 24px; bottom: 28px; z-index: 6">
+<h1 class="h62" style="white-space: pre-line; margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 62px; line-height: .94">{{ t.photoH }}</h1>
+<p style="white-space: pre-line; margin: 14px 0 0; font-size: 16px; line-height: 1.45">{{ t.photoP }}</p>
+<button type="button" onClick="{{ toCamera }}" style="{{ cta }}">{{ t.take }}</button>
+<button type="button" onClick="{{ toCheck }}" style="{{ cta2 }}">{{ t.choose }}</button>
+<p style="white-space: pre-line; margin: 16px 0 0; text-align: center; font-size: 15px; line-height: 1.4">{{ t.privacy }}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCamera }}" hint-placeholder-val="{{ false }}">
+<svg width="390" height="844" viewBox="0 0 390 844" fill="none" aria-hidden="true" style="position: absolute; inset: 0; z-index: 4"><path d="M0 0H390V844H0Z M195 104C66 104 14 196 18 312C22 446 104 560 195 560C286 560 368 446 372 312C376 196 324 104 195 104Z" fill="rgba(0,0,0,.5)" fill-rule="evenodd"></path><path d="M195 104C66 104 14 196 18 312C22 446 104 560 195 560C286 560 368 446 372 312C376 196 324 104 195 104Z" stroke="#fff" stroke-width="2"></path></svg>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 40px; z-index: 6; text-align: center">
+<p style="margin: 0 0 28px; font-size: 20px; font-weight: 600">{{ t.fit }}</p>
+<button type="button" onClick="{{ toCheck }}" aria-label="{{ t.aShoot }}" style="width: 84px; height: 84px; padding: 0; border: 4px solid #fff; border-radius: 42px; background: none; cursor: pointer; display: inline-grid; place-items: center"><span style="{{ shutter }}"></span></button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCheck }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 24px; right: 24px; bottom: 28px; z-index: 6">
+<h1 class="h62" style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 62px; line-height: .94">{{ t.useH }}</h1>
+<p style="margin: 12px 0 0; font-size: 16px">{{ triesText }}</p>
+<button type="button" onClick="{{ usePhoto }}" style="{{ cta }}">{{ t.use }}</button>
+<button type="button" onClick="{{ toPhoto }}" style="{{ cta2 }}">{{ t.another }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMaking }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: 24px; right: 24px; bottom: 60px; z-index: 6">
+<h1 class="h62" style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 62px; line-height: .94">{{ makingText }}</h1>
+<p style="margin: 12px 0 0; font-size: 16px">{{ t.same }}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasBack }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ photoBack }}" aria-label="{{ t.aBack }}" style="position: absolute; top: 20px; inset-inline-start: 16px; z-index: 8; width: 48px; height: 48px; border: 0; background: none; color: inherit; display: grid; place-items: center; cursor: pointer"><svg class="flip" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+</sc-if>
+
+<sc-if value="{{ isFind }}" hint-placeholder-val="{{ false }}">
+<div style="{{ panel }}">
+<div style="{{ page }}">
+<div style="padding: 20px 24px 6px; display: flex; justify-content: space-between; align-items: center; min-height: 48px">
+<h1 style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: {{ findSize }}; line-height: 1; white-space: nowrap">{{ findTitle }}</h1>
+<sc-if value="{{ showChip }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toCard }}" style="{{ chip }}">{{ chipText }}</button></sc-if>
+</div>
+<sc-if value="{{ hasAds }}" hint-placeholder-val="{{ true }}"><div class="ads" role="group" aria-label="{{ t.adsH }}" onScroll="{{ adsMove }}" style="{{ adsRow }}"><sc-for list="{{ stories }}" as="v" hint-placeholder-count="4"><button type="button" onClick="{{ v.open }}" aria-label="{{ v.label }}" style="{{ v.style }}"><span style="position: relative; display: block; width: 74px; height: 74px; margin: 0 auto 14px"><i class="{{ v.halo }}" style="{{ v.ring }}"></i><img src="{{ v.src }}" alt="" draggable="false" style="{{ storyPic }}"><b style="{{ storyPill }}">{{ v.off }}</b></span><span style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ v.name }}</span></button></sc-for></div><div aria-hidden="true" style="{{ adsDots }}"><sc-for list="{{ adsPages }}" as="d" hint-placeholder-count="2"><i style="{{ d.style }}"></i></sc-for></div></sc-if>
+<div style="{{ kindBar }}"><sc-for list="{{ kinds }}" as="k" hint-placeholder-count="4"><button type="button" onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="{{ k.style }}">{{ k.name }}</button></sc-for></div>
+<sc-if value="{{ hasSubs }}" hint-placeholder-val="{{ false }}"><div style="padding: 0 24px 6px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none" role="group" aria-label="{{ t.aSub }}"><sc-for list="{{ subs }}" as="k" hint-placeholder-count="5"><button type="button" onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="{{ k.style }}">{{ k.name }}</button></sc-for></div></sc-if>
+<sc-if value="{{ noShops }}"><p style="margin: 24px; font-size: 18px">{{ t.noShops }}</p></sc-if><div style="height: 10px"></div>
+<sc-for list="{{ shelves }}" as="z" hint-placeholder-count="4"><h2 style="{{ shelfHead }}">{{ z.name }}</h2>
+<div class="shelf" style="{{ shelfRow }}"><sc-for list="{{ z.cards }}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{ v.open }}" style="{{ shelfCard }}"><span style="{{ shelfPic }}"><img src="{{ v.src }}" alt="" draggable="false" style="{{ v.pic }}"><span style="{{ v.tagStyle }}">{{ v.tag }}</span></span><span style="display: block; margin-top: 8px; font-weight: 640">{{ v.name }}</span><span style="display: block; font-size: 15px; white-space: pre-line">{{ v.sub }} <s style="opacity: .7">{{ v.was }}</s></span></button></sc-for></div></sc-for>
+</div>
+<div style="{{ navShade }}" aria-hidden="true"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasTop }}" hint-placeholder-val="{{ false }}">
+<div style="{{ topScrim }}" aria-hidden="true"></div>
+<div style="position: absolute; top: 20px; inset-inline-start: 16px; inset-inline-end: 24px; display: flex; justify-content: space-between; align-items: center; z-index: 8">
+<button type="button" onClick="{{ toFind }}" aria-label="{{ t.aBack }}" style="width: 48px; height: 48px; border: 0; background: none; color: inherit; display: grid; place-items: center; cursor: pointer"><svg class="flip" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" onClick="{{ send }}" style="{{ chip }}">{{ sendText }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isStory }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 24px; right: 24px; bottom: 28px; z-index: 6">
+<p style="margin: 0; font-size: 16px; font-weight: 550">{{ storyFrom }}</p>
+<h1 class="num" style="{{ storyPct }}">{{ storyOff }}</h1>
+<p class="d" style="margin: 6px 0 0; font-size: 30px; line-height: 1.08; font-weight: 640; font-stretch: 75%; text-wrap: balance">{{ storyTitle }}</p>
+<p style="margin: 8px 0 0; font-size: 19px; font-weight: 600">{{ storyWhat }} <s style="opacity: .7; font-weight: 450">{{ storyWas }}</s></p>
+<p style="margin: 4px 0 0; font-size: 16px">{{ storyDates }}</p>
+<button type="button" onClick="{{ storyShop }}" style="{{ cta }}">{{ storyCta }}</button>
+<button type="button" onClick="{{ storyNext }}" style="{{ cta2 }}">{{ t.nextStory }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="{{ panel }}"><div style="position: absolute; left: 24px; right: 24px; bottom: 116px">
+<h1 style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 48px; line-height: 1">{{ t.none }}</h1>
+<p style="margin: 12px 0 24px; font-size: 17px; line-height: 1.45">{{ t.noneWhy }}</p>
+<button type="button" onClick="{{ toLook }}" style="{{ cta }}">{{ t.skip }}</button>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+<div style="{{ placeBox }}">
+<div style="display: flex; justify-content: space-between; align-items: center"><p style="margin: 0; font-size: 16px; font-weight: 550">{{ placeLabel }}</p><sc-if value="{{ canKeep }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ keep }}" style="{{ chip }}">{{ keepText }}</button></sc-if></div>
+<h1 style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: {{ placeSize }}; line-height: {{ placeLine }}">{{ placeName }}</h1>
+<p style="margin: {{ placeGap }} 0 0; font-size: 16px">{{ placeInfo }}</p>
+<sc-if value="{{ homeBooked }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px">
+<button type="button" onClick="{{ toCard }}" style="min-height: 48px; padding: 0; border: 0; background: none; color: inherit; text-align: start; font: 450 16px/1.35 'Mona Sans', 'Noto Sans Arabic', system-ui, sans-serif; cursor: pointer"><strong style="font-weight: 650; text-decoration: underline; text-underline-offset: 4px">{{ bookedLine }}</strong><br>{{ remindText }}</button>
+<sc-if value="{{ never }}" hint-placeholder-val="{{ false }}"><button type="button" role="switch" aria-checked="{{ remind }}" aria-label="{{ t.aRemind }}" onClick="{{ flipRemind }}" style="width: 64px; height: 48px; padding: 0; border: 0; background: none; cursor: pointer"><span style="{{ track }}"><span style="{{ knob }}"></span></span></button></sc-if>
+</div>
+</sc-if>
+<p style="margin: 18px 0 0; font-size: 16px; font-weight: 550">{{ nextLine }}</p>
+<button type="button" onClick="{{ openCalendar }}" style="{{ ctaTight }}">{{ t.openCal }}</button>
+<button type="button" onClick="{{ toPage }}" style="{{ cta2 }}">{{ seePage }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isShop }}" hint-placeholder-val="{{ false }}">
+<div style="{{ profile }}">
+<div style="{{ profileTop }}">
+<div style="display: flex; justify-content: space-between; align-items: center"><p style="margin: 0; font-size: 16px; font-weight: 550">{{ placeLabel }}</p><sc-if value="{{ canKeep }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ keep }}" style="{{ chip }}">{{ keepText }}</button></sc-if></div>
+<h1 style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: {{ placeSize }}; line-height: {{ placeLine }}">{{ placeName }}</h1>
+<p style="margin: {{ placeGap }} 0 0; font-size: 16px">{{ placeInfo }}</p>
+<sc-for list="{{ offTags }}" as="v" hint-placeholder-count="1"><p style="{{ offTag }}">{{ v.text }}</p></sc-for>
+</div>
+<div style="{{ profileBody }}">
+<sc-if value="{{ retail }}" hint-placeholder-val="{{ false }}"><h2 style="{{ head }}">{{ t.prodH }}</h2><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px 12px"><sc-for list="{{ shopGoods }}" as="p" hint-placeholder-count="4"><button type="button" onClick="{{ p.open }}" style="{{ goodsCard }}"><img src="{{ p.src }}" alt="" draggable="false" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: #CDBFAA"><span style="display: block; margin-top: 8px; font-weight: 600">{{ p.name }}</span><span style="display: block; font-size: 15px">{{ p.price }} <s style="opacity: .7">{{ p.was }}</s></span></button></sc-for></div></sc-if>
+<sc-if value="{{ hasWorks }}" hint-placeholder-val="{{ true }}"><h2 style="{{ head }}">{{ workH }}</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px">
+<sc-for list="{{ works }}" as="p" hint-placeholder-count="4"><figure style="margin: 0"><img src="{{ p.src }}" alt="{{ p.name }}" draggable="false" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px"><figcaption style="margin-top: 6px; font-size: 15px; font-weight: 550">{{ p.name }}</figcaption></figure></sc-for>
+</div></sc-if>
+<sc-if value="{{ salon }}" hint-placeholder-val="{{ true }}"><h2 style="{{ head }}">{{ t.servicesH }}</h2>
+<div role="group" aria-label="{{ t.servicesH }}"><sc-for list="{{ services }}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.style }}"><span><span style="display: block; font-weight: 600">{{ v.name }}</span><span style="font-size: 14px; opacity: .85">{{ v.time }}</span></span><span style="font-weight: 600">{{ v.price }}</span></button></sc-for></div></sc-if>
+<sc-if value="{{ hasGoods }}" hint-placeholder-val="{{ false }}"><h2 style="{{ head }}">{{ t.prodH }}</h2><div style="display: flex; gap: 12px; margin: 0 -24px; padding: 0 24px; overflow-x: auto; scrollbar-width: none"><sc-for list="{{ shopGoods }}" as="p" hint-placeholder-count="3"><div style="flex: none; width: 132px"><button type="button" onClick="{{ p.open }}" style="{{ goodsCard }}"><img src="{{ p.src }}" alt="" draggable="false" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: #CDBFAA"><span style="display: block; margin-top: 8px; font-weight: 600">{{ p.name }}</span><span style="display: block; font-size: 15px">{{ p.price }} <s style="opacity: .7">{{ p.was }}</s></span></button></div></sc-for></div></sc-if>
+<sc-if value="{{ hasReviews }}" hint-placeholder-val="{{ true }}"><h2 style="{{ head }}">{{ t.reviewsH }}</h2>
+<sc-for list="{{ reviews }}" as="v" hint-placeholder-count="3"><p style="margin: 0 0 14px; font-size: 16px; line-height: 1.45"><strong style="font-weight: 650">{{ v.name }}</strong> <span role="img" aria-label="{{ v.label }}" style="letter-spacing: 2px">{{ v.stars }}</span><br>{{ v.text }}<span style="{{ v.replyStyle }}">{{ v.reply }}</span></p></sc-for></sc-if>
+<sc-if value="{{ canRate }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ rateVisit }}" style="{{ chip }}">{{ t.rate }}</button></sc-if>
+<h2 style="{{ head }}">{{ t.placeH }}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6">{{ whereLine }}<br>{{ hoursLine }}<br>{{ crewLine }}</p>
+</div>
+</div>
+<sc-if value="{{ salon }}" hint-placeholder-val="{{ true }}"><div style="{{ profileBar }}"><p style="margin: 0; font-size: 15px; font-weight: 550; text-align: center">{{ nextLine }}</p><button type="button" onClick="{{ openCalendar }}" style="{{ ctaTight }}">{{ bookPicked }}</button></div></sc-if>
+</sc-if>
+
+<sc-if value="{{ isCard }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 24px; right: 24px; bottom: 28px; z-index: 6">
+<p style="margin: 0; font-size: 18px; font-weight: 550">{{ heldTop }}</p>
+<h1 class="num" style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; margin-inline-start: -4px; font-size: 136px; line-height: .92; letter-spacing: -0.04em">{{ heldTime }}</h1>
+<p role="status" style="margin: 10px 0 0; font-size: 18px; line-height: 1.45; text-wrap: balance">{{ cardLine }}</p>
+<button type="button" onClick="{{ coming }}" style="{{ cta }}">{{ comingText }}</button>
+<sc-if value="{{ notCame }}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><button type="button" onClick="{{ changeTime }}" style="{{ cta2 }}">{{ t.change }}</button><button type="button" onClick="{{ cancel }}" style="{{ cta2 }}">{{ t.cancelIt }}</button></div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDeals }}" hint-placeholder-val="{{ false }}">
+<div style="{{ panel }}">
+<h1 style="position: absolute; top: 20px; left: 24px; right: 24px; margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: {{ findSize }}; line-height: 48px">{{ dealsTitle }}</h1>
+<div style="{{ dealList }}"><sc-if value="{{ noDeals }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 24px; font-size: 18px">{{ t.noOffers }}</p></sc-if>
+<sc-for list="{{ dealShelves }}" as="z" hint-placeholder-count="4"><h2 style="{{ shelfHead }}">{{ z.name }}</h2>
+<div class="shelf" style="{{ shelfRow }}"><sc-for list="{{ z.cards }}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{ v.open }}" style="{{ shelfCard }}"><span style="{{ shelfPic }}"><img src="{{ v.src }}" alt="" draggable="false" style="{{ v.pic }}"><span style="{{ v.tagStyle }}">{{ v.tag }}</span></span><span style="display: block; margin-top: 8px; font-weight: 640">{{ v.name }}</span><span style="display: block; font-size: 15px; white-space: pre-line">{{ v.sub }} <s style="opacity: .7">{{ v.was }}</s></span></button></sc-for></div></sc-for>
+</div>
+<div style="{{ navShade }}" aria-hidden="true"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOffers }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 24px; right: 24px; bottom: 96px; z-index: 6">
+<p style="margin: 0; font-size: 18px; font-weight: 550">{{ offerWhen }}</p>
+<h1 class="num" style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 104px; line-height: .92">{{ price }}</h1>
+<p style="margin: 6px 0 0; font-size: 16px">{{ priceNote }}</p>
+<p style="margin: 18px 0 8px; font-size: 15px; font-weight: 550">{{ offerRule }}</p>
+<div role="group" aria-label="{{ t.aTime }}" style="display: flex; gap: 8px; margin: 0 -24px; padding: 0 24px; overflow-x: auto; scrollbar-width: none"><sc-for list="{{ offerTimes }}" as="v" hint-placeholder-count="4"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.style }}"><span style="display: block; font-size: 17px; font-weight: 640">{{ v.time }}</span>{{ v.price }}</button></sc-for></div>
+<button type="button" onClick="{{ takeOffer }}" style="{{ cta }}">{{ offerCta }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPoints }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ toMe }}" style="{{ meChip }}">{{ meText }}</button>
+<sc-for list="{{ sides }}" as="v" hint-placeholder-count="2"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.style }}"><span style="display: block; font-size: 30px; line-height: 1.1; font-weight: 640; font-stretch: 75%; letter-spacing: -0.02em">{{ v.name }}</span>{{ v.sub }}</button></sc-for>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 96px; z-index: 6">
+<h1 style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 48px; line-height: .96; text-wrap: balance">{{ ask }}</h1>
+<div style="height: 36px; display: flex; justify-content: space-between; align-items: flex-end; margin-top: 18px" aria-hidden="true"><sc-for list="{{ pointTeeth }}" as="t" hint-placeholder-count="60"><span style="{{ t.style }}"></span></sc-for></div>
+<p role="status" style="margin: 10px 0 0; font-size: 16px; line-height: 1.4">{{ pointsLine }}</p>
+<sc-if value="{{ voted }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ tryVoted }}" style="{{ cta }}">{{ tryVotedText }}</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isStore }}" hint-placeholder-val="{{ false }}">
+<div style="{{ panel }}">
+<div style="{{ page }}">
+<div style="padding: 20px 24px 6px; display: flex; justify-content: space-between; align-items: center; min-height: 48px"><h1 style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: {{ findSize }}; line-height: 1; white-space: nowrap">{{ findTitle }}</h1><sc-if value="{{ hasBag }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toBag }}" style="{{ chip }}">{{ bagText }}</button></sc-if></div>
+<sc-if value="{{ hasAds }}" hint-placeholder-val="{{ true }}"><div class="ads" role="group" aria-label="{{ t.adsH }}" onScroll="{{ adsMove }}" style="{{ adsRow }}"><sc-for list="{{ stories }}" as="v" hint-placeholder-count="4"><button type="button" onClick="{{ v.open }}" aria-label="{{ v.label }}" style="{{ v.style }}"><span style="position: relative; display: block; width: 74px; height: 74px; margin: 0 auto 14px"><i class="{{ v.halo }}" style="{{ v.ring }}"></i><img src="{{ v.src }}" alt="" draggable="false" style="{{ storyPic }}"><b style="{{ storyPill }}">{{ v.off }}</b></span><span style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ v.name }}</span></button></sc-for></div><div aria-hidden="true" style="{{ adsDots }}"><sc-for list="{{ adsPages }}" as="d" hint-placeholder-count="2"><i style="{{ d.style }}"></i></sc-for></div></sc-if>
+<div style="{{ kindBar }}"><sc-for list="{{ kinds }}" as="k" hint-placeholder-count="4"><button type="button" onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="{{ k.style }}">{{ k.name }}</button></sc-for></div>
+<div style="padding: 0 24px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none" role="group" aria-label="{{ t.prodH }}"><sc-for list="{{ cats }}" as="k" hint-placeholder-count="7"><button type="button" onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="{{ k.style }}">{{ k.name }}</button></sc-for></div>
+<div style="padding: 4px 24px 8px; display: flex; gap: 26px"><sc-for list="{{ forWho }}" as="k" hint-placeholder-count="3"><button type="button" onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="{{ k.style }}">{{ k.name }}</button></sc-for></div>
+<div style="padding: 0 24px"><sc-if value="{{ hasShops }}" hint-placeholder-val="{{ true }}"><h2 style="{{ shelfHead0 }}">{{ t.shopsH }}</h2><div role="group" aria-label="{{ t.shopsH }}" style="display: flex; gap: 10px; margin: 0 -24px 22px; padding: 0 24px; overflow-x: auto; scrollbar-width: none"><sc-for list="{{ shops }}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{ v.open }}" style="{{ v.style }}"><img src="{{ v.src }}" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%"><span style="{{ storyShade }}"><span style="display: block; padding: 0 12px"><span style="display: block; font-weight: 650">{{ v.name }}</span><span style="font-size: 13px">{{ v.sub }}</span></span></span></button></sc-for></div></sc-if><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px 12px"><sc-for list="{{ goods }}" as="p" hint-placeholder-count="6"><button type="button" onClick="{{ p.open }}" style="{{ goodsCard }}"><img src="{{ p.src }}" alt="" draggable="false" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: #CDBFAA"><span style="display: block; margin-top: 8px; font-weight: 600">{{ p.name }}</span><span style="display: block; font-size: 15px">{{ p.price }} <s style="opacity: .7">{{ p.was }}</s></span><span style="display: block; font-size: 14px; opacity: .8">{{ p.where }}</span></button></sc-for></div><sc-if value="{{ noGoods }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0; font-size: 17px">{{ t.noProd }}</p></sc-if></div>
+</div>
+<div style="{{ navShade }}" aria-hidden="true"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isItem }}" hint-placeholder-val="{{ false }}">
+<div style="{{ panel }}"><img src="{{ item.src }}" alt="{{ item.name }}" draggable="false" style="display: block; width: 390px; height: 390px; object-fit: cover; background: #CDBFAA">
+<div style="position: absolute; left: 24px; right: 24px; top: 414px"><h1 style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 44px; line-height: 1.02">{{ item.name }}</h1><p style="margin: 10px 0 0; font-size: 22px; font-weight: 600">{{ item.price }} <s style="opacity: .7; font-weight: 450">{{ item.was }}</s></p><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.5">{{ item.at }}<br>{{ item.stock }}</p><button type="button" onClick="{{ item.toShop }}" style="{{ quietBtn }}">{{ item.see }}</button></div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 28px"><p style="margin: 0; font-size: 15px; line-height: 1.45">{{ t.pickup }}</p><sc-if value="{{ item.can }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ item.go }}" style="{{ cta }}">{{ item.cta }}</button></sc-if></div></div>
+</sc-if>
+
+<sc-if value="{{ isJoin }}" hint-placeholder-val="{{ false }}">
+<div style="{{ panel }}"><div style="position: absolute; top: 84px; left: 24px; right: 24px">
+<h1 style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 40px; line-height: 1.05">{{ joinHead }}</h1><p style="margin: 8px 0 20px; font-size: 16px; line-height: 1.45">{{ joinText }}</p>
+<sc-if value="{{ isNew }}"><label style="{{ lab }}">{{ t.nameL }}<input type="text" autocomplete="name" maxlength="30" value="{{ jn }}" onChange="{{ setName }}" style="{{ field }}"></label></sc-if>
+<label style="{{ lab }}">{{ t.telL }}<input type="tel" inputmode="tel" autocomplete="username" maxlength="20" placeholder="0750 123 4567" value="{{ jp }}" onChange="{{ setTel }}" style="{{ fieldLtr }}"></label>
+<label style="{{ lab }}">{{ passText }}<input type="password" autocomplete="{{ passAuto }}" maxlength="72" value="{{ jc }}" onChange="{{ setPass }}" style="{{ fieldLtr }}"></label>
+<p role="alert" style="{{ errLine }}">{{ jerr }}</p>
+<button type="button" onClick="{{ enter }}" style="{{ ctaTight }}">{{ enterText }}</button><button type="button" onClick="{{ swap }}" style="{{ cta2 }}">{{ swapText }}</button>
+<sc-if value="{{ isNew }}"><p style="margin: 14px 0 0; font-size: 15px; line-height: 1.4">{{ t.whoSees }}</p></sc-if>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ isCode }}" hint-placeholder-val="{{ false }}">
+<div style="{{ panel }}"><div style="position: absolute; top: 84px; left: 24px; right: 24px">
+<h1 style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 40px; line-height: 1.05">{{ t.codeH }}</h1><p style="margin: 8px 0 20px; font-size: 16px; line-height: 1.45">{{ codeLine }}</p>
+<input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-label="{{ t.codeH }}" value="{{ jc }}" onChange="{{ setCode }}" style="{{ codeField }}">
+<p role="alert" style="{{ errLine }}">{{ jerr }}</p><p style="margin: 0; font-size: 15px; line-height: 1.4">{{ t.demoCode }}</p>
+<sc-if value="{{ canSms }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ toSms }}" style="{{ cta2 }}">{{ t.bySms }}</button></sc-if>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ isNoTry }}" hint-placeholder-val="{{ false }}">
+<div style="{{ panel }}"><div style="position: absolute; top: 84px; left: 24px; right: 24px">
+<h1 style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 40px; line-height: 1.05">{{ t.noTry }}</h1><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.45">{{ noTryText }}</p><button type="button" onClick="{{ noTryGo }}" style="{{ cta }}">{{ noTryCta }}</button>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ isMe }}" hint-placeholder-val="{{ false }}">
+<div style="{{ panel }}"><div role="group" aria-label="{{ t.aShade }}" style="{{ shadeBox }}"><sc-for list="{{ shades }}" as="v" hint-placeholder-count="2"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.style }}">{{ v.name }}</button></sc-for></div><div style="position: absolute; top: 84px; left: 24px; right: 24px">
+<h1 style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 40px; line-height: 1.05">{{ meName }}</h1><p style="margin: 8px 0 0; font-size: 18px"><bdi dir="ltr">{{ meTel }}</bdi></p>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px"><sc-for list="{{ stats }}" as="v" hint-placeholder-count="3"><p style="margin: 0; font-size: 14px; line-height: 1.3"><strong style="display: block; font-size: 40px; line-height: 1.1; font-weight: 640; font-stretch: 75%">{{ v.n }}</strong>{{ v.name }}</p></sc-for></div>
+<h2 style="{{ head }}">{{ t.invH }}</h2><p style="margin: 0; font-size: 16px; line-height: 1.45">{{ t.invP }}</p><p role="status" style="margin: 8px 0 0; font-size: 15px; font-weight: 600">{{ invLine }}</p>
+<button type="button" onClick="{{ invite }}" style="{{ cta }}">{{ inviteText }}</button>
+<div style="display: flex; justify-content: space-between; gap: 16px; margin-top: 14px"><button type="button" onClick="{{ leave }}" style="{{ quietBtn }}">{{ t.signOut }}</button><button type="button" onClick="{{ delMe }}" style="{{ quietBtn }}">{{ delText }}</button></div>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ isRate }}" hint-placeholder-val="{{ false }}">
+<div style="{{ panel }}"><div style="position: absolute; top: 84px; left: 24px; right: 24px">
+<h1 style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 40px; line-height: 1.05">{{ rateTitle }}</h1>
+<div role="group" aria-label="{{ t.rateIt }}" style="display: flex; gap: 4px; margin: 22px -8px 18px"><sc-for list="{{ stars }}" as="v" hint-placeholder-count="5"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" aria-label="{{ v.label }}" style="{{ v.style }}">★</button></sc-for></div>
+<input type="text" maxlength="120" aria-label="{{ t.rateT }}" placeholder="{{ t.rateT }}" value="{{ rx }}" onChange="{{ setRx }}" style="{{ field }}">
+<button type="button" onClick="{{ sendRate }}" disabled="{{ noStars }}" style="{{ rateCta }}">{{ t.rateGo }}</button><p style="margin: 14px 0 0; font-size: 15px; line-height: 1.4">{{ t.rateP }}</p>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ isBag }}" hint-placeholder-val="{{ false }}">
+<div style="{{ panel }}"><div style="position: absolute; top: 80px; left: 0; right: 0; bottom: 0; padding: 0 24px 190px; overflow-y: auto; scrollbar-width: none">
+<h1 role="status" style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 40px; line-height: 1.05">{{ bagTitle }}</h1>
+<sc-for list="{{ bagRows }}" as="p" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 12px; margin-top: 18px"><img src="{{ p.src }}" alt="" draggable="false" style="flex: none; width: 72px; height: 72px; object-fit: cover; border-radius: 14px; background: #CDBFAA"><p style="flex: 1; margin: 0; font-size: 15px; line-height: 1.4"><strong style="font-size: 16px; font-weight: 600">{{ p.name }}</strong><br>{{ p.price }}<br>{{ p.shop }}</p><div style="flex: none; display: flex; align-items: center"><button type="button" onClick="{{ p.less }}" aria-label="{{ t.aLess }}" style="{{ step }}">−</button><span style="min-width: 26px; text-align: center; font-weight: 650">{{ p.n }}</span><button type="button" onClick="{{ p.more }}" disabled="{{ p.full }}" aria-label="{{ t.aMore }}" style="{{ p.moreStyle }}">+</button></div></div></sc-for>
+<sc-if value="{{ bothBag }}" hint-placeholder-val="{{ false }}"><h2 style="{{ head }}">{{ t.reserved }}</h2></sc-if>
+<sc-for list="{{ orderRows }}" as="o" hint-placeholder-count="1"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px"><p style="margin: 0; font-size: 16px; line-height: 1.5"><strong style="font-weight: 600">{{ o.what }}</strong><br>{{ o.line }}</p><sc-if value="{{ o.open }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ o.cancel }}" style="{{ chip }}">{{ t.cancelIt }}</button></sc-if><sc-if value="{{ o.canRate }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.rate }}" style="{{ chip }}">{{ t.rateIt }}</button></sc-if></div></sc-for>
+</div>
+<sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}"><div style="{{ profileBar }}"><p style="margin: 0; font-size: 15px; line-height: 1.45">{{ t.pickup }}</p><button type="button" onClick="{{ reserve }}" style="{{ ctaTight }}">{{ reserveText }}</button></div></sc-if></div>
+</sc-if>
+
+<sc-if value="{{ darkBack }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ storeBack }}" aria-label="{{ t.aBack }}" style="position: absolute; top: 20px; inset-inline-start: 16px; z-index: 8; width: 48px; height: 48px; border: 0; background: none; color: #14200F; display: grid; place-items: center; cursor: pointer"><svg class="flip" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button></sc-if>
+<sc-if value="{{ lightBack }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ storeBack }}" aria-label="{{ t.aBack }}" style="position: absolute; top: 20px; inset-inline-start: 16px; z-index: 8; width: 48px; height: 48px; border: 0; background: none; color: inherit; display: grid; place-items: center; cursor: pointer"><svg class="flip" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button></sc-if>
+<sc-if value="{{ hasNav }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="{{ t.aMain }}" style="position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; z-index: 6">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="4"><button type="button" onClick="{{ n.go }}" aria-current="{{ n.current }}" style="{{ n.style }}"><span style="{{ n.tooth }}"></span>{{ n.name }}</button></sc-for>
+</nav>
+</sc-if>
+
+<div style="{{ sheet }}" aria-hidden="{{ notBook }}">
+<sc-if value="{{ isBook }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h1 class="h40" style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 40px; line-height: 1">{{ bookName }}</h1><span style="font-size: 15px">{{ bookInfo }}</span></div>
+<div style="display: flex; justify-content: space-between; margin: 14px -8px 0" role="group" aria-label="{{ t.aDay }}">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" aria-label="{{ d.full }}" style="{{ d.style }}"><span style="display: block; font-size: 13px; font-weight: 500">{{ d.name }}</span>{{ d.num }}</button></sc-for>
+</div>
+<div class="svcs" role="group" aria-label="{{ t.servicesH }}" style="display: flex; gap: 8px; margin: 14px -24px 0; padding: 0 24px; overflow-x: auto; scrollbar-width: none"><sc-for list="{{ services }}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.chip }}">{{ v.name }}</button></sc-for></div>
+<sc-if value="{{ manyStaff }}"><div role="group" aria-label="{{ t.aWho }}" style="display: flex; gap: 8px; margin: 10px -24px 0; padding: 0 24px; overflow-x: auto; scrollbar-width: none"><sc-for list="{{ staffs }}" as="v"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.style }}">{{ v.name }}</button></sc-for></div></sc-if>
+<div class="times" role="group" aria-label="{{ t.aTime }}" style="max-height: 188px; overflow-y: auto; scrollbar-width: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; min-height: 148px; align-content: start">
+<sc-for list="{{ slots }}" as="t" hint-placeholder-count="15"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">{{ t.time }}</button></sc-for>
+</div>
+<button type="button" onClick="{{ hold }}" style="{{ sheetCta }}">{{ holdText }}</button>
+</sc-if>
+</div>
+<sc-if value="{{ isBook }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ backTry }}" aria-label="{{ t.aBack }}" style="position: absolute; top: 20px; inset-inline-start: 16px; z-index: 8; width: 48px; height: 48px; border: 0; background: none; color: inherit; display: grid; place-items: center; cursor: pointer"><svg class="flip" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+</sc-if>
+</div></template><div id=r></div><script>
+const fit=()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.type!=='range')return; // the keyboard is open
+const desk=innerWidth>600||matchMedia('(hover:hover) and (pointer:fine)').matches;document.body.classList.toggle('desk',desk);if(desk){document.documentElement.style.setProperty('--h','844px');document.getElementById('r').style.zoom=Math.min(1,(innerHeight-44)/844,(innerWidth-36)/390);return}document.getElementById('r').style.zoom='';const k=innerHeight/innerWidth,h=Math.max(760,Math.round(390*k)),w=Math.max(390,Math.round(h/k)),m=document.querySelector('meta[name=viewport]'),c='width='+w+',user-scalable=no';if(m.content!==c)m.content=c;document.documentElement.style.setProperty('--h',h+'px')};
+let grab=null;const side=e=>{for(let p=e;p&&p.id!=='r';p=p.parentElement)if(p.scrollWidth>p.clientWidth+2&&getComputedStyle(p).overflowX==='auto')return p};
+addEventListener('pointerdown',e=>{const el=e.pointerType==='mouse'&&e.target.closest?.('#r')&&side(e.target);grab=el?{el,x:e.clientX,at:el.scrollLeft,far:false}:null});
+addEventListener('pointermove',e=>{if(!grab)return;if(!e.buttons){grab.el.style.scrollSnapType='';grab=null;return}const d=e.clientX-grab.x;if(Math.abs(d)>5){grab.far=true;grab.el.style.scrollSnapType='none'}if(grab.far)grab.el.scrollLeft=grab.at-d});
+addEventListener('pointerup',()=>{if(grab)grab.el.style.scrollSnapType=''});
+addEventListener('click',e=>{if(grab&&grab.far){e.stopPropagation();e.preventDefault()}grab=null},true);
+fit();addEventListener('resize',fit);addEventListener('focusout',()=>setTimeout(()=>{scrollTo(0,0);fit()},250));if(location.hash==='#window')resizeTo(470,930); // the Desktop icon opens a phone-sized window
+</script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script><script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>// Talks to the trial database with plain fetch. The key is the public one: what a person may see is decided in the database.
+const DB = (() => {
+  const URL = 'https://lrmcptyqgiaijypwhhwg.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxybWNwdHlxZ2lhaWp5cHdoaHdnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODExNDcsImV4cCI6MjExMzg1NzE0N30.ZEwk1F_AqQPhZ7erHdUjU24K2s1YRU4B65ZqokMzJU0', BOX = 'barber-live-' + (document.body?.dataset.app || document.documentElement.dataset.app || 'app');
+  let ses = null, turn = null;
+  const read = () => { try { ses = JSON.parse(localStorage.getItem(BOX)) } catch { ses = null } }, keep = (s) => { ses = s; try { s ? localStorage.setItem(BOX, JSON.stringify(s)) : localStorage.removeItem(BOX) } catch {} };
+  read();
+  const send = async (path, body, tok) => {
+    let r; try { r = await fetch(URL + path, { method: body === undefined ? 'GET' : 'POST', cache: 'no-store', headers: { apikey: KEY, Authorization: 'Bearer ' + (tok || KEY), 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) }) } catch { throw Error('offline') }
+    const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null } catch {}
+    if (!r.ok) throw Object.assign(Error(j?.message || j?.error_code || j?.msg || 'failed'), { status: r.status });
+    return j;
+  };
+  const keepNew = (j) => keep({ a: j.access_token, r: j.refresh_token, end: Date.now() + j.expires_in * 1000, id: j.user.id });
+  const token = async () => {
+    if (!ses || Date.now() < ses.end - 60000) return ses?.a;
+    return turn ||= (async () => {
+      read(); if (!ses || Date.now() < ses.end - 60000) return ses?.a; // another tab already did it
+      try { keepNew(await send('/auth/v1/token?grant_type=refresh_token', { refresh_token: ses.r })) } catch (e) { if (e.status === 400 || e.status === 401 || e.status === 403) keep(null); else throw e }
+      return ses?.a;
+    })().finally(() => { turn = null });
+  };
+  const mail = (tel) => tel.slice(1) + '@phone.invalid', latin = (v) => v.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) & 15);
+  const login = async (tel, pass) => { try { keepNew(await send('/auth/v1/token?grant_type=password', { email: mail(tel), password: pass })) } catch (e) { throw e.status === 400 ? Error('bad_login') : e } };
+  const here = () => new Date(Date.now() + 3 * 36e5); // Baghdad, no summer time; read with getUTC*
+  const iso = (d) => new Date(Date.UTC(here().getUTCFullYear(), here().getUTCMonth(), here().getUTCDate() + d)).toISOString().slice(0, 10);
+  return {
+    get in() { return !!ses }, get id() { return ses?.id }, login, out: () => keep(null),
+    signup: async (name, tel, pass) => { await send('/functions/v1/signup', { name, tel, pass }); await login(tel, pass) },
+    rpc: async (n, b = {}) => send('/rest/v1/rpc/' + n, b, await token()), get: async (p) => send('/rest/v1/' + p, undefined, await token()),
+    tel: (v) => { let n = latin(v).replace(/[^0-9+]/g, '').replace(/^00/, '+').replace(/^[+]?964/, ''); if (n[0] === '+') return /^[+][0-9]{8,15}$/.test(n) ? n : null; n = n.replace(/^0/, ''); return /^7[0-9]{9}$/.test(n) ? '+964' + n : null },
+    iso, ago: (day) => Math.round((Date.parse(day) - Date.parse(iso(0))) / 864e5), dow: () => here().getUTCDay(), date: (d) => { const x = iso(d); return +x.slice(8) + '/' + +x.slice(5, 7) }, num: (d) => +iso(d).slice(8),
+    now: () => Math.floor((here().getUTCHours() * 60 + here().getUTCMinutes() - 600) / 30),
+    toast: (text) => { let b = document.getElementById('note'); if (!b) { b = document.body.appendChild(document.createElement('div')); b.id = 'note'; b.setAttribute('role', 'alert'); b.style.cssText = "position:fixed;z-index:99;left:50%;top:18px;transform:translateX(-50%);width:max-content;max-width:min(340px,calc(100vw - 40px));padding:14px 20px;border-radius:18px;background:#F4F0E4;color:#14200F;font:600 16px/1.35 'Mona Sans','Noto Sans Arabic',system-ui,sans-serif;box-shadow:0 14px 40px rgba(7,17,13,.45)" } b.textContent = text; b.dir = 'auto'; b.hidden = false; clearTimeout(b.t); b.t = setTimeout(() => { b.hidden = true }, 5000) },
+  };
+})();
+// The customer app on real data: shops, free times and this person's own bookings.
+const W1 = {
+  hero: ['Your chair,\nyour time.', 'كرسيك\nبوقتك.', 'کورسی خۆت،\nکاتی خۆت.', 'Kursiya te,\ndema te.'],
+  joinP: ['Pick a password. No email, no code.', '[اختر|اختاري] كلمة سر. بلا إيميل وبلا رمز.', 'وشەی نهێنی هەڵبژێرە. بێ ئیمەیڵ و بێ کۆد.', 'Şîfreyekê hilbijêre. Bê e-name, bê kod.'],
+  welcome: ['Welcome back', 'أهلاً بعودتك', 'بەخێربێیتەوە', 'Bi xêr hatî'], welcomeP: ['Your number and password.', 'رقمك وكلمة السر.', 'ژمارە و وشەی نهێنی.', 'Hejmar û şîfreya te.'],
+  passL: ['Password, 8 or more', 'كلمة السر، 8 أو أكثر', 'وشەی نهێنی، 8 یان زیاتر', 'Şîfre, 8 an zêdetir'], create: ['Create my account', 'إنشاء حسابي', 'هەژمارەکەم دروست بکە', 'Hesabê min çêke'],
+  haveAcc: ['I already have an account', 'عندي حساب', 'هەژمارم هەیە', 'Hesabê min heye'], noAcc: ['I am new here', 'أنا جديد[|ة] هنا', 'لێرە نوێم', 'Ez li vir nû me'],
+  bad_name: ['Write your name.', 'اكتب[|ي] اسمك.', 'ناوت بنووسە.', 'Navê xwe binivîse.'], bad_pass: ['The password needs 8 letters or numbers, not an easy one.', 'كلمة السر 8 أحرف أو أرقام على الأقل، وليست سهلة.', 'وشەی نهێنی پێویستی بە 8 پیت یان ژمارەیە، ئاسان نەبێت.', 'Şîfre divê 8 tîp an hejmar be, ne hêsan.'],
+  have_account: ['This number has an account. Sign in instead.', 'هذا الرقم له حساب. ادخل[|ي] به.', 'ئەم ژمارەیە هەژماری هەیە. بچۆ ژوورەوە.', 'Hesabê vê hejmarê heye. Têkeve.'], bad_login: ['Number or password is not right.', 'الرقم أو كلمة السر غير صحيح.', 'ژمارە یان وشەی نهێنی هەڵەیە.', 'Hejmar an şîfre ne rast e.'],
+  offline: ['No connection. Try again.', 'لا يوجد اتصال. حاول[|ي] مرة ثانية.', 'پەیوەندی نییە. دووبارە هەوڵ بدە.', 'Girêdan tune. Dîsa biceribîne.'], failed: ['That did not work. Try again.', 'لم ينجح ذلك. حاول[|ي] مرة ثانية.', 'سەرکەوتوو نەبوو. دووبارە هەوڵ بدە.', 'Nebû. Dîsa biceribîne.'],
+  taken: ['Someone just took this time. Pick another.', 'حجز أحدهم هذا الوقت الآن. [اختر|اختاري] وقتاً آخر.', 'ئەم کاتە گیرا. کاتێکی تر هەڵبژێرە.', 'Ev dem hat girtin. Yeke din hilbijêre.'], past: ['This time has passed. Pick another.', 'مضى هذا الوقت. [اختر|اختاري] غيره.', 'ئەم کاتە بەسەرچوو. کاتێکی تر هەڵبژێرە.', 'Ev dem derbas bû. Yeke din hilbijêre.'],
+  closed: ['The shop is not taking bookings at this time.', 'المحل لا يستقبل حجوزات في هذا الوقت.', 'شوێنەکە لەم کاتەدا حیجز وەرناگرێت.', 'Dikan niha rezervasyonan nagire.'], have_one: ['You already have a booking. Change or cancel it first.', 'لديك حجز. غيّره أو ألغه أولاً.', 'حیجزێکت هەیە. سەرەتا بیگۆڕە یان هەڵیبوەشێنەوە.', 'Rezerveya te heye. Pêşî wê biguhere an betal bike.'],
+  gone: ['The shop cancelled your booking.', 'ألغى المحل حجزك.', 'شوێنەکە حیجزەکەتی هەڵوەشاندەوە.', 'Dikanê rezerveya te betal kir.'], ownerDel: ['This account has a shop, so it cannot be deleted here.', 'هذا الحساب له محل، فلا يمكن حذفه من هنا.', 'ئەم هەژمارە شوێنێکی هەیە، لێرە ناسڕدرێتەوە.', 'Dikanek bi vî hesabî heye, ji vir nayê jêbirin.'],
+  anyone: ['Anyone', 'أي شخص', 'هەر کەسێک', 'Her kes'], aWho: ['With', 'مع من', 'لەگەڵ', 'Bi kê re'], account: ['Account', 'حسابي', 'هەژمار', 'Hesab'], signOut: ['Sign out', 'خروج', 'چوونەدەرەوە', 'Derkeve'],
+  full: ['No free time this week', 'لا وقت فارغ هذا الأسبوع', 'ئەم هەفتەیە کاتی بەتاڵ نییە', 'Vê hefteyê dem tune'], allShops: ['All', 'الكل', 'هەموو', 'Hemû'], noShops: ['No shops here yet.', 'لا محلات هنا بعد.', 'هێشتا هیچ شوێنێک لێرە نییە.', 'Hê dikan li vir tune.'],
+  invP: ['Send them the app.', 'أرسل[|ي] له[|ا] التطبيق.', 'ئەپەکەی بۆ بنێرە.', 'Sepanê jê re bişîne.'], invMsg: ['Book your barber or salon here:', 'احجز عند حلاقك أو صالونك هنا:', 'لێرە لە سەرتاش یان سالۆنەکەت حیجز بکە:', 'Li vir berber an salona xwe veqetîne:'],
+  statsL: ['Bookings;Visits', 'حجوزات;زيارات', 'حیجز;سەردان', 'Rezerve;Serdan'], dayF: ['Sunday;Monday;Tuesday;Wednesday;Thursday;Friday;Saturday', 'الأحد;الاثنين;الثلاثاء;الأربعاء;الخميس;الجمعة;السبت', 'یەکشەممە;دووشەممە;سێشەممە;چوارشەممە;پێنجشەممە;هەینی;شەممە', 'Yekşem;Duşem;Sêşem;Çarşem;Pêncşem;În;Şemî'],
+};
+const LV = { words: W1, extra: [], booked: null, log: [], visits: 0, user: null, crew: {}, used: {}, pubs: {}, ver: {}, mine: [],
+  // shop number n in the database is number n + 10 in the app; 0 to 10 are the samples, hidden here
+  data() {
+    const img = (v) => typeof v === 'string' && v.startsWith('data:image/') ? v : null, top = Math.max(0, ...Object.keys(this.pubs).map(Number), ...this.mine.map((b) => b.shop_id)), out = {};
+    for (let w = 0; w < 11; w++) out[w] = { hidden: true };
+    this.extra = Array.from({ length: top }, (_, i) => { const p = this.pubs[i + 1]; return { name: p?.pub.name || '—', place: '', her: !!p && p.type !== 'barber', type: ['barber', 'hair', 'nails', 'beauty'].indexOf(p?.type ?? 'barber'), km: i + 1, rate: 0, votes: 0, mult: 1, live: true } });
+    for (let id = 1; id <= top; id++) { const p = this.pubs[id]?.pub, crew = this.crew[id] || [];
+      out[id + 10] = !p ? { hidden: true, fresh: true, serv: [['', 0, 30]], offs: [], items: [], works: [], staff: 1, chairs: 1 } : { fresh: true, hidden: !crew.length || !p.serv.length, name: p.name, addr: p.addr || '', from: p.from ?? 0, to: p.to ?? 24, front: img(p.front), works: (p.works || []).map(img).filter(Boolean), staff: crew.length, chairs: p.chairs, serv: p.serv, items: [], loyal: +p.loyal || 0,
+        offs: (p.offs || []).map((o) => { if (!o.da) return o; const a = Math.max(0, DB.ago(o.da)), b = Math.min(6, DB.ago(o.db)); return a > b ? null : { ...o, a, b, days: [0, 1, 2, 3, 4, 5, 6].slice(a, b + 1).map((d) => (DB.dow() + d) % 7) } }).filter(Boolean) } }
+    window.SHOPDATA = out;
+  },
+  setMine(rows) {
+    const had = this.booked, now = DB.now(), row = (b) => ({ id: b.id, who: b.shop_id + 10, day: DB.ago(b.day), slot: b.slot, svc: b.svc, k: +b.k, what: b.svc_name, staff: b.staff_id, look: false }), kept = rows.filter((b) => b.status === 'b' || b.status === 'd').sort((a, b) => a.id - b.id);
+    const next = kept.find((b) => b.status === 'b' && (DB.ago(b.day) > 0 || (DB.ago(b.day) === 0 && b.slot + b.len > now)));
+    this.mine = rows; this.booked = next ? row(next) : null; this.log = [...kept.filter((b) => b !== next), ...(next ? [next] : [])].map(row); this.visits = rows.filter((b) => b.status === 'd').length;
+    return !!had && rows.some((b) => b.id === had.id && b.status === 'x');
+  },
+  async loadMine() {
+    if (!DB.in) { this.user = null; this.setMine([]); return false }
+    if (!this.user || this.user.id !== DB.id) { const [me] = await DB.get('profiles?select=id,name,tel'); this.user = me || null }
+    return this.setMine(await DB.get('bookings?select=id,shop_id,staff_id,day,slot,len,svc,svc_name,k,status&customer=eq.' + DB.id + '&order=id.desc&limit=200'));
+  },
+  async load() {
+    const [list, crews, taken, gone] = await Promise.all([DB.get('shops?select=id,version&live=eq.true'), DB.rpc('crews'), DB.rpc('taken'), this.loadMine()]);
+    const fresh = list.filter((x) => this.ver[x.id] !== x.version).map((x) => x.id); // photos travel only when a shop changed
+    if (fresh.length) for (const x of await DB.get('shops?select=id,type,pub,version&id=in.(' + fresh + ')')) { this.pubs[x.id] = x; this.ver[x.id] = x.version }
+    for (const id of Object.keys(this.pubs)) if (!list.some((x) => x.id == id)) { delete this.pubs[id]; delete this.ver[id] }
+    this.crew = {}; for (const c of crews) (this.crew[c.shop_id] ||= []).push(c);
+    this.used = {}; for (const b of taken) (this.used[b.shop_id + 10 + '-' + DB.ago(b.day)] ||= []).push(b);
+    this.data(); return gone;
+  },
+  names: (w) => LV.crew[w - 10] || [], staffName: (b) => (LV.crew[b.who - 10] || []).find((c) => c.id === b.staff)?.name || '',
+  busy(w, d, i, svc, staff, moving) {
+    const o = window.SHOPDATA[w], n = Math.max(1, Math.ceil((o?.serv?.[svc]?.[2] || 30) / 30)), crew = this.names(w), pick = crew.some((c) => c.id === staff) ? crew.filter((c) => c.id === staff) : crew, m = moving && this.booked;
+    const hit = (this.used[w + '-' + d] || []).filter((b) => b.slot < i + n && i < b.slot + b.len && !(m && m.who === w && m.day === d && m.slot === b.slot && m.staff === b.staff_id));
+    return hit.length >= (o?.chairs || 60) || pick.every((c) => hit.some((b) => b.staff_id === c.id));
+  },
+  async book(app, say, w, day, slot, svc, own) {
+    if (this.wait) return; this.wait = true;
+    const s = app.state, staff = this.names(w).some((c) => c.id === s.staff) ? s.staff : null;
+    try {
+      await DB.rpc('book', { p_shop: w - 10, p_staff: staff, p_day: DB.iso(day), p_slot: slot, p_svc: svc, p_replace: s.back === 'card' && this.booked ? this.booked.id : null });
+      await this.load().catch(() => {}); app.setState({ phase: 'held', who: w, pos: 1, back: null, ...(own ? { own: w } : {}) });
+    } catch (e) { DB.toast(say(e.message)); if (e.message === 'signin') { DB.out(); this.user = null } await this.load().catch(() => {}); app.forceUpdate() } finally { this.wait = false }
+  },
+  async cancel(app, say) { if (this.wait || !this.booked) return; this.wait = true; try { await DB.rpc('cancel_booking', { p_id: this.booked.id }); this.booked = null; await this.load().catch(() => {}); app.setState({ phase: app.state.own === null ? 'find' : 'home' }) } catch (e) { DB.toast(say(e.message)) } finally { this.wait = false } },
+  async join(app, name, tel, pass, has, then) {
+    if (this.wait) return; this.wait = true; let ok = false;
+    try { await (has ? DB.login(tel, pass) : DB.signup(name, tel, pass)); await this.load(); app.setState({ jc: '', jerr: '' }); ok = true } catch (e) { app.setState({ jerr: W1[e.message] ? e.message : 'failed', ...(e.message === 'have_account' ? { has: true } : {}) }) } finally { this.wait = false }
+    if (ok) then();
+  },
+  async bye(app, say) { try { await DB.rpc('delete_me'); this.leave(app) } catch (e) { DB.toast(say(e.message === 'owner' ? 'ownerDel' : e.message)) } },
+  leave(app) { DB.out(); this.user = null; this.setMine([]); this.data(); app.setState({ phase: 'find', own: null, sureDel: false, jn: '', jp: '', jc: '' }) },
+};
+LV.data();
+</script>
+<script>const h=React.createElement,cm=s=>Object.fromEntries(s.split(';').filter(x=>x.trim()).map(x=>{const i=x.indexOf(':');return[x.slice(0,i).trim().replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),x.slice(i+1).trim()]}));
+const get=(p,c)=>p==='true'?true:p==='false'?false:p.split('.').reduce((o,k)=>o?.[k],c);
+const val=(s,c)=>{const m=s.match(/^\{\{ ?([\w.]+) ?\}\}$/);return m?get(m[1],c):s.replace(/\{\{ ?([\w.]+) ?\}\}/g,(_,p)=>get(p,c))};
+const A={class:'className','stroke-width':'strokeWidth','stroke-linecap':'strokeLinecap','stroke-linejoin':'strokeLinejoin',viewbox:'viewBox',onclick:'onClick',onchange:'onChange',onpointerdown:'onPointerDown',onpointerup:'onPointerUp',onpointerleave:'onPointerLeave',onkeydown:'onKeyDown',onscroll:'onScroll',tabindex:'tabIndex'};
+function R(n,c,k){if(n.nodeType===3)return val(n.nodeValue,c);if(n.nodeType!==1)return null;const t=n.tagName.toLowerCase(),kids=(c)=>[...n.childNodes].map((x,i)=>R(x,c,i));
+if(t==='sc-if')return val(n.getAttribute('value'),c)?h(React.Fragment,{key:k},...kids(c)):null;
+if(t==='sc-for')return val(n.getAttribute('list'),c).map((it,i)=>h(React.Fragment,{key:i},...kids({...c,[n.getAttribute('as')]:it})));
+const p={key:k};for(const a of n.attributes){let v=val(a.value,c);if(a.name==='style'&&typeof v==='string')v=cm(v);p[A[a.name]||a.name]=v}return h(t,p,...kids(c))}
+class DCLogic extends React.Component{render(){return[...document.getElementById('t').content.childNodes].map((x,i)=>R(x,this.renderVals(),i))}}
+class Component extends DCLogic {
+state = { shade: 0, phase: null, world: null, pos: null, slot: 14, day: 1, who: null, own: null, back: null, from: null, kind: 'all', pick: null, sent: false, coming: false, story: 0, seen: [], adPage: 0, peek: false, lang: null, langOpen: false, booked: null, remind: true, offer: null, vote: null, svc: 0, sub: 0, mine: false, want: 1, cat: 0, forWho: null, item: null, itemFrom: 'store', cart: {}, orders: [], user: null, jn: '', jp: '', jw: false, jc: '', jerr: '', sms: false, code: null, invited: null, bonus: 0, friends: 0, used: null, log: [], joinFrom: 'points', sureDel: false, rates: [], rt: null, rn: 0, rx: '' };
+get phase() { return this.state.phase || this.props.start || 'open'; }
+get world() { return this.state.world || this.props.world || 'him'; }
+get pos() { return this.state.pos ?? (this.phase === 'open' ? 0.5 : this.phase === 'points' ? 1.5 : ['photo', 'camera', 'check'].includes(this.phase) ? 0 : Number(this.props.look || 1)); }
+componentDidMount() { if (!this.props.start) { this.setState({ pos: 0 }); this.timer = setTimeout(() => this.go(0.5, 1700), 350); } }
+componentWillUnmount() { clearTimeout(this.timer); cancelAnimationFrame(this.raf); }
+go(to, ms, then) {
+clearTimeout(this.timer); cancelAnimationFrame(this.raf);
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ pos: to }); if (then) then(); return; }
+const from = this.pos, t0 = performance.now();
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const step = (now) => {
+const t = Math.min(1, Math.max(0, (now - t0) / ms));
+this.setState({ pos: from + (to - from) * ease(t) });
+if (t < 1) this.raf = requestAnimationFrame(step); else if (then) then();
+};
+this.raf = requestAnimationFrame(step);
+}
+renderVals() {
+const F = "'Mona Sans', 'Noto Sans Arabic', system-ui, sans-serif", s = { ...this.state, booked: LV.booked, log: LV.log, user: LV.user }, phase = this.phase, world = this.world, her = world === 'her', pos = this.pos;
+// each side has two shades of its own colour: dark, and one a step lighter
+const lite = s.shade === 1, C = her
+? { ink: '#FFF3F0', acc: '#F6BDB4', on: '#3A0D1C', sheet: '#FBE9E6', sInk: '#3A0D1C', sAcc: '#8A1F3C', sOn: '#FFF3F0', chip: '#F3D5D0', ...(lite ? { bg: '#54192E', fill: '#7A3449', rgb: '84,25,46' } : { bg: '#2A0A15', fill: '#4B2431', rgb: '42,10,21' }) }
+: { ink: '#F4F0E4', acc: '#E8B85C', on: '#14200F', sInk: '#F4F0E4', sAcc: '#E8B85C', sOn: '#14200F', ...(lite ? { bg: '#173A2C', fill: '#2F5847', sheet: '#1F4737', chip: '#326050', rgb: '23,58,44' } : { bg: '#07110D', fill: '#24352D', sheet: '#0E1F18', chip: '#1D342A', rgb: '7,17,13' }) };
+const LANGS = ['en', 'ar', 'ckb', 'kmr'], lang = s.lang || this.props.lang || 'en', li = LANGS.indexOf(lang), TONGUES = [['en', 'English'], ['ar', 'العربية'], ['ckb', 'سۆرانی'], ['kmr', 'Kurmancî']], rtl = li === 1 || li === 2, x = rtl ? -1 : 1;
+const W = {"men": ["Men", "رجال", "پیاوان", "Mêr"], "women": ["Women", "نساء", "ژنان", "Jin"], "hero": ["See it before\nyou cut it.", "شاهد[|ي] قَصّتك\nقبل أن تقصّ[|ي].", "پێش بڕینی قژت،\nبیبینە.", "Berî birînê\nbibîne."], "tryFree": ["Try it on me, free", "جرّب[|ي]ها الآن مجاناً", "بەخۆڕایی تاقی بکەرەوە", "Belaş li ser xwe biceribîne"], "skip": ["Find a [barber|salon]", "[ابحث عن حلاق|ابحثي عن صالون]", "[سەرتاشێک|سالۆنێک] بدۆزەرەوە", "[Berberekî|Salonekê] bibîne"], "before": ["Hold for before", "اضغط[|ي] لرؤية ما قبل", "دایبگرە بۆ پێشوو", "Ji bo berê bigire"], "bookLook": ["Book this look", "احجز[|ي] هذه القَصّة", "ئەم ستایلە حیجز بکە", "Vî şêweyî rezerve bike"], "done": ["Done", "تم", "تەواو", "Temam"], "photoH": ["First, a photo\nof you.", "أولاً،\nصورة لك.", "سەرەتا،\nوێنەیەکی خۆت.", "Pêşî,\nwêneyekî te."], "photoP": ["Look straight ahead, in good light,\nwith your hair showing.", "انظر[|ي] إلى الأمام، في إضاءة جيدة،\nوشعرك ظاهر.", "ڕاستەوخۆ سەیر بکە، لە ڕووناکیی باشدا،\nبا قژت دیار بێت.", "Rast li pêş binêre, di ronahiyeke baş de,\nbila porê te xuya be."], "take": ["Take a photo", "التقط[|ي] صورة", "وێنە بگرە", "Wêne bikişîne"], "choose": ["Choose from my photos", "اختيار من صوري", "لە وێنەکانم هەڵبژێرە", "Ji wêneyên min hilbijêre"], "privacy": ["Only you can see it. We delete it\nunless you save it.", "لا يراها أحد غيرك. نحذفها\nإلا إذا حفظتها.", "تەنها خۆت دەیبینیت. دەیسڕینەوە\nئەگەر پاشەکەوتی نەکەیت.", "Tenê tu wî dibînî. Eger tu tomar nekî,\nem jê dibin."], "fit": ["Fit your head and hair in the line", "ضع[|ي] رأسك وشعرك داخل الخط", "سەر و قژت بخەرە ناو هێڵەکە", "Ser û porê xwe bixe nav xêzê"], "useH": ["Use this one?", "هل هذه مناسبة؟", "ئەمە باشە؟", "Ev baş e?"], "tries": ["Free tries left: {0}", "التجارب المجانية الباقية: {0}", "تاقیکردنەوەی بەخۆڕایی ماوە: {0}", "Ceribandinên belaş mane: {0}"], "use": ["Use this photo", "استخدم[|ي] هذه الصورة", "ئەم وێنەیە بەکاربهێنە", "Vî wêneyî bi kar bîne"], "another": ["Pick another", "صورة أخرى", "وێنەیەکی تر", "Wêneyekî din"], "same": ["Your face stays the same. Only the hair changes.", "وجهك يبقى كما هو. الشعر فقط يتغيّر.", "دەموچاوت وەک خۆی دەمێنێتەوە. تەنها قژت دەگۆڕێت.", "Rûyê te wek xwe dimîne. Tenê por diguhere."], "nextStory": ["Next story", "الستوري التالي", "ستۆریی دواتر", "Storiya din"], "adsH": ["Stories", "ستوري", "ستۆری", "Storî"], "topDeals": ["Top offers", "عروض مميّزة", "داشکاندنە تایبەتەکان", "Erzaniyên taybet"], "allOf": ["Everything", "كل شيء", "هەموو شتێک", "Her tişt"], "offSpan": ["{0} to {1}", "من {0} إلى {1}", "{0} تا {1}", "{0} heta {1}"], "offAd": ["{0}% off, {1}: {2}", "خصم {0}%، {1}: {2}", "{0}% داشکاندن، {1}: {2}", "{0}% erzanî, {1}: {2}"], "openCal": ["Book", "احجز[|ي]", "حجز بکە", "Veqetîne"], "change": ["Change time", "تغيير الوقت", "گۆڕینی کات", "Demê biguhere"], "cancelIt": ["Cancel it", "إلغاء الحجز", "هەڵوەشاندنەوە", "Betal bike"], "aBack": ["Back", "رجوع", "گەڕانەوە", "Vegere"], "aRemind": ["Reminder", "التذكير", "بیرخستنەوە", "Bîranîn"], "aTime": ["Time", "الوقت", "کات", "Dem"], "aDay": ["Day", "اليوم", "ڕۆژ", "Roj"], "aLook": ["Look", "القَصّة", "ستایل", "Şêwe"], "aCompare": ["Compare before and after", "قارن[|ي] قبل وبعد", "پێش و دوای بەراورد بکە", "Berê û paşê bide ber hev"], "aShoot": ["Take the photo", "التقاط الصورة", "وێنەکە بگرە", "Wêneyî bikişîne"], "aSort": ["Sort by", "الترتيب حسب", "ڕیزکردن بەپێی", "Rêzkirin li gor"], "aMain": ["Main", "الرئيسية", "سەرەکی", "Sereke"], "shades": ["Dark;Light", "غامق;فاتح", "تاریک;ڕوون", "Tarî;Vekirî"], "aShade": ["Colour", "اللون", "ڕەنگ", "Reng"], "aLang": ["Language", "اللغة", "زمان", "Ziman"], "names": ["Rony;Ali;Rebeen;Shilan;Nazdar;Hevi;Lana;Dilnia;Avan;Rose Makeup;Bazaar Perfume", "روني;علي;ريبين;شيلان;نازدار;هيفي;لانا;دلنيا;آفان;روز للمكياج;عطور البازار", "ڕۆنی;عەلی;ڕێبین;شیلان;نازدار;هیڤی;لانا;دڵنیا;ئاڤان;ڕۆز مکیاج;بۆنی بازاڕ", "Ronî;Elî;Rêbîn;Şîlan;Nazdar;Hêvî;Lana;Dilniya;Avan;Roz Makyaj;Bîhnên Bazarê"], "places": ["Hard Cut;Concrete;The old bazaar;Shilan Salon;Nazdar Beauty;Hevi Colour;Lana Nails;Dilnia Skin Care;Avan Makeup;Rose Makeup;Bazaar Perfume", "هارد كت;كونكريت;البازار القديم;صالون شيلان;نازدار بيوتي;هيفي للصبغ;لانا للأظافر;دلنيا للبشرة;آفان للمكياج;روز للمكياج;عطور البازار", "هارد کەت;کۆنکریت;بازاڕی کۆن;سالۆنی شیلان;جوانکاریی نازدار;ڕەنگی هیڤی;نینۆکی لانا;پێستی دڵنیا;مکیاجی ئاڤان;ڕۆز مکیاج;بۆنی بازاڕ", "Hard Cut;Concrete;Bazara kevn;Salona Şîlan;Nazdar Beauty;Rengê Hêvî;Neynûkên Lana;Çermê Dilniya;Makyaja Avan;Roz Makyaj;Bîhnên Bazarê"], "looks": ["You, today;[Low fade|Sleek bob];[Side part|Honey waves];[Swept back|Copper fringe]", "[أنت|أنتِ] اليوم;[فيد منخفض|بوب ناعم];[فرق جانبي|تموّجات عسلية];[شعر للخلف|غرّة نحاسية]", "تۆ، ئەمڕۆ;[فەیدی نزم|بۆبی لووس];[فەرقی لا|شەپۆلی هەنگوینی];[قژ بۆ دواوە|پەرچەمی مسی]", "Tu, îro;[Fade nizm|Boba nerm];[Por ji kêlekê|Pêlên hingivîn];[Por ber bi paş|Perçema sifirî]"], "lookInfos": ["Your photo, untouched;[Short beard, 45 min, 15,000 IQD|Cut and gloss, 90 min, 60,000 IQD];[Full beard, 50 min, 18,000 IQD|Balayage and blow-dry, 3 h, 120,000 IQD];[Moustache, 40 min, 15,000 IQD|Colour and cut, 2.5 h, 95,000 IQD]", "صورتك كما هي;[لحية قصيرة، 45 دقيقة، 15,000 دينار|قص وتلميع، 90 دقيقة، 60,000 دينار];[لحية كاملة، 50 دقيقة، 18,000 دينار|بالياج وسشوار، 3 ساعات، 120,000 دينار];[شارب، 40 دقيقة، 15,000 دينار|صبغ وقص، ساعتان ونصف، 95,000 دينار]", "وێنەکەت وەک خۆی;[ڕیشی کورت، 45 خولەک، 15,000 دینار|بڕین و بریقە، 90 خولەک، 60,000 دینار];[ڕیشی تەواو، 50 خولەک، 18,000 دینار|بالیاژ و سشوار، 3 کاتژمێر، 120,000 دینار];[سمێڵ، 40 خولەک، 15,000 دینار|ڕەنگ و بڕین، 2.5 کاتژمێر، 95,000 دینار]", "Wêneyê te, wek xwe;[Riha kurt, 45 deqe, 15,000 dînar|Birîn û biriqandin, 90 deqe, 60,000 dînar];[Riha tije, 50 deqe, 18,000 dînar|Balayage û zuwakirin, 3 saet, 120,000 dînar];[Simbêl, 40 deqe, 15,000 dînar|Reng û birîn, 2.5 saet, 95,000 dînar]"], "menuHim": ["Cut;Cut and beard;Hot towel shave;Beard only", "قص;قص ولحية;حلاقة بالمنشفة الساخنة;لحية فقط", "بڕین;بڕین و ڕیش;تاشین بە خاولیی گەرم;تەنها ڕیش", "Birîn;Birîn û rih;Traş bi xawliya germ;Tenê rih"], "menuHer": ["Cut and gloss;Party blow-dry;Colour and cut", "قص وتلميع;سشوار للمناسبات;صبغ وقص", "بڕین و بریقە;سشواری ئاهەنگ;ڕەنگ و بڕین", "Birîn û biriqandin;Porê şahiyê;Reng û birîn"], "menuNails": ["Manicure;Gel nails;Manicure and pedicure", "مانيكير;أظافر جل;مانيكير وباديكير", "مانیکیر;نینۆکی جێڵ;مانیکیر و پەدیکیر", "Manîkur;Neynûkên jel;Manîkur û pedîkur"], "menuSkin": ["Facial;Deep cleansing;Facial and brows", "تنظيف بشرة;تنظيف عميق;بشرة وحواجب", "پاککردنەوەی پێست;پاککردنەوەی قووڵ;پێست و برۆ", "Paqijkirina rû;Paqijkirina kûr;Rû û birû"], "menuFace": ["Evening makeup;Lash extensions;Makeup and lashes", "مكياج سهرة;تركيب رموش;مكياج ورموش", "مکیاجی ئێوارە;دانانی برژانگ;مکیاج و برژانگ", "Makyaja êvarê;Bijang;Makyaj û bijang"], "work": ["Work", "أعماله", "کارەکان", "Kar"], "servicesH": ["Services", "الخدمات", "خزمەتگوزارییەکان", "Xizmet"], "reviewsH": ["Reviews", "آراء الزبائن", "بۆچوونی کڕیاران", "Nirxandin"], "placeH": ["Place and hours", "المكان والدوام", "شوێن و کات", "Cih û dem"], "hours": ["Every day, {0} to {1}", "كل يوم، من {0} إلى {1}", "هەموو ڕۆژێک، {0} تا {1}", "Her roj, {0} heta {1}"], "mins": ["{0} min", "{0} دقيقة", "{0} خولەک", "{0} deqe"], "nextAt": ["Next free: {0} {1}", "أقرب موعد: {0} {1}", "نزیکترین کات: {0} {1}", "Dema vala: {0} {1}"], "reviewers": ["[Omar;Saman;Zana|Suzan;Tara;Maryam]", "[عمر;سامان;زانا|سوزان;تارا;مريم]", "[عومەر;سامان;زانا|سوزان;تارا;مەریەم]", "[Omer;Saman;Zana|Suzan;Tara;Meryem]"], "reviewT": ["Clean work, and right on time.;Exactly what I asked for.;Friendly place. I will come back.", "شغل نظيف وعلى الوقت تماماً.;تماماً كما طلبت.;مكان لطيف، سأعود.", "کاری پاک و لە کاتی خۆیدا.;ڕێک وەک داوام کرد.;شوێنێکی خۆش، دێمەوە.", "Karekî paqij û di wextê xwe de.;Tam wek min xwest.;Cihekî xweş e, ez ê vegerim."], "works0": ["Low fade;Full beard;Hot towel;Side part", "فيد منخفض;لحية كاملة;منشفة ساخنة;فرق جانبي", "فەیدی نزم;ڕیشی تەواو;خاولیی گەرم;فەرقی لا", "Fade nizm;Riha tije;Xawliya germ;Por ji kêlekê"], "works1": ["Skin fade;Line-up;Curly top;Short beard", "فيد كامل;تحديد;شعر مجعّد;لحية قصيرة", "فەیدی تەواو;هێڵکاری;قژی لوول;ڕیشی کورت", "Fade tije;Xêz;Porê xelek;Riha kurt"], "works2": ["Scissor cut;Moustache;Straight razor;Swept back", "قص بالمقص;شارب;موس;شعر للخلف", "بڕین بە مەقەست;سمێڵ;گوێزان;قژ بۆ دواوە", "Birîna bi meqesê;Simbêl;Gûzan;Por ber bi paş"], "works3": ["Honey waves;Sleek bob;Straight and glossy;Soft layers", "تموّجات عسلية;بوب ناعم;أملس لامع;طبقات ناعمة", "شەپۆلی هەنگوینی;بۆبی لووس;ڕاست و بریقەدار;چینی نەرم", "Pêlên hingivîn;Boba nerm;Rast û biriqî;Qatên nerm"], "works4": ["Bridal bun;Big blow-dry;Braids;High ponytail", "كعكة عروس;سشوار كثيف;ضفائر;ذيل حصان", "قژی بووک;سشواری گەورە;کەزی;قژی بەستراو", "Porê bûkê;Sişwara mezin;Kezî;Por girêdayî"], "works5": ["Copper;Caramel highlights;Cherry brown;Ash blonde", "نحاسي;خصل كراميل;بني كرزي;أشقر رمادي", "مسی;هایلایتی کارامێل;قاوەیی گێلاسی;زەردی خۆڵەمێشی", "Sifirî;Xêzên karamel;Qehweyî kirazî;Zerê xwelî"], "works6": ["Red manicure;Gel nails;French tips;Pedicure", "مانيكير أحمر;أظافر جل;فرنش;باديكير", "مانیکیری سوور;نینۆکی جێڵ;فرێنچ;پەدیکیر", "Manîkura sor;Neynûkên jel;French;Pedîkur"], "works7": ["Clay mask;Deep cleansing;Brow shaping;Clear skin", "ماسك طين;تنظيف عميق;رسم حواجب;بشرة صافية", "ماسکی قوڕ;پاککردنەوەی قووڵ;ڕێکخستنی برۆ;پێستی پاک", "Maska herriyê;Paqijkirina kûr;Birû;Çermê zelal"], "works8": ["Smoky eyes;Lash extensions;Evening makeup;Matte lips", "عيون سموكي;رموش;مكياج سهرة;شفاه مات", "چاوی سمۆکی;برژانگ;مکیاجی ئێوارە;لێوی مات", "Çavên smoky;Bijang;Makyaja êvarê;Lêvên mat"], "types": ["Barber;Coiffeur;Nail studio;Skin care;Makeup and lashes;Makeup shop;Perfume shop", "حلاق;كوافير;أظافر;عناية بالبشرة;مكياج ورموش;محل مكياج;محل عطور", "سەرتاش;کوافێر;نینۆک;چاودێریی پێست;مکیاج و برژانگ;فرۆشگای مکیاج;فرۆشگای بۆن", "Berber;Kuafor;Neynûk;Çerm;Makyaj û bijang;Dikana makyajê;Dikana bîhnê"], "week": ["Fri;Sat;Sun;Mon;Tue;Wed;Thu", "جمعة;سبت;أحد;اثنين;ثلاثاء;أربعاء;خميس", "هەینی;شەممە;یەک;دوو;سێ;چوار;پێنج", "În;Şem;Yek;Du;Sê;Çar;Pênc"], "long": ["Today;Tomorrow;Sunday 27 December;Monday 28 December;Tuesday 29 December;Wednesday 30 December;Thursday 31 December", "اليوم;غداً;الأحد 27 كانون الأول;الاثنين 28 كانون الأول;الثلاثاء 29 كانون الأول;الأربعاء 30 كانون الأول;الخميس 31 كانون الأول", "ئەمڕۆ;سبەی;یەکشەممە 27ی کانوونی یەکەم;دووشەممە 28ی کانوونی یەکەم;سێشەممە 29ی کانوونی یەکەم;چوارشەممە 30ی کانوونی یەکەم;پێنجشەممە 31ی کانوونی یەکەم", "Îro;Sibê;Yekşem, 27ê Kanûnê;Duşem, 28ê Kanûnê;Sêşem, 29ê Kanûnê;Çarşem, 30ê Kanûnê;Pêncşem, 31ê Kanûnê"], "salon": ["Women's salon", "صالون نسائي", "سالۆنی ژنان", "Salona jinan"], "barber": ["Barber", "حلاق", "سەرتاش", "Berber"], "km": ["{0} km", "{0} كم", "{0} کم", "{0} km"], "rated": ["rated {0}", "تقييم {0}", "نمرە {0}", "nirx {0}"], "sep": [", ", "، ", "، ", ", "], "sorts": ["Nearby;Top rated;Offers;Low price", "الأقرب;الأعلى تقييماً;عروض;الأقل سعراً", "نزیکترین;باشترین نمرە;داشکاندن;هەرزانترین", "Nêzîktirîn;Baştirîn;Erzanî;Erzantirîn"], "storyT": ["Honey waves;Clean at the back;Forty years, same comb;The new palette is here;New oud in the bazaar", "تموّجات عسلية;نظيف من الخلف;أربعون سنة والمشط نفسه;وصلت الباليت الجديدة;عود جديد في البازار", "شەپۆلی هەنگوینی;پشتەوەی خاوێن;چل ساڵ، هەمان شانە;پالێتی نوێ گەیشت;عوودی نوێ لە بازاڕ", "Pêlên hingivîn;Paş paqij e;Çil sal, heman şeh;Paleta nû hat;Ûda nû li bazarê"], "storyA": ["Story from {0}: {1}", "ستوري {0}: {1}", "ستۆریی {0}: {1}", "Storiya {0}: {1}"], "see": ["See {0}", "صفحة {0}", "بینینی {0}", "{0} bibîne"], "my": ["My [barber|salon]", "[حلاقي|صالوني]", "[سەرتاشەکەم|سالۆنەکەم]", "[Berberê|Salona] min"], "make": ["Make this my [barber|salon]", "[اجعله حلاقي|اجعليه صالوني]", "بیکە بە [سەرتاشی|سالۆنی] من", "Bike [berberê|salona] min"], "making": ["Trying the {0}", "نجرّب {0}", "{0} تاقی دەکەینەوە", "Em {0} diceribînin"], "hold": ["Book {0}", "احجز[|ي] {0}", "{0} حجز بکە", "{0} veqetîne"], "askFor": ["Ask for {0}", "اطلب[|ي] {0}", "داوای {0} بکە", "{0} bixwaze"], "asked": ["We asked {0}. You get a message as soon as the time is confirmed.", "أرسلنا طلبك إلى {0}. تصلك رسالة فور تأكيد الوقت.", "داوامان لە {0} کرد. کە کاتەکە پشتڕاست کرایەوە، نامەت بۆ دێت.", "Me ji {0} pirsî. Gava dem were piştrastkirin, peyamek ji te re tê."], "keep": ["Booked with {0}.", "الكرسي محجوز لك عند {0}.", "{0} کورسییەکەت بۆ دەگرێت.", "{0} kursî ji te re digire."], "keepLook": ["Booked with {0} for your {1}.", "الكرسي محجوز لك عند {0}: {1}.", "{0} کورسییەکەت بۆ دەگرێت: {1}.", "{0} kursî ji te re digire: {1}."], "keepPrice": ["Booked with {0}: {1}, {2} IQD.", "الكرسي محجوز لك عند {0}: {1}، {2} دينار.", "{0} کورسییەکەت بۆ دەگرێت: {1}، {2} دینار.", "{0} kursî ji te re digire: {1}, {2} dînar."], "knows": ["{0} knows you are coming.", "وصل تأكيدك إلى {0}.", "{0} دەزانێت کە دێیت.", "{0} dizane ku tu têyî."], "at": ["{0} at {1}, {2} km from you.", "{0} في {1}، على بعد {2} كم منك.", "{0} لە {1}، {2} کم لێتەوە.", "{0}, {1}, {2} km dûrî te."], "coming": ["I'm coming", "أنا قادم[|ة]", "دێم", "Ez têm"], "seeYou": ["See you there", "نراك هناك", "لەوێ دەتبینین", "Li wir hev dibînin"], "visit4": ["This is visit 4 of 5.\nOne more and the next is free.", "هذه زيارتك 4 من 5.\nزيارة واحدة بعد، والتالية مجاناً.", "ئەمە سەردانی 4 لە 5ە.\nیەکی تر، و ئەوەی دواتر بەخۆڕاییە.", "Ev serdana 4 ji 5 e.\nYek din, û ya piştre belaş e."], "your": ["Your [barber|hairdresser]", "[حلاقك|كوافيرتك]", "[سەرتاشەکەت|ئارایشتگەرەکەت]", "[Berberê|Porçêkera] te"], "newHere": [", new here", "، جديد هنا", "، لێرە نوێیە", ", li vir nû ye"], "info": ["{0}, {1} km. Rated {2} by {3}", "{0}، {1} كم. تقييم {2} ({3})", "{0}، {1} کم. نمرە {2} ({3})", "{0}, {1} km. Nirx {2} ({3})"], "copied": ["Link copied", "نُسخ الرابط", "لینک کۆپی کرا", "Lînk hat kopîkirin"], "send": ["Send to someone", "إرسال لشخص", "بۆ کەسێک بنێرە", "Ji kesekî re bişîne"], "other": ["[Coiffeur and beauty, for her|Barbers, for him]", "[كوافير وتجميل للنساء|حلاقون للرجال]", "[کوافێر و جوانکاری، بۆ ژنان|سەرتاش، بۆ پیاوان]", "[Kuafor û bedewî, ji bo jinan|Berber, ji bo mêran]"], "near": ["Near you", "قريب منك", "نزیک لە تۆ", "Nêzîkî te"], "pickNear": ["{0} near you", "{0} قريباً منك", "{0} لە نزیکت", "{0} nêzîkî te"], "kinds": ["Barbers;Coiffeur;Beauty;Shopping", "حلاقون;كوافير;تجميل;تسوّق", "سەرتاش;کوافێر;جوانکاری;فرۆشگا", "Berber;Kuafor;Bedewî;Firoşgeh"], "subHer": ["All;Cut;Colour;Blow-dry;Bridal", "الكل;قص;صبغ;سشوار;عرايس", "هەموو;بڕین;ڕەنگ;سشوار;بووک", "Hemû;Birîn;Reng;Sişwar;Bûk"], "subBeauty": ["All;Nails;Manicure;Skin;Makeup;Lashes;Brows", "الكل;أظافر;مانيكير;بشرة;مكياج;رموش;حواجب", "هەموو;نینۆک;مانیکیر;پێست;مکیاج;برژانگ;برۆ", "Hemû;Neynûk;Manîkur;Çerm;Makyaj;Bijang;Birû"], "aSub": ["Service", "الخدمة", "خزمەتگوزاری", "Xizmet"], "offLine": ["{0}% off, {1}, {2} to {3}", "خصم {0}%، {1}، من {2} إلى {3}", "{0}% داشکاندن، {1}، {2} تا {3}", "{0}% erzanî, {1}, {2} heta {3}"], "offDay": ["{0}% off, {1}", "خصم {0}%، {1}", "{0}% داشکاندن، {1}", "{0}% erzanî, {1}"], "everyDay": ["every day", "كل يوم", "هەموو ڕۆژێک", "her roj"], "loyal": ["After {0} visits, the next is free", "بعد {0} زيارات، التالية مجاناً", "دوای {0} سەردان، ئەوەی دواتر بەخۆڕاییە", "Piştî {0} serdanan, ya din belaş e"], "visitN": ["This is visit {0} of {1}.\nThen the next one is free.", "هذه زيارتك {0} من {1}.\nبعدها، التالية مجاناً.", "ئەمە سەردانی {0} لە {1}ە.\nدوای ئەوە، ئەوەی دواتر بەخۆڕاییە.", "Ev serdana {0} ji {1} e.\nPiştî wê, ya din belaş e."], "visitFree": ["This visit is free.\nThank you for coming back.", "هذه الزيارة مجانية.\nشكراً لعودتك.", "ئەم سەردانە بەخۆڕاییە.\nسوپاس کە گەڕایتەوە.", "Ev serdan belaş e.\nSpas ku tu vegeriyayî."], "free": ["free", "مجاناً", "بەخۆڕایی", "belaş"], "keepFree": ["Booked with {0}: {1}, free.", "الكرسي محجوز لك عند {0}: {1}، مجاناً.", "{0} کورسییەکەت بۆ دەگرێت: {1}، بەخۆڕایی.", "{0} kursî ji te re digire: {1}, belaş."], "noOffers": ["No offers right now.", "لا عروض الآن.", "ئێستا داشکاندن نییە.", "Niha erzanî tune."], "prodOffers": ["Products on offer", "منتجات عليها عرض", "بەرهەمی داشکێنراو", "Berhemên erzan"], "shopsH": ["Shops", "المحلات", "فرۆشگاکان", "Dikan"], "photosH": ["Photos", "صور", "وێنەکان", "Wêne"], "reviewS": ["All original, and well packed.;Better price than the market.;Friendly place. I will come back.", "كل شيء أصلي ومغلّف جيداً.;السعر أفضل من السوق.;مكان لطيف، سأعود.", "هەمووی ڕەسەنە و باش پێچراوە.;نرخی لە بازاڕ باشترە.;شوێنێکی خۆش، دێمەوە.", "Hemû orîjînal e û baş pêçayî ye.;Biha ji bazarê çêtir e.;Cihekî xweş e, ez ê vegerim."], "answer": ["{0} answered: {1}", "ردّ {0}: {1}", "وەڵامی {0}: {1}", "Bersiva {0}: {1}"], "rate": ["Rate your visit", "قيّم[|ي] زيارتك", "سەردانەکەت هەڵبسەنگێنە", "Serdana xwe binirxîne"], "rateIt": ["Rate", "تقييم", "نمرە", "Nirx"], "rateH": ["How was {0}?", "كيف كان {0}؟", "{0} چۆن بوو؟", "{0} çawa bû?"], "rateP": ["Others see your first name and what you write. The shop can answer, but cannot delete it.", "يرى الآخرون اسمك الأول وما تكتب[|ين]. يستطيع المحل الرد، ولا يستطيع الحذف.", "ئەوانی تر ناوی یەکەمت و نووسینەکەت دەبینن. دوکانەکە دەتوانێت وەڵام بداتەوە، ناتوانێت بیسڕێتەوە.", "Yên din navê te yê pêşî û nivîsa te dibînin. Dikan dikare bersivê bide, lê nikare jê bibe."], "rateT": ["Write a line, if you like", "اكتب[|ي] سطراً إن أردت", "ئەگەر حەزت لێیە دێڕێک بنووسە", "Heke bixwazî rêzekê binivîse"], "rateGo": ["Send my review", "إرسال التقييم", "هەڵسەنگاندنەکەم بنێرە", "Nirxandina min bişîne"], "aStars": ["{0} of 5 stars", "{0} من 5 نجوم", "{0} لە 5 ئەستێرە", "{0} ji 5 stêrkan"], "with": ["{0} {1} with {2}", "{0} {1} مع {2}", "{0} {1} لەگەڵ {2}", "{0} {1} bi {2} re"], "remindOn": ["We remind you the day before", "نذكّرك قبل الموعد بيوم", "ڕۆژێک پێشتر بیرت دەخەینەوە", "Em rojek berê bîra te dixin"], "remindOff": ["No reminder", "بدون تذكير", "بێ بیرخستنەوە", "Bê bîranîn"], "noteOff": ["IQD for {0}, instead of {1}", "دينار: {0}، بدلاً من {1}", "دینار بۆ {0}، لەجیاتی {1}", "dînar ji bo {0}, li şûna {1}"], "noteUsual": ["IQD for {0}, the usual price", "دينار: {0}، السعر المعتاد", "دینار بۆ {0}، نرخی ئاسایی", "dînar ji bo {0}, bihayê asayî"], "iqd": ["{0} IQD", "{0} دينار", "{0} دینار", "{0} dînar"], "takeT": ["Take {0}", "احجز[|ي] {0}", "{0} بگرە", "{0} bigire"], "tap": ["Tap to pick", "اضغط[|ي] للاختيار", "دەستی لێبدە", "Pêl bike"], "withPct": ["You're with the {0}%.", "أنت مع {0}%.", "تۆ لەگەڵ {0}%یت.", "Tu bi {0}% re yî."], "which": ["Which one would you wear?", "أيهما تختار[|ين]؟", "کامیان هەڵدەبژێریت؟", "Tu kîjanê hildibijêrî?"], "added": ["5 points added.", "أضفنا لك 5 نقاط.", "5 خاڵ زیادکرا.", "5 puan hatin zêdekirin."], "every": ["Every vote is 5 points.", "كل تصويت 5 نقاط.", "هەر دەنگێک 5 خاڵە.", "Her deng 5 puan e."], "have": ["You have {0}, and 300 is a free [beard trim|blow-dry].", "رصيدك {0}، وعند 300: [تشذيب لحية|سشوار] مجاني.", "{0} خاڵت هەیە. بە 300 خاڵ: [ڕێکخستنی ڕیش|سشوار] بەخۆڕایی.", "{0} puanên te hene. Bi 300 puanan: [rih|por] belaş."], "tryOn": ["Try the {0} on me", "جرّب[|ي] {0}", "{0} تاقی بکەرەوە", "Li ser xwe biceribîne: {0}"], "nav": ["Find;My [barber|salon];Try;Offers;Points", "بحث;[حلاقي|صالوني];تجربة;عروض;نقاط", "گەڕان;[سەرتاشم|سالۆنم];ستایل;داشکاندن;خاڵ", "Bigere;[Berber|Salon];Şêwe;Erzanî;Puan"], "none": ["No [barber|salon] yet", "[لا حلاق بعد|لا صالون بعد]", "هێشتا [سەرتاشت|سالۆنت] نییە", "Hê [berberê|salona] te tune"], "noneWhy": ["Pick one you like. Your next visit and free times will show here.", "[اختر من يعجبك|اختاري ما يعجبك]. موعدك القادم والأوقات الفارغة ستظهر هنا.", "ئەوەی حەزت لێیە هەڵبژێرە. نۆرەی داهاتوو و کاتە بەتاڵەکان لێرە دەردەکەون.", "Yê ku tu jê hez dikî hilbijêre. Randevûya te û demên vala dê li vir xuya bibin."], "forWho": ["Everyone;For men;For women", "الكل;للرجال;للنساء", "هەموو;بۆ پیاوان;بۆ ژنان", "Hemû;Ji bo mêran;Ji bo jinan"], "cats": ["All;Perfume;Hair;Beard;Skin;Makeup;Nails;Offers", "الكل;عطور;شعر;لحية;بشرة;مكياج;أظافر;عروض", "هەموو;بۆن;قژ;ڕیش;پێست;مکیاج;نینۆک;داشکاندن", "Hemû;Bîhn;Por;Rih;Çerm;Makyaj;Neynûk;Erzanî"], "prods": ["Oud perfume;Rose perfume;Hair cream;Hair oil;Shampoo;Beard oil;Matte clay;Hand cream;Face cream;Face serum;Red lipstick;Nail polish;Mascara;Foundation;Eyeshadow palette;Blush;Musk perfume;Bakhoor", "عطر عود;عطر ورد;كريم شعر;زيت شعر;شامبو;زيت لحية;واكس مطفي;كريم يدين;كريم وجه;سيروم وجه;حمرة;طلاء أظافر;ماسكارا;كريم أساس;باليت ظلال;بلاشر;عطر مسك;بخور", "بۆنی عوود;بۆنی گوڵ;کرێمی قژ;زەیتی قژ;شامپۆ;زەیتی ڕیش;واکسی مات;کرێمی دەست;کرێمی دەموچاو;سیرۆمی دەموچاو;سووراو;بۆیەی نینۆک;ماسکارا;فاوندەیشن;پالێتی سێبەری چاو;بلاشەر;بۆنی میسک;بخوور", "Bîhna ûdê;Bîhna gulê;Krema por;Rûnê por;Şampo;Rûnê rihê;Waksa mat;Krema destan;Krema rû;Seruma rû;Lêvsork;Boyaxa neynûkan;Maskara;Fondoten;Paleta siya çavan;Blaşer;Bîhna miskê;Bixûr"], "prodH": ["Products", "المنتجات", "بەرهەمەکان", "Berhem"], "bag": ["Bag", "السلة", "سەبەتە", "Selik"], "add": ["Add to bag", "أضف[|ي] إلى السلة", "بیخەرە سەبەتە", "Têxe selikê"], "seeBag": ["In your bag. See it", "في السلة. افتح[|ي]ها", "لە سەبەتەدایە. بیبینە", "Di selikê de ye. Bibîne"], "left": ["{0} left", "بقي {0}", "{0} ماوە", "{0} mane"], "out": ["Sold out", "نفد", "تەواو بووە", "Qediya"], "soldAt": ["Sold at {0}, {1} km", "يباع في {0}، {1} كم", "لە {0} دەفرۆشرێت، {1} کم", "Li {0} tê firotin, {1} km"], "pickup": ["Reserve it and the shop keeps it for you.", "احجز[|ي]ه والمحل يحتفظ به لك.", "بیگرە، دوکانەکە بۆت هەڵدەگرێت.", "Veqetîne, dikan ji te re diparêze."], "reserve": ["Reserve, {0} IQD", "احجز[|ي]، {0} دينار", "بیگرە، {0} دینار", "Veqetîne, {0} dînar"], "reserved": ["Reserved for you", "محجوز لك", "بۆ تۆ گیراوە", "Ji te re veqetandî"], "bagEmpty": ["Your bag is empty", "السلة فارغة", "سەبەتەکەت بەتاڵە", "Selika te vala ye"], "payAt": ["{0} IQD, {1}", "{0} دينار، {1}", "{0} دینار، {1}", "{0} dînar, {1}"], "pickedUp": ["Received", "تم الاستلام", "وەرگیرا", "Hat standin"], "noProd": ["Nothing here yet.", "لا يوجد شيء هنا بعد.", "هێشتا هیچ لێرە نییە.", "Hê li vir tiştek tune."], "crew": ["Staff: {0}. Chairs: {1}.", "العاملون: {0}. الكراسي: {1}.", "کارمەند: {0}. کورسی: {1}.", "Karmend: {0}. Kursî: {1}."], "aLess": ["One less", "أقل بواحد", "یەک کەمتر", "Yek kêmtir"], "aMore": ["One more", "أكثر بواحد", "یەکی تر", "Yek zêdetir"], "joinH": ["Your name and number", "اسمك ورقمك", "ناو و ژمارەکەت", "Nav û hejmara te"], "joinP": ["Only this once. No email, no password.", "مرة واحدة فقط. بلا إيميل وبلا كلمة سر.", "تەنها ئەم جارە. بێ ئیمەیڵ و بێ وشەی نهێنی.", "Tenê vê carê. Bê e-name û bê şîfre."], "nameL": ["Name", "الاسم", "ناو", "Nav"], "telL": ["Phone number", "رقم الهاتف", "ژمارەی مۆبایل", "Hejmara telefonê"], "waOnly": ["WhatsApp only, no calls", "واتساب فقط، بلا اتصال", "تەنها واتساپ، بێ پەیوەندی", "Tenê WhatsApp, bê telefon"], "sendCode": ["Send me a code", "أرسل[|ي] لي الرمز", "کۆدم بۆ بنێرە", "Kodê ji min re bişîne"], "whoSees": ["Only the shop you book with sees your number.", "لا يرى رقمك إلا المحل الذي تحجز[|ين] عنده.", "تەنها ئەو شوێنەی حیجزی لێ دەکەیت ژمارەکەت دەبینێت.", "Tenê dikana ku tu lê vediqetînî hejmara te dibîne."], "badName": ["Write your name.", "اكتب[|ي] اسمك.", "ناوت بنووسە.", "Navê xwe binivîse."], "badTel": ["Check the number, like 0750 123 4567.", "تأكد[|ي] من الرقم، مثل 0750 123 4567.", "ژمارەکە بپشکنە، وەک 0750 123 4567.", "Hejmarê kontrol bike, wek 0750 123 4567."], "codeH": ["Enter the code", "أدخل[|ي] الرمز", "کۆدەکە بنووسە", "Kodê binivîse"], "codeWa": ["Sent on WhatsApp to {0}", "أُرسل على واتساب إلى {0}", "بە واتساپ نێردرا بۆ {0}", "Bi WhatsApp ji {0} re hat şandin"], "codeSms": ["Sent by SMS to {0}", "أُرسل برسالة SMS إلى {0}", "بە SMS نێردرا بۆ {0}", "Bi SMS ji {0} re hat şandin"], "bySms": ["Send it by SMS", "إرساله برسالة SMS", "بە SMS بینێرە", "Bi SMS bişîne"], "demoCode": ["Prototype: nothing is sent. The code is 1234.", "نموذج: لا نرسل شيئاً. الرمز هو 1234.", "نموونە: هیچ نانێردرێت. کۆدەکە 1234ە.", "Nimûne: tiştek nayê şandin. Kod 1234 e."], "badCode": ["That code is not right.", "الرمز غير صحيح.", "کۆدەکە هەڵەیە.", "Kod ne rast e."], "signIn": ["Sign in", "دخول", "چوونەژوورەوە", "Têkeve"], "editMe": ["Change name or number", "تغيير الاسم أو الرقم", "گۆڕینی ناو یان ژمارە", "Nav an hejmarê biguhere"], "delMe": ["Delete my account", "حذف حسابي", "سڕینەوەی هەژمارەکەم", "Hesabê min jê bibe"], "delSure": ["Sure? Tap again to delete", "متأكد[|ة]؟ اضغط[|ي] مرة ثانية للحذف", "دڵنیایت؟ دووبارە دابگرە بۆ سڕینەوە", "Bawer î? Ji bo jêbirinê dîsa pêl bike"], "stats": ["Booked this year;Visits;Points", "حجوزات هذه السنة;زيارات;نقاط", "حیجزی ئەمساڵ;سەردان;خاڵ", "Rezerveyên îsal;Serdan;Puan"], "invH": ["Invite a friend", "ادع[|ي] صديق[اً|ة]", "هاوڕێیەک بانگهێشت بکە", "Hevalekî vexwîne"], "invP": ["When a friend signs up with your link, you each get 2 more tries.", "عندما يسجّل صديقك من رابطك، يحصل كل منكما على تجربتين إضافيتين.", "کاتێک هاوڕێکەت بە لینکەکەت تۆمار دەبێت، هەریەکەتان 2 تاقیکردنەوەی زیاتر وەردەگرن.", "Gava hevalê te bi lînka te tomar dibe, her yek ji we 2 ceribandinên din distîne."], "invLine": ["Friends joined: {0} of 5. Free tries left: {1}", "أصدقاء انضموا: {0} من 5. التجارب الباقية: {1}", "هاوڕێی بەشداربوو: {0} لە 5. تاقیکردنەوەی ماوە: {1}", "Hevalên hatine: {0} ji 5. Ceribandinên mane: {1}"], "invGo": ["Send my link", "أرسل[|ي] رابطي", "لینکەکەم بنێرە", "Lînka min bişîne"], "invMsg": ["Try a new haircut on your own photo before you cut it, then book. Free:", "جرّب قَصّة جديدة على صورتك قبل أن تقصّ، ثم احجز. مجاناً:", "پێش بڕین، ستایلێکی نوێ لەسەر وێنەی خۆت تاقی بکەرەوە، پاشان حیجز بکە. بەخۆڕایی:", "Berî birînê şêweyekî nû li ser wêneyê xwe biceribîne, paşê veqetîne. Belaş:"], "shopMsg": ["Look at {0} on barber:", "شاهد {0} على barber:", "سەیری {0} بکە لە barber:", "Li {0} binêre, li ser barber:"], "invited": ["A friend invited you. Sign up and get 2 more tries.", "دعاك صديق. سجّل[|ي] واحصل[|ي] على تجربتين إضافيتين.", "هاوڕێیەک بانگهێشتی کردوویت. تۆمار بە و 2 تاقیکردنەوەی زیاتر وەربگرە.", "Hevalekî te vexwend. Tomar bibe û 2 ceribandinên din bistîne."], "noTry": ["No tries left this week", "انتهت تجارب هذا الأسبوع", "ئەم هەفتەیە تاقیکردنەوە نەماوە", "Vê hefteyê ceribandin neman"], "demoFriend": ["Prototype: a friend signed up", "نموذج: صديق سجّل", "نموونە: هاوڕێیەک تۆمار بوو", "Nimûne: hevalek tomar bû"]};
+Object.assign(W, LV.words);
+const sex = (v) => v.replace(/\[([^|\]]*)\|([^\]]*)\]/g, her ? '$2' : '$1');
+const t = Object.fromEntries(Object.entries(W).map(([k, v]) => [k, sex(v[li])])), f = (k, ...a) => a.reduce((o, v, i) => o.replace('{' + i + '}', v), t[k]), list = (k) => t[k].split(';');
+const lc = (v) => v.toLowerCase(), NAMES = list('names'), PLACES = list('places');
+const LOOKS = list('looks').map((v, i) => [v, list('lookInfos')[i]]);
+// what an owner filled in on the dashboard wins over the samples
+const OWNER = (w) => (window.SHOPDATA || {})[w] || {};
+const hid = (w) => !(window.SHOPDATA || {})[w] || !!OWNER(w).hidden, star = (h) => (h ? (OWNER(3).fresh ? 4 : 3) : OWNER(0).fresh ? 1 : 0), COVERS = ["../img/c_mb.webp", "../img/c_sa.webp", "../img/c_sr.webp", "../img/c_wb.webp", "../img/c_sn.webp", "../img/c_sv.webp", "../img/c_b1.webp", "../img/c_b2.webp", "../img/c_b3.webp", "../img/c_b4.webp", "../img/c_b5.webp"]; LV.extra.forEach((x) => COVERS.push(COVERS[[0, 3, 6, 7][x.type]]));
+const SHOPS = [
+{ name: NAMES[0], place: PLACES[0], her: false, km: 0.8, rate: 4.9, votes: 124, mult: 1, live: true },
+{ name: NAMES[1], place: PLACES[1], her: false, km: 1.2, rate: 4.7, votes: 88, mult: 0.8, live: true },
+{ name: NAMES[2], place: PLACES[2], her: false, km: 1.6, rate: 4.6, votes: 41, mult: 0.6, live: false },
+{ name: NAMES[3], place: PLACES[3], her: true, km: 0.9, rate: 4.8, votes: 210, mult: 1, live: true },
+{ name: NAMES[4], place: PLACES[4], her: true, km: 1.4, rate: 4.9, votes: 156, mult: 0.9, live: true },
+{ name: NAMES[5], place: PLACES[5], her: true, km: 2.1, rate: 4.5, votes: 33, mult: 0.75, live: false },
+{ name: NAMES[6], place: PLACES[6], her: true, type: 2, km: 0.7, rate: 4.9, votes: 97, mult: 1, live: true },
+{ name: NAMES[7], place: PLACES[7], her: true, type: 3, km: 1.1, rate: 4.8, votes: 64, mult: 1, live: true },
+{ name: NAMES[8], place: PLACES[8], her: true, type: 4, km: 1.8, rate: 4.7, votes: 52, mult: 1, live: true },
+{ name: NAMES[9], place: PLACES[9], her: true, type: 5, km: 0.9, rate: 4.8, votes: 73, mult: 1, live: true },
+{ name: NAMES[10], place: PLACES[10], her: false, type: 6, km: 1.6, rate: 4.7, votes: 58, mult: 1, live: true }, ...LV.extra].map((p, w) => { const mine = s.rates.filter((r) => r.w === w), v0 = OWNER(w).fresh ? 0 : p.votes, votes = v0 + mine.length; return { type: p.her ? 1 : 0, ...p, votes, rate: votes ? (p.rate * v0 + mine.reduce((a, r) => a + r.n, 0)) / votes : 0, name: p.name, place: OWNER(w).name || p.place }; });
+// 9 and 10 sell goods only: no chairs, no services, no bookings
+const ALL = SHOPS.map((_, w) => w), isRetail = (w) => w === 9 || w === 10;
+// three sections; hair and beauty also narrow down by service: shop -> which line of its price list the chip means
+const kind = s.kind === 'all' ? (her ? 'her' : 'him') : s.kind, SUB = [], sub = Math.min(s.sub, Math.max(0, SUB.length - 1));
+const line = (w) => (sub && SUB[sub][w]) || 0, week7 = [0, 1, 2, 3, 4, 5, 6];
+// each owner's own offers: percent, weekdays (0 is Sunday) and hours; the numbers here are only the samples
+// a paid ad is an offer with dates: a and b count days from today, only is one service or one product
+const span = (a, b) => week7.slice(a, b + 1).map((d) => (DB.dow() + d) % 7), ad = (pct, only, a, b) => ({ pct, only, a, b, days: span(a, b), from: 0, to: 25 });
+const DEALS = (w) => OWNER(w).offs || (OWNER(w).fresh ? [] : w === 0 ? [{ pct: 20, days: week7, from: 0, to: 6 }, ad(30, 0, 0, 1)] : w === 2 ? [ad(20, 2, 0, 6)] : w === 3 ? [ad(20, 0, 0, 2)] : w === 9 ? [ad(20, 'p14', 0, 6)] : w === 10 ? [ad(15, null, 0, 0)] : [{ pct: [0, 0, 10, 20, 0, 15, 15, 0, 10, 0][w], days: week7, from: 0, to: 6 }].filter((o) => o.pct));
+const hits = (o, d, i, x) => (o.only == null || o.only === x) && o.days.includes((DB.dow() + d) % 7) && i >= o.from && i < o.to, pct = (w, d, i, x) => Math.max(0, ...DEALS(w).filter((o) => hits(o, d, i, x)).map((o) => o.pct)), OFF = ALL.map((w) => Math.max(0, ...DEALS(w).map((o) => o.pct)));
+const off5 = (k, p) => Math.round(k * (1 - p / 100) * 2) / 2, LOYAL = (w) => +(OWNER(w).loyal ?? (isRetail(w) || OWNER(w).fresh ? 0 : [5, 5, 0, 5, 6, 0, 5, 4, 5][w]));
+// every visit at this shop except no-shows; after LOYAL of them the next is free, then it starts again
+const seenAt = (w, log) => log.filter((b) => b.who === w && !(OWNER(w).missed || []).includes(b.day + '-' + b.slot)).length;
+const isFree = (w) => { const N = LOYAL(w); return N > 0 && seenAt(w, s.back === 'card' && s.phase === 'book' ? s.log.slice(0, -1) : s.log) % (N + 1) === N; };
+const cut = (w, k, i, d, x) => (isFree(w) ? 0 : off5(k, pct(w, d, i, x)));
+const inKind = (w) => !hid(w) && kind === ['him', 'her', 'beauty', 'beauty', 'beauty'][SHOPS[w].type] && (!sub || w in SUB[sub]), cuts = (w) => SHOPS[w].type < 2;
+const MENU = (w) => isRetail(w) ? [['', 0]] : ((d) => (OWNER(w).serv ? OWNER(w).serv.map(([name, k], i) => [name || (d[i] || ['?'])[0], +k]) : d))([[10, 15, 12, 8], [60, 80, 95], [20, 35, 45], [40, 60, 50], [50, 45, 85]][SHOPS[w].type].map((p, i) => [list(['menuHim', 'menuHer', 'menuNails', 'menuSkin', 'menuFace'][SHOPS[w].type])[i], Math.round(p * SHOPS[w].mult * 2) / 2]));
+const MINS = [[30, 45, 30, 20], [90, 60, 150], [40, 60, 90], [50, 75, 60], [60, 90, 120]];
+const WORKS = [["../img/c_k00.webp", "../img/c_k01.webp", "../img/c_k02.webp", "../img/c_k03.webp"], ["../img/c_k10.webp", "../img/c_k11.webp", "../img/c_k12.webp", "../img/c_k13.webp"], ["../img/c_k20.webp", "../img/c_k21.webp", "../img/c_k22.webp", "../img/c_k23.webp"], ["../img/c_k30.webp", "../img/c_k31.webp", "../img/c_k32.webp", "../img/c_k33.webp"], ["../img/c_k40.webp", "../img/c_k41.webp", "../img/c_k42.webp", "../img/c_k43.webp"], ["../img/c_k50.webp", "../img/c_k51.webp", "../img/c_k52.webp", "../img/c_k53.webp"], ["../img/c_k60.webp", "../img/c_k61.webp", "../img/c_k62.webp", "../img/c_k63.webp"], ["../img/c_k70.webp", "../img/c_k71.webp", "../img/c_k72.webp", "../img/c_k73.webp"], ["../img/c_k80.webp", "../img/c_k81.webp", "../img/c_k82.webp", "../img/c_k83.webp"]], PICS = ["../img/c_p0.webp", "../img/c_p1.webp", "../img/c_p2.webp", "../img/c_p3.webp", "../img/c_p4.webp", "../img/c_p5.webp", "../img/c_p6.webp", "../img/c_p7.webp", "../img/c_p8.webp", "../img/c_p9.webp", "../img/c_p10.webp", "../img/c_p11.webp", "../img/c_p12.webp", "../img/c_p13.webp", "../img/c_p14.webp", "../img/c_p15.webp", "../img/c_p16.webp", "../img/c_p17.webp"], PRODS = list('prods'), PCAT = [1, 1, 2, 2, 2, 3, 2, 4, 4, 4, 5, 6, 5, 5, 5, 5, 1, 1], PFOR = [1, 2, 0, 0, 0, 1, 1, 0, 0, 0, 2, 2, 2, 2, 2, 2, 0, 0]; // 0 everyone, 1 men, 2 women
+const minsOf = (w, i) => (OWNER(w).serv || [])[i]?.[2] ?? (MINS[SHOPS[w].type] || [])[i];
+// product, price in thousands, how many are left; the dashboard starts from the same samples
+const STOCK = [[[0, 35, 6], [2, 12, 14], [5, 15, 9], [6, 10, 2]], [[6, 9, 8], [5, 13, 5]], [], [[1, 40, 5], [3, 18, 8], [4, 12, 11]], [[3, 20, 6], [2, 14, 7]], [[4, 11, 10]], [[11, 6, 20], [7, 8, 12]], [[8, 22, 7], [9, 28, 3]], [[10, 16, 9], [1, 38, 4]], [[10, 18, 14], [12, 22, 9], [13, 38, 6], [14, 45, 3], [15, 20, 8, 16], [11, 7, 24]], [[0, 45, 7], [1, 42, 5], [16, 30, 11], [17, 15, 2]]];
+const goodsOf = (w) => (OWNER(w).items || STOCK[w].map(([p, k, q, o]) => ({ id: 'p' + p, p, cat: PCAT[p] - 1, k, q, o }))).map((x) => { const now = off5(x.o && x.o < x.k ? +x.o : +x.k, isRetail(w) ? pct(w, 0, 7, x.id) : 0); return { was: now < +x.k ? +x.k : 0, key: w + ':' + x.id, id: x.id, w, cat: x.cat + 1, sex: x.g ?? PFOR[x.p] ?? 0, own: x.name, name: x.name || PRODS[x.p], k: now, q: +x.q, src: x.img || PICS[x.p] || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=' }; });
+const WEEK0 = list('week'), WEEK = WEEK0.map((_, i) => WEEK0[(DB.dow() + i + 2) % 7]), LONG = [0, 1, 2, 3, 4, 5, 6].map((i) => (i < 2 ? list('long')[i] : list('dayF')[(DB.dow() + i) % 7] + ' \u2066' + DB.date(i) + '\u2069'));
+const tm = (i) => 10 + Math.floor(i / 2) + (i % 2 ? ':30' : ':00');
+const busy = (w, d, i, x) => (w > 10 && LV.busy(w, d, i, x ?? (s.who === w ? s.svc : 0), s.staff, s.back === 'card' && s.phase === 'book')) || i < (OWNER(w).from ?? 0) || i > (OWNER(w).to ?? 24) || (d === 0 && i < DB.now()) || (!OWNER(w).fresh && !isRetail(w) && (i * 7 + w * 3 + d * 11 + ((i * i) % 7)) % 5 < 2);
+const open = (w, d, v, dir) => { for (let k = 0; k < 25; k++) for (const x of dir ? [v + k * dir] : [v - k, v + k]) if (x >= 0 && x < 25 && !busy(w, d, x)) return x; return null; };
+const base = star(her), fresh = !this.props.start || ['find', 'shop', 'story'].includes(this.props.start), own = s.own !== null && !hid(s.own) ? s.own : fresh ? null : base;
+const onlyOf = (w, o) => o.only == null ? t.allOf : isRetail(w) ? goodsOf(w).find((g) => g.id === o.only)?.name : MENU(w)[o.only]?.[0], when = (i) => (i < 2 ? lc(LONG[i]) : LONG[i]), datesOf = (o) => (o.a === o.b ? LONG[o.a] : f('offSpan', LONG[o.a], when(o.b)));
+const dealText = (o, w) => { if (o.a != null) return f('offAd', o.pct, onlyOf(w, o), datesOf(o)); const d = o.days.length === 7 ? t.everyDay : [...o.days].sort((a, b) => (a + 1) % 7 - (b + 1) % 7).map((x) => WEEK0[(x + 2) % 7]).join(t.sep); return o.from === 0 && o.to === 25 ? f('offDay', o.pct, d) : f('offLine', o.pct, d, tm(o.from), tm(o.to)); };
+// one tab per running offer: this side first, then the biggest; the day is the first one with a free chair
+const OFFERS = ALL.filter((w) => !isRetail(w) && !hid(w)).flatMap((w) => DEALS(w).map((deal) => { const at = week7.map((day) => ({ day, times: Array.from({ length: 25 }, (_, i) => i).filter((i) => hits(deal, day, i, deal.only) && !busy(w, day, i, deal.only ?? (SHOPS[w].type || !MENU(w)[1] ? 0 : 1))) })).find((x) => x.times.length), svc = deal.only ?? (SHOPS[w].type || !MENU(w)[1] ? 0 : 1), m = MENU(w)[svc]; return at && m && { deal, who: w, svc, base: m[1], what: lc(m[0]), name: '⁦-' + deal.pct + '%⁩ ' + SHOPS[w].place, ...at }; })).filter(Boolean).sort((a, b) => (SHOPS[a.who].her !== her) - (SHOPS[b.who].her !== her) || b.deal.pct - a.deal.pct);
+const offerAt = OFFERS[s.offer] ? s.offer : 0, offer = OFFERS[offerAt] || { who: base, svc: 0, day: 0, base: 0, what: '', times: [] };
+const who = isRetail(s.who) && phase !== 'offers' && phase !== 'home' ? s.who : phase === 'offers' ? offer.who : phase === 'home' ? own ?? base : s.who ?? Number(this.props.who ?? own ?? base), day = phase === 'offers' ? offer.day : s.day, shop = SHOPS[who];
+const slot = phase === 'offers' ? (offer.times.includes(s.slot) ? s.slot : offer.times[0] ?? 14) : open(who, day, s.slot) ?? 14;
+const near = Math.min(3, Math.round(pos)), off = pos - near, shown = s.peek ? 0 : phase === 'offers' ? 3 : pos;
+const clip = (i) => ({ position: 'absolute', inset: 0, overflow: 'hidden', clipPath: ((c) => (rtl ? 'inset(0 0 0 ' + c + '%)' : 'inset(0 ' + c + '% 0 0)'))((1 - Math.min(1, Math.max(0, shown - i + 1))) * 100) });
+const frac = shown - Math.floor(shown), cutting = frac > 0.002 && frac < 0.998;
+const n = her ? 29 : 57, wide = her ? 5 : 2.5;
+const tooth = (h, color, w) => ({ display: 'block', width: w, height: 72, borderRadius: (w / 2) + 'px ' + (w / 2) + 'px 0 0', background: color, transformOrigin: '50% 100%', transform: 'scaleY(' + h.toFixed(3) + ')' });
+const swell = (d, r) => Math.exp(-(d * d) / (r * r));
+const teeth = Array.from({ length: n }, (_, i) => { const g = swell(i / (n - 1) - pos / 3, 0.11); return { style: tooth(0.42 + 0.58 * g, g > 0.45 ? C.acc : C.ink, wide) }; });
+const slots = Array.from({ length: 25 }, (_, i) => i).filter((i) => !busy(who, day, i)).map((i) => ({ time: tm(i), on: i === slot, pick: () => this.setState({ slot: i }), style: { height: 44, padding: 0, border: 0, borderRadius: 14, background: i === slot ? C.sAcc : C.chip, color: i === slot ? C.sOn : C.sInk, font: '600 16px ' + F, cursor: 'pointer' } }));
+const spine = (c) => ({ height: 12, background: c, borderRadius: '2px 2px 12px 12px' });
+const svc = Math.min(s.svc, MENU(who).length - 1), picked = MENU(who)[svc];
+const nearest = (v, dir) => open(who, day, v, dir) ?? slot;
+const btn = (bg, on) => ({ display: 'block', width: '100%', height: 60, marginTop: 20, border: 0, borderRadius: 30, background: bg, color: on, font: '650 18px ' + F, cursor: 'pointer' });
+const tab = (on, w) => ({ position: 'relative', width: w, height: 44, border: 0, borderRadius: 22, background: 'none', color: on ? C.on : C.ink, font: '600 15px ' + F, cursor: 'pointer', transition: 'color 300ms ease' });
+const time = tm(slot);
+const isBook = phase === 'book', isHeld = phase === 'held', isCard = phase === 'card', isFind = phase === 'find', isShop = phase === 'shop', isStory = phase === 'story', live = shop.live;
+const isHome = phase === 'home' && own !== null, isEmpty = phase === 'home' && own === null, isDeals = phase === 'offers' && !OFFERS[s.offer], isOffers = phase === 'offers' && !isDeals, isPoints = phase === 'points', hasNav = phase === 'me' || isHome || isEmpty || isFind || phase === 'offers' || isPoints, isPlace = isHome || isShop;
+const logged = (who, day, slot) => ({ log: [...(s.back === 'card' && s.phase === 'book' ? s.log.slice(0, -1) : s.log), { who, day, slot }] });
+const booked = s.booked === null ? (fresh ? null : { who: own, day: 1, slot: open(own, 1, 14), look: true }) : s.booked || null, bs = booked ? SHOPS[booked.who] : shop;
+const face = (w) => cuts(w) && SHOPS[w].her === her && (s.mine || !fresh), faceNow = isBook ? face(who) : (isHeld || isCard) && booked ? !!booked.look : false;
+const iqd = (n) => (n * 1000).toLocaleString('en-US'), cost = (i) => cut(offer.who, offer.base, i, offer.day, offer.svc);
+const sheet = (w, d, i) => () => { this.setState({ who: w, day: d, slot: i, back: phase, phase: 'book', staff: s.back === 'card' || phase === 'card' ? LV.booked?.staff ?? null : null, pos: Math.max(1, Math.min(3, near)) }); setTimeout(() => { const c = document.querySelector('.svcs [aria-pressed=true]'); if (c) c.parentElement.scrollLeft += c.getBoundingClientRect().left - c.parentElement.getBoundingClientRect().left - 60; document.querySelector('.times [aria-pressed=true]')?.scrollIntoView({ block: 'nearest' }); }, 80); };
+const goTo = (p) => () => { clearTimeout(this.timer); cancelAnimationFrame(this.raf); if (p === 'home' && own === null) p = 'find'; if (p === 'open') { this.setState({ phase: p }); this.go(0.5, 700); return; }
+this.setState({ phase: p, ...(p === 'points' ? { pos: s.vote === null ? 1.5 : 1.64 } : {}), ...(p === 'offers' ? { offer: null } : {}), ...(p === 'find' ? { kind: 'all', pick: null } : {}) }); };
+const make = (n) => { this.setState({ phase: 'making' }); this.go(0, 1, () => { this.go(n, 2200); this.timer = setTimeout(() => this.setState({ phase: 'try' }), 2300); }); };
+const week = Math.floor(Date.now() / 6048e5), used = s.used && s.used[0] === week ? s.used[1] : 0, left = Math.max(0, 2 - used) + s.bonus; // 2 a week, then the ones friends earned
+const tryLook = (n) => { clearTimeout(this.timer); cancelAnimationFrame(this.raf); this.setState({ want: n, from: hasNav ? phase : phase === 'open' ? 'open' : s.from }); if (s.mine) { this.setState({ phase: 'try' }); this.go(n, 600); } else this.setState({ phase: left ? 'photo' : 'notry', pos: 0 }); };
+const N = booked ? LOYAL(booked.who) : 0, nth = booked ? ((Math.max(1, seenAt(booked.who, s.log)) - 1) % (N + 1)) + 1 : 1, voted = s.vote !== null, points = (fresh ? 0 : 240) + (voted ? 5 : 0), half = [LOOKS[2][0], LOOKS[1][0]], share = [64, 36];
+const free0 = (w) => { for (let d = 0; d < 7; d++) { let i = open(w, d, 0, 1); if (s.booked && s.booked.who === w && s.booked.day === d && s.booked.slot === i) i = open(w, d, i + 1, 1); if (i !== null) return d * 25 + i; } return 999; };
+const tabNow = phase === 'store' ? 'find' : phase;
+const kindOf = (w) => list('types')[SHOPS[w].type];
+// one shelf per question: [title, order, the line under the name]
+const FOCUS = [5, 11, 11, 20, 11, 9, 11, 11, 11, 23, 23], seen = ALL.filter((w) => inKind(w) && (!s.pick || cuts(w))), rated = (w) => (SHOPS[w].votes ? '⁦★ ' + SHOPS[w].rate.toFixed(1) + '⁩' : t.newHere.replace(/^[,،] */, '')), km = (w) => OWNER(w).addr || kindOf(w), priceOf = (w) => MENU(w)[line(w)] || MENU(w)[0];
+const SORT = [[(w) => SHOPS[w].km, (w) => km(w) + t.sep + rated(w)], [(w) => -SHOPS[w].rate, (w) => rated(w) + t.sep + km(w)], [(w) => -OFF[w], (w) => km(w) + t.sep + rated(w)], [(w) => priceOf(w)[1], (w) => priceOf(w)[0] + '\n' + f('iqd', iqd(priceOf(w)[1]))]];
+const card = (w, pct, sub, open, was = '') => ({ src: OWNER(w).front || COVERS[w], name: SHOPS[w].name, sub, was, open, pic: { display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% ' + (FOCUS[w] ?? 12) + '%' }, tag: pct ? '⁦-' + pct + '%⁩' : '', tagStyle: { display: pct ? 'block' : 'none', position: 'absolute', top: 8, insetInlineStart: 8, padding: '4px 9px', borderRadius: 12, background: C.acc, color: C.on, fontSize: 15, lineHeight: 1.2, fontWeight: 650 } });
+// with one shop left every shelf would repeat it, so only the first stays
+const shelves = SORT.map(([by, sub], i) => i === 1 ? { cards: [] } : ({ name: i ? list('sorts')[i] : t.allShops, cards: seen.filter((w) => i !== 2 || OFF[w] > 0).sort((a, b) => by(a) - by(b)).map((w) => card(w, i === 2 || seen.length < 2 ? OFF[w] : 0, sub(w), () => this.setState({ who: w, phase: 'shop', from: null, svc: line(w) || 0, sent: false }))) })).filter((z, i) => z.cards.length && (!i || seen.length > 1));
+const rowsOut = Object.fromEntries(ALL.map((w) => ['row' + w, { src: OWNER(w).front || COVERS[w] }]));
+const tkey = (x) => x.w + "-" + x.d.pct + "-" + x.src.slice(-24), saw = (x) => (s.seen.includes(tkey(x)) ? s.seen : [...s.seen, tkey(x)].slice(-50));
+// only a shop can post a story, from its dashboard: it stays 24 hours, its offer stays until the last date
+const STORIES = [].map(([w, i]) => { const o = OWNER(w).story, d = o && o.src ? (Date.now() < o.till && o.a != null ? o : null) : i === undefined || o === null || OWNER(w).fresh ? null : DEALS(w).find((x) => x.a != null); if (!d) return null;
+const g = isRetail(w) && d.only != null ? goodsOf(w).find((x) => x.id === d.only) : null, name = onlyOf(w, d), k = d.only == null ? 0 : g ? g.was || g.k : MENU(w)[d.only]?.[1]; return name && { w, d, k, name, src: d.src || ["../img/c_wd.webp", "../img/c_md.webp", "../img/c_sr.webp", "../img/c_b4.webp", "../img/c_b5.webp"][i], title: d === o ? o.title || name : list('storyT')[i] }; }).filter(Boolean), tale = STORIES[s.story] || STORIES[0] || { w: base, d: { pct: 0, only: null, a: 0, b: 0 }, k: 0, name: '', src: COVERS[base], title: '' };
+const shopShown = isStory ? -1 : isPlace ? who : isBook && !faceNow ? who : (isHeld || isCard) && booked && !faceNow ? booked.who : isOffers ? offer.who : -1;
+const small = (on) => ({ height: 44, padding: '0 16px', border: 0, borderRadius: 22, background: on ? C.acc : C.fill, color: on ? C.on : C.ink, font: '600 15px ' + F, cursor: 'pointer' });
+const shot = (on) => ({ position: 'absolute', top: 0, left: -43, width: 476, height: 846, maxWidth: 'none', display: on ? 'block' : 'none' });
+const fade = (on) => ({ position: 'absolute', inset: 0, opacity: on ? 1 : 0, transition: 'opacity 320ms ease', pointerEvents: 'none' });
+const GOODS = ALL.filter((w) => !hid(w)).sort((a, b) => (SHOPS[a].her !== her) - (SHOPS[b].her !== her) || SHOPS[a].km - SHOPS[b].km).flatMap(goodsOf), inCart = GOODS.filter((g) => s.cart[g.key] > 0 && g.q > 0).map((g) => ({ ...g, n: Math.min(s.cart[g.key], g.q) })), count = inCart.reduce((a, g) => a + g.n, 0);
+const put = (key, n) => this.setState({ cart: { ...s.cart, [key]: n } }), openItem = (key, from) => () => this.setState({ phase: 'item', item: key, itemFrom: from }), thing = GOODS.find((g) => g.key === s.item) || GOODS[0], has = inCart.some((g) => g.key === thing?.key);
+const good = (g, from) => ({ name: g.name, src: g.src, price: g.q > 0 ? f('iqd', iqd(g.k)) : t.out, was: g.q > 0 && g.was ? iqd(g.was) : '', where: SHOPS[g.w].place + t.sep + f('km', SHOPS[g.w].km), open: openItem(g.key, from) }), isStore = phase === 'store', isItem = phase === 'item' && !!thing, isBag = phase === 'bag', aud = s.forWho ?? (her ? 2 : 1), fits = GOODS.filter((g) => !aud || !g.sex || g.sex === aud), inCat = (g, c) => !c || (c === 7 ? g.was > 0 : g.cat === c), cat = fits.some((g) => inCat(g, s.cat)) ? s.cat : 0, shelf = fits.filter((g) => inCat(g, cat));
+// offers by section, this side's own first, then goods at a lower price
+const dealCard = ([o, i]) => card(o.who, o.deal.pct, [...o.what].map((c, n) => (n ? c : c.toUpperCase())).join('') + '\n' + f('iqd', iqd(cut(o.who, o.base, o.times[0], o.day, o.svc))), () => this.setState({ offer: i, slot: 2, sent: false }), iqd(o.base));
+const dealShelves = [{ name: t.topDeals, cards: OFFERS.map((o, i) => [o, i]).filter(([o]) => o.deal.a != null).map(dealCard) }, ...(her ? [1, 2, 0] : [0, 1, 2]).map((k) => ({ name: list('kinds')[k], cards: OFFERS.map((o, i) => [o, i]).filter(([o]) => o.deal.a == null && Math.min(2, SHOPS[o.who].type) === k).map(dealCard) })), { name: t.prodOffers, cards: GOODS.filter((g) => g.was && g.q > 0 && (!aud || !g.sex || g.sex === aud)).map((g) => ({ ...card(g.w, Math.round((1 - g.k / g.was) * 100), f('iqd', iqd(g.k)), openItem(g.key, 'offers'), iqd(g.was)), src: g.src, name: g.name })) }].filter((z) => z.cards.length);
+const isRate = phase === 'rate' && !!s.rt, askRate = (w, id, from) => () => this.setState({ phase: 'rate', rt: { w, id, from }, rn: 0, rx: '' }), lastVisit = (w) => { for (let i = s.log.length - 1; i >= 0; i--) { const b = s.log[i]; if (b.who === w && (OWNER(w).came || []).includes(b.day + '-' + b.slot)) return s.rates.some((r) => r.id === 'v' + i && r.w === w) ? null : 'v' + i; } return null; };
+const withWho = booked ? [LV.staffName(booked), bs.name].filter(Boolean).join(t.sep) : '', bookedDone = !!booked && (OWNER(booked.who).came || []).includes(booked.day + '-' + booked.slot);
+// a random code, never the name or number: the link travels
+const code = s.code || Math.random().toString(36).slice(2, 8), sendOut = async (text, more) => {
+if (!s.code) this.setState({ code });
+const url = 'https://bcomerd.github.io/barber/live/' + (more || '').replace('&', '?');
+if (navigator.share) { try { await navigator.share({ text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+try { await navigator.clipboard.writeText(text + ' ' + url); this.setState({ sent: true }); } catch { window.prompt(t.send, url); } };
+const invite = () => sendOut(sex(W.invMsg[li])), inviteText = s.sent ? t.copied : t.invGo, isNoTry = phase === 'notry';
+const isJoin = phase === 'join', isCode = phase === 'code', isMe = phase === 'me', inputBox = { display: 'block', boxSizing: 'border-box', width: '100%', height: 56, marginTop: 6, padding: '0 16px', border: '1.5px solid rgba(255,255,255,.45)', borderRadius: 16, background: 'rgba(255,255,255,.08)', color: C.ink, font: '550 18px ' + F };
+// Iraqi mobiles in any common spelling, or a full foreign number with +
+const latin = (v) => v.replace(/[٠-٩۰-۹]/g, (d) => d.charCodeAt(0) & 15);
+const tel = (v) => { let n = latin(v).replace(/[^0-9+]/g, '').replace(/^00/, '+').replace(/^[+]?964/, ''); if (n[0] === '+') return /^[+][0-9]{8,15}$/.test(n) ? n : null; n = n.replace(/^0/, ''); return /^7[0-9]{9}$/.test(n) ? '+964' + n : null; };
+const local = (n) => (n.startsWith('+964') ? '0' + n.slice(4, 7) + ' ' + n.slice(7, 10) + ' ' + n.slice(10) : n);
+const join = (then) => { this.after = then; this.setState({ phase: 'join', jc: '', joinFrom: then ? phase : 'find', jerr: '', ...(s.user ? { jn: s.user.name, jp: local(s.user.tel), jw: s.user.wa } : {}) }); }, signed = (then) => () => (s.user || this.props.start ? then() : join(then));
+const line2 = (on) => ({ height: 44, padding: 0, border: 0, background: 'none', color: C.ink, opacity: on ? 1 : 0.72, font: (on ? 650 : 500) + ' 15px ' + F, cursor: 'pointer', textDecoration: on ? 'underline' : 'none', textDecorationThickness: 2, textUnderlineOffset: 6 });
+const pillBtn = (on) => ({ height: 44, padding: '0 14px', flex: 'none', borderRadius: 22, border: '1.5px solid ' + (on ? C.acc : 'rgba(255,255,255,.28)'), background: 'none', color: on ? C.acc : C.ink, font: '600 15px ' + F, cursor: 'pointer' }), stepBtn = { width: 44, height: 44, padding: 0, border: 0, borderRadius: 22, background: C.fill, color: C.ink, font: '600 20px ' + F, cursor: 'pointer' };
+return {
+isStore, isItem, isBag, isRate, rateTitle: s.rt ? f('rateH', SHOPS[s.rt.w].place) : '', rx: s.rx, setRx: (e) => this.setState({ rx: e.target.value }), noStars: !s.rn, rateCta: { ...btn(C.acc, C.on), opacity: s.rn ? 1 : 0.45 },
+stars: [1, 2, 3, 4, 5].map((n) => ({ on: n <= s.rn, label: f('aStars', n), pick: () => this.setState({ rn: n }), style: { width: 60, height: 60, padding: 0, border: 0, background: 'none', color: n <= s.rn ? C.acc : 'rgba(255,255,255,.3)', font: '400 46px/1 ' + F, cursor: 'pointer' } })),
+sendRate: () => this.setState({ rates: [...s.rates, { id: s.rt.id, w: s.rt.w, n: s.rn, text: s.rx.trim(), name: (s.user?.name || '').split(' ')[0] }], rt: null, ...(s.rt.id[0] === 'v' && bookedDone && booked.who === s.rt.w ? { booked: false } : {}), phase: 'shop', who: s.rt.w, from: isRetail(s.rt.w) ? 'store' : null, sent: false }),
+canRate: isShop && lastVisit(who) !== null, rateVisit: askRate(who, lastVisit(who), 'shop'), notCame: !bookedDone,
+darkBack: isItem, lightBack: isRate || isBag || isJoin || isCode || isNoTry, storeBack: () => this.setState({ jerr: '', sureDel: false, phase: isItem ? s.itemFrom : isRate ? s.rt.from : isJoin ? s.joinFrom : isCode ? 'join' : isMe ? 'points' : isNoTry ? s.from || 'open' : 'store' }),
+isNoTry, triesText: f('tries', left), joinP: s.invited && !s.user ? t.invited : t.joinP, noTryText: s.invited && !s.user ? t.invited : t.invP, noTryCta: s.user ? inviteText : t.signIn, noTryGo: () => (s.user ? invite() : join(() => this.setState({ phase: 'me' }))),
+stats: [s.log.length, LV.visits].map((n, i) => ({ n, name: list('statsL')[i] })), invLine: '', oldLine: f('invLine', s.friends, left), invite, inviteText,
+friendIn: () => s.friends < 5 && this.setState({ friends: s.friends + 1, bonus: s.bonus + 2 }), quietBtn: { minHeight: 44, padding: 0, border: 0, background: 'none', color: C.ink, font: '550 15px ' + F, textAlign: 'start', textDecoration: 'underline', textUnderlineOffset: 4, cursor: 'pointer' },
+isNew: !s.has, joinHead: s.has ? t.welcome : t.joinH, joinText: s.has ? t.welcomeP : t.joinP, passText: s.has ? t.passL.split(/[,،]/)[0] : t.passL, passAuto: s.has ? 'current-password' : 'new-password', enterText: s.has ? t.signIn : t.create, swapText: s.has ? t.noAcc : t.haveAcc, swap: () => this.setState({ has: !s.has, jerr: '' }), setPass: (e) => this.setState({ jc: e.target.value, jerr: '' }),
+enter: () => { const n = tel(s.jp); if (!s.has && !s.jn.trim()) return this.setState({ jerr: 'badName' }); if (!n) return this.setState({ jerr: 'badTel' }); if (s.jc.length < 8) return this.setState({ jerr: 'bad_pass' }); const next = this.after; LV.join(this, s.jn.trim(), n, s.jc, s.has, () => { this.after = null; this.setState({ phase: next ? s.joinFrom : 'me' }); if (next) next(); }); },
+isJoin, isCode, isMe, jn: s.jn, jp: s.jp, jc: s.jc, jw: s.jw, jerr: s.jerr ? t[s.jerr] : '',
+setName: (e) => this.setState({ jn: e.target.value, jerr: '' }), setTel: (e) => this.setState({ jp: e.target.value, jerr: '' }), flipWa: () => this.setState({ jw: !s.jw }),
+askCode: () => this.setState(!s.jn.trim() ? { jerr: 'badName' } : !tel(s.jp) ? { jerr: 'badTel' } : { phase: 'code', jc: '', jerr: '', sms: false }),
+setCode: (e) => { const jc = latin(e.target.value).replace(/[^0-9]/g, ''); if (jc !== '1234') { this.setState({ jc, jerr: jc.length === 4 ? 'badCode' : '' }); return; } e.target.blur(); const next = this.after; this.after = null; this.setState({ ...(s.invited && !s.user ? { invited: null, bonus: s.bonus + 2 } : {}), user: { name: s.jn.trim(), tel: tel(s.jp), wa: her && s.jw }, jc: '', jerr: '', phase: next ? s.joinFrom : 'me' }); if (next) next(); },
+codeLine: f(s.sms ? 'codeSms' : 'codeWa', '⁦' + local(tel(s.jp) || '') + '⁩'), canSms: !s.sms, toSms: () => this.setState({ sms: true, jc: '', jerr: '' }),
+meText: s.user ? s.user.name.slice(0, 16) : t.signIn, toMe: () => (s.user ? this.setState({ phase: 'me', sent: false }) : join(null)), meChip: { ...small(false), position: 'absolute', top: 20, insetInlineEnd: 24, zIndex: 7 },
+meName: s.user?.name || '', meTel: s.user ? local(s.user.tel) : '', editMe: () => join(null), delText: s.sureDel ? t.delSure : t.delMe,
+leave: () => LV.leave(this), delMe: () => (s.sureDel ? LV.bye(this, (m) => (LV.words[m] ? t[m] : t.failed)) : this.setState({ sureDel: true })),
+lab: { display: 'block', marginBottom: 14, fontSize: 15, fontWeight: 550 }, field: inputBox, fieldLtr: { ...inputBox, direction: 'ltr', textAlign: rtl ? 'right' : 'left' }, codeField: { ...inputBox, height: 76, direction: 'ltr', textAlign: 'center', letterSpacing: '.4em', fontSize: 34 },
+errLine: { margin: 0, minHeight: 22, fontSize: 15, fontWeight: 600, color: her ? '#FFB4A8' : '#FFC09A' }, waRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', height: 48, padding: 0, border: 0, background: 'none', color: C.ink, font: '550 16px ' + F, cursor: 'pointer' },
+waTrack: { display: 'block', flex: 'none', width: 56, height: 32, borderRadius: 16, background: s.jw ? C.acc : 'rgba(255,255,255,.3)' }, waKnob: { display: 'block', width: 26, height: 26, borderRadius: 13, background: s.jw ? C.on : '#FFFFFF', transform: 'translate(' + (s.jw ? 27 : 3) * x + 'px,3px)' },
+cats: list('cats').map((name, i) => ({ name, i, on: cat === i, pick: () => this.setState({ cat: i }), style: pillBtn(cat === i) })).filter((c) => !c.i || fits.some((g) => inCat(g, c.i))).sort((a, b) => (a.i === 7 ? 0.5 : a.i) - (b.i === 7 ? 0.5 : b.i)),
+forWho: list('forWho').map((name, i) => ({ name, on: aud === i, pick: () => this.setState({ forWho: i }), style: line2(aud === i) })), goods: shelf.map((g) => good(g, 'store')), noGoods: !shelf.length, shops: [...new Set(shelf.map((g) => g.w))].sort((a, b) => isRetail(b) - isRetail(a)).map((w) => ({ name: SHOPS[w].place, sub: kindOf(w), src: OWNER(w).front || COVERS[w], open: () => this.setState({ who: w, phase: 'shop', from: 'store', svc: 0, sent: false }), style: { position: 'relative', flex: 'none', width: 164, height: 104, padding: 0, border: 0, borderRadius: 18, overflow: 'hidden', background: C.bg, color: '#FFFFFF', textAlign: 'start', font: '500 15px/1.3 ' + F, cursor: 'pointer' } })), hasShops: shelf.length > 0,
+retail: isRetail(who), salon: !isRetail(who), hasWorks: !!OWNER(who).works?.length, workH: isRetail(who) ? t.photosH : t.work, placeSize: shop.name.length < 8 ? '80px' : shop.name.length < 14 ? '54px' : '38px',
+goodsCard: { display: 'block', width: '100%', padding: 0, border: 0, background: 'none', color: C.ink, textAlign: 'start', font: '450 16px/1.4 ' + F, cursor: 'pointer' }, hasGoods: !isRetail(who) && goodsOf(who).length > 0, shopGoods: goodsOf(who).map((g) => good(g, 'shop')),
+item: thing ? { ...good(thing, ''), price: f('iqd', iqd(thing.k)), at: f('soldAt', SHOPS[thing.w].place, SHOPS[thing.w].km), stock: thing.q > 0 ? f('left', thing.q) : t.out, can: thing.q > 0, see: f('see', SHOPS[thing.w].place), toShop: () => this.setState({ who: thing.w, phase: 'shop', from: 'store', svc: 0, sent: false }), cta: has ? t.seeBag : t.add, go: () => (has ? this.setState({ phase: 'bag' }) : put(thing.key, 1)) } : {},
+hasBag: count > 0 || s.orders.length > 0, bagText: count ? t.bag + ' ' + count : t.reserved, toBag: () => this.setState({ phase: 'bag' }), hasCart: count > 0, bothBag: count > 0 && s.orders.length > 0, bagTitle: count ? t.bag : s.orders.length ? t.reserved : t.bagEmpty, step: stepBtn,
+bagRows: inCart.map((g) => ({ name: g.name, src: g.src, price: f('iqd', iqd(g.k)), shop: SHOPS[g.w].place, n: g.n, full: g.n >= g.q, less: () => put(g.key, g.n - 1), more: () => put(g.key, Math.min(g.q, g.n + 1)), moreStyle: { ...stepBtn, opacity: g.n >= g.q ? 0.4 : 1 } })),
+reserveText: f('reserve', iqd(inCart.reduce((a, g) => a + g.k * g.n, 0))), reserve: signed(() => this.setState({ cart: {}, orders: [...s.orders, ...[...new Set(inCart.map((g) => g.w))].map((w) => ({ id: 'o' + Date.now() + w, w, items: inCart.filter((g) => g.w === w).map((g) => ({ id: g.id, name: g.own, k: g.k, n: g.n })) }))] })),
+orderRows: s.orders.map((o) => { const done = (OWNER(o.w).done || []).includes(o.id); return { what: o.items.map((y) => (y.name || PRODS[+y.id.slice(1)]) + (y.n > 1 ? ' × ' + y.n : '')).join(t.sep), line: done ? t.pickedUp + t.sep + SHOPS[o.w].place : f('payAt', iqd(o.items.reduce((a, y) => a + y.k * y.n, 0)), SHOPS[o.w].place), open: !done, canRate: done && !s.rates.some((r) => r.id === o.id), rate: askRate(o.w, o.id, 'bag'), cancel: () => this.setState({ orders: s.orders.filter((z) => z.id !== o.id) }) }; }).reverse(),
+crewLine: isRetail(who) ? '' : f('crew', ...(OWNER(who).staff ? [OWNER(who).staff, OWNER(who).chairs] : [[4, 4], [3, 3], [1, 1], [4, 4], [5, 6], [2, 2], [4, 4], [4, 4], [2, 2]][who])),
+t, lang, dir: rtl ? 'rtl' : 'ltr',
+langOpen: s.langOpen, langName: TONGUES[li][1], langLabel: t.aLang + ': ' + TONGUES[li][1], langToggle: () => this.setState({ langOpen: !s.langOpen }), langKeys: (e) => { if (e.key === 'Escape') this.setState({ langOpen: false }); },
+shadeBox: { position: 'absolute', top: phase === 'me' ? 20 : 72, insetInlineEnd: 14, zIndex: 6, display: 'flex' }, shades: list('shades').map((name, i) => ({ name, on: +lite === i, pick: () => this.setState({ shade: i }), style: { height: 44, padding: '0 10px', border: 0, background: 'none', color: C.ink, opacity: +lite === i ? 1 : 0.75, font: (+lite === i ? 650 : 500) + ' 16px ' + F, textDecoration: +lite === i ? 'underline' : 'none', textDecorationColor: C.acc, textDecorationThickness: '2px', textUnderlineOffset: '7px', cursor: 'pointer' } })),
+langBtn: { display: 'flex', alignItems: 'center', gap: 6, height: 44, padding: '0 12px', border: 0, background: 'none', color: C.ink, font: '600 16px ' + F, cursor: 'pointer' },
+langArrow: { transform: s.langOpen ? 'rotate(180deg)' : 'none', transition: 'transform 200ms cubic-bezier(.23,1,.32,1)' },
+langMenu: { position: 'absolute', top: 48, insetInlineStart: 0, width: 208, padding: 6, boxSizing: 'border-box', borderRadius: 22, background: C.fill, boxShadow: '0 18px 44px rgba(' + C.rgb + ',.6)', transformOrigin: rtl ? '100% 0' : '0 0', transform: s.langOpen ? 'none' : 'scale(.96)', opacity: s.langOpen ? 1 : 0, visibility: s.langOpen ? 'visible' : 'hidden', transition: 'transform 200ms cubic-bezier(.23,1,.32,1), opacity 160ms ease, visibility 160ms' },
+langs: TONGUES.map(([code, name]) => ({ code, name, on: code === lang, pick: () => this.setState({ lang: code, langOpen: false }), style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', height: 48, padding: '0 14px', border: 0, borderRadius: 16, background: 'none', color: C.ink, font: (code === lang ? 650 : 500) + ' 17px ' + F, cursor: 'pointer' }, tooth: { width: her ? 6 : 4, height: 20, borderRadius: 3, background: C.acc, opacity: code === lang ? 1 : 0 } })),
+root: { position: 'relative', width: 390, height: 'var(--h,844px)', overflow: 'hidden', background: C.bg, color: C.ink, fontFamily: F },
+photo: { position: 'absolute', inset: 0, filter: phase === 'photo' ? 'blur(14px) brightness(.6)' : 'none', transform: isBook ? 'translateY(-128px)' : isHeld || isCard ? 'translateY(-84px)' : 'none', transition: 'transform 560ms cubic-bezier(.32,.72,0,1)' },
+herWipe: { position: 'absolute', inset: 0, clipPath: her ? 'inset(0 0 0 0)' : 'inset(0 0 100% 0)', transition: 'clip-path 800ms cubic-bezier(.77,0,.175,1)' },
+clip1: clip(1), clip2: clip(2), clip3: clip(3),
+blade: { position: 'absolute', top: 0, bottom: 0, left: -1, width: 2, background: '#FFFFFF', boxShadow: '0 0 18px 2px rgba(255,255,255,.45)', opacity: cutting ? 1 : 0, transform: 'translateX(' + (rtl ? 1 - frac : frac) * 390 + 'px)' },
+scrim: { position: 'absolute', left: 0, right: 0, bottom: 0, height: isPlace || isOffers || isStory ? 640 : 480, opacity: isBook || phase === 'camera' ? 0 : 1, pointerEvents: 'none', transition: 'opacity 300ms ease', background: 'linear-gradient(to bottom, rgba(' + C.rgb + ',0) 0%, rgba(' + C.rgb + ',.72) 45%, rgba(' + C.rgb + ',.97) 100%)' },
+isOpen: phase === 'open', isTry: phase === 'try', isBook, notBook: !isBook, isHeld, isCard, isFind, isShop, isPlace, isStory, hasTop: isOffers || isShop || isStory || isCard, ...rowsOut,
+
+storyShade: { position: 'absolute', left: 0, right: 0, bottom: 0, padding: '34px 0 9px', background: 'linear-gradient(to top, rgba(' + C.rgb + ',.92) 25%, rgba(' + C.rgb + ',0))' },storyFrom: SHOPS[tale.w].name + t.sep + lc(kindOf(tale.w)) + t.sep + f('km', SHOPS[tale.w].km), storyOff: '\u2066-' + tale.d.pct + '%\u2069', storyPct: { margin: '2px 0 0', fontSize: 112, lineHeight: 0.92, fontWeight: 640, fontStretch: '75%', letterSpacing: '-0.03em', color: C.acc }, storyTitle: tale.title, storyWhat: tale.name + (tale.k ? t.sep + f('iqd', iqd(off5(tale.k, tale.d.pct))) : ''), storyWas: tale.k ? iqd(tale.k) : '', storyDates: datesOf(tale.d), storyCta: f('see', SHOPS[tale.w].name), storyShop: () => this.setState({ who: tale.w, phase: 'shop', from: isRetail(tale.w) ? 'store' : null, svc: isRetail(tale.w) ? 0 : tale.d.only ?? 0, sent: false }), storyNext: () => { const i = (s.story + 1) % STORIES.length; this.setState({ story: i, seen: saw(STORIES[i]), sent: false }); }, storySrc: tale.src, storyCover: fade(isStory), storyPic: { position: 'absolute', inset: 3, width: 68, height: 68, boxSizing: 'border-box', borderRadius: 34, border: '3px solid ' + C.bg, background: C.bg, objectFit: 'cover', objectPosition: '50% 18%' }, storyPill: { position: 'absolute', left: '50%', bottom: -9, transform: 'translateX(-50%)', padding: '4px 9px', border: '3px solid ' + C.bg, borderRadius: 15, background: C.acc, color: C.on, fontSize: 16, lineHeight: 1, fontWeight: 700, fontStretch: '75%', whiteSpace: 'nowrap' }, stories: STORIES.map((x, i) => { const old = s.seen.includes(tkey(x)); return { src: x.src, off: '\u2066-' + x.d.pct + '%\u2069', halo: old ? '' : 'halo', ring: { position: 'absolute', inset: 0, borderRadius: 37, background: old ? C.ink : 'conic-gradient(' + C.acc + ' 60%, color-mix(in srgb, ' + C.acc + ' 25%, ' + C.bg + ') 85%, ' + C.acc + ')', opacity: old ? 0.28 : 1, boxShadow: old ? 'none' : '0 0 7px ' + C.acc }, name: SHOPS[x.w].name, label: f('storyA', SHOPS[x.w].name, '-' + x.d.pct + '%, ' + x.title), open: () => this.setState({ story: i, seen: saw(x), phase: 'story', from: isStore ? 'store' : null, sent: false }), style: { flex: '0 0 25%', minWidth: 0, boxSizing: 'border-box', padding: '4px 1px 0', border: 0, background: 'none', color: C.ink, font: '500 12px/1.3 ' + F, textAlign: 'center', letterSpacing: '-0.03em', cursor: 'pointer' } }; }),
+canKeep: isShop && cuts(who) && shop.her === her, keepText: own === who ? t.my : t.make, keep: () => (own === who ? goTo('home')() : this.setState({ own: who })),
+...Object.fromEntries(ALL.map((w) => ['sc' + w, fade(shopShown === w)])),
+liveCover: fade(shopShown > 10), liveSrc: OWNER(Math.max(shopShown, 0)).front || COVERS[Math.max(shopShown, 0)] || COVERS[0], never: false, him: !her, her, toHim: () => this.setState({ world: 'him', who: null }), toHer: () => this.setState({ world: 'her', who: null }),
+himTab: tab(!her, 64), herTab: tab(her, 84),
+pill: { position: 'relative', display: 'flex', padding: 4, borderRadius: 26, background: C.fill },
+thumb: { position: 'absolute', top: 4, insetInlineStart: 4, width: her ? 84 : 64, height: 44, borderRadius: 22, background: C.acc, transform: 'translateX(' + (her ? 64 * x : 0) + 'px)', transition: 'transform 420ms cubic-bezier(.32,.72,0,1), width 420ms cubic-bezier(.32,.72,0,1)' },
+grip: { position: 'absolute', top: 'calc(var(--h,844px) - 374px)', left: -28, width: 56, height: 56, borderRadius: 28, background: '#FFFFFF', color: '#14200F', display: 'grid', placeItems: 'center', pointerEvents: 'none', zIndex: 4, transform: 'translateX(' + Math.min(354, Math.max(36, (rtl ? 1 - pos : pos) * 390)) + 'px)' },
+pos, drag: (e) => { clearTimeout(this.timer); cancelAnimationFrame(this.raf); this.setState({ pos: Number(e.target.value) }); },
+snap: () => this.go(Math.round(this.pos), 260),
+keys: (e) => { const d = { ArrowRight: x, ArrowUp: 1, ArrowLeft: -x, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); this.go(Math.min(3, Math.max(0, near + d)), 260); } },
+cta: btn(C.acc, C.on),
+tryMe: () => tryLook(1), toPhoto: () => this.setState({ phase: 'photo' }), toCamera: () => this.setState({ phase: 'camera' }), toCheck: () => this.setState({ phase: 'check' }),
+usePhoto: () => { this.setState({ mine: true, ...(used < 2 ? { used: [week, used + 1] } : { bonus: Math.max(0, s.bonus - 1) }) }); make(s.want); },
+isPhoto: phase === 'photo', isCamera: phase === 'camera', isCheck: phase === 'check', isMaking: phase === 'making', hasBack: ['photo', 'camera', 'check'].includes(phase),
+photoBack: () => { if (phase === 'photo') goTo(s.from || 'open')(); else this.setState({ phase: 'photo' }); },
+makingText: f('making', lc(LOOKS[s.want][0])), cta2: { ...btn('rgba(255,255,255,.16)', C.ink), marginTop: 10 },
+shutter: { display: 'block', width: 66, height: 66, borderRadius: 33, background: C.acc },
+toOpen: () => { this.setState({ peek: false }); goTo(s.from || 'open')(); },
+skipTry: goTo('home'), skipText: t.skip,
+backTry: () => this.setState({ phase: s.back || 'try' }),
+toLook: goTo('find'), lookChips: LOOKS.map((l, i) => ({ name: l[0], on: i === near, pick: () => this.go(i, 600), style: { ...small(i === near), flex: 'none', padding: '0 16px' } })),
+toBook: () => { if (near === 0) { this.go(1, 700); return; } this.go(near, 200); if (own === null) this.setState({ phase: 'find', kind: her ? 'her' : 'him', pick: near }); else sheet(own, 1, 14)(); },
+peekOn: () => this.setState({ peek: true }), peekOff: () => this.setState({ peek: false }),
+lookName: LOOKS[near][0], lookInfo: LOOKS[near][1],
+nameMove: { opacity: Math.max(0, 1 - Math.abs(off) * 2.4), transform: 'translateX(' + off * -70 * x + 'px)' },
+teeth, spine: spine(C.ink), slots,
+sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, boxSizing: 'border-box', padding: '24px 24px 28px', background: C.sheet, color: C.sInk, zIndex: 7, transform: isBook ? 'none' : 'translateY(101%)', transition: 'transform 560ms cubic-bezier(.32,.72,0,1)' },
+bookName: shop.name, bookInfo: f('mins', minsOf(who, svc)) + t.sep + (isFree(who) ? t.free : f('iqd', iqd(cut(who, picked[1], slot, day, svc))) + (pct(who, day, slot, svc) ? ' (-' + pct(who, day, slot, svc) + '%)' : '')), dayText: LONG[day],
+staffs: [{ id: null, name: t.anyone }, ...LV.names(who)].map((c) => ({ name: c.name, on: (LV.names(who).some((z) => z.id === s.staff) ? s.staff : null) === c.id, pick: () => this.setState({ staff: c.id }) })).map((v) => ({ ...v, style: { flex: 'none', height: 44, padding: '0 14px', border: '1.5px solid ' + (v.on ? C.sAcc : 'transparent'), borderRadius: 22, background: C.chip, color: C.sInk, font: '600 15px ' + F, cursor: 'pointer' } })), manyStaff: LV.names(who).length > 1,
+days: WEEK.map((name, i) => ({ name, num: DB.num(i), on: i === day, full: LONG[i], pick: () => this.setState({ day: i }), style: { width: 46, height: 56, padding: 0, border: 0, borderRadius: 16, background: i === day ? C.sAcc : 'transparent', color: i === day ? C.sOn : C.sInk, font: '640 22px/1.1 ' + F, fontStretch: '75%', cursor: 'pointer' } })),
+slot, time,
+pickSlot: (e) => this.setState({ slot: nearest(Number(e.target.value)) }),
+slotKeys: (e) => { const d = { ArrowRight: x, ArrowUp: 1, ArrowLeft: -x, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); this.setState({ slot: nearest(slot + d, d) }); } },
+sheetCta: btn(C.sAcc, C.sOn), holdText: f(live ? 'hold' : 'askFor', time), hold: signed(() => LV.book(this, (m) => (LV.words[m] ? t[m] : t.failed), who, day, slot, svc, own === null && cuts(who) && shop.her === her)), oldHold: () => (() => ({ x: { who, day, slot, svc, k: cut(who, picked[1], slot, day, svc), look: false } })),
+heldTop: booked ? LONG[booked.day] : '', heldTime: booked ? tm(booked.slot) : '',
+heldLine: !booked ? '' : booked.k === 0 ? f('keepFree', withWho, lc(booked.what)) : f('keepPrice', withWho, lc(booked.what), iqd(booked.k)),
+cardLine: !booked ? '' : [bs.name, LV.staffName(booked), booked.what, OWNER(booked.who).addr].filter(Boolean).join(t.sep), comingText: t.done, coming: goTo('home'),
+changeTime: booked ? () => { this.setState({ svc: booked.svc || 0 }); sheet(booked.who, booked.day, booked.slot)(); } : null, cancel: () => LV.cancel(this, (m) => (LV.words[m] ? t[m] : t.failed)), toCard: () => this.setState({ phase: 'card', sent: false }),
+visitLine: !fresh ? t.visit4 : nth > N ? t.visitFree : f('visitN', nth, N), hasVisits: !!booked && N > 0,
+live: !!booked && bs.live,
+isHome, isEmpty, isOffers, isPoints, hasNav, toHome: goTo('home'),
+placeLabel: isHome ? t.your : kindOf(who) + (shop.live && shop.votes ? '' : t.newHere), placeName: shop.name, placeLine: li === 3 ? 1.02 : 0.9, placeGap: rtl ? "24px" : "8px", hasReviews: s.rates.some((r) => r.w === who) || !OWNER(who).fresh, placeInfo: isRetail(who) ? f('km', shop.km) + (shop.votes ? t.sep + f('rated', shop.rate.toFixed(1)) : t.newHere) : OWNER(who).addr || '',
+showChip: !!booked && !s.pick, homeBooked: isHome && !!booked, chip: small(false), chipText: booked ? (booked.day < 2 ? LONG[booked.day] : WEEK[booked.day] + ' ' + DB.num(booked.day)) + ' ' + tm(booked.slot) : '',
+services: MENU(who).map(([name, p], i) => ({ name, on: i === svc, price: f('iqd', iqd(p)), time: f('mins', minsOf(who, i)), pick: () => this.setState({ svc: i }),
+style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', minHeight: 64, marginBottom: 8, padding: '8px 16px', boxSizing: 'border-box', border: 0, borderRadius: 16, background: i === svc ? C.acc : 'rgba(255,255,255,.1)', color: i === svc ? C.on : C.ink, textAlign: 'start', font: '500 16px/1.35 ' + F, cursor: 'pointer' },
+chip: { flex: 'none', height: 44, padding: '0 14px', border: 0, borderRadius: 22, background: i === svc ? C.sAcc : C.chip, color: i === svc ? C.sOn : C.sInk, font: '600 15px ' + F, cursor: 'pointer' } })),
+works: OWNER(who).works ? OWNER(who).works.map((src) => ({ name: '', src })) : (isRetail(who) ? [] : list('works' + who)).map((name, i) => ({ name, src: WORKS[who][i] })), reviews: [...s.rates.filter((r) => r.w === who).reverse(), ...(OWNER(who).fresh ? [] : list(isRetail(who) ? 'reviewS' : 'reviewT').map((text, i) => ({ id: 's' + i, n: i < 2 ? 5 : 4, text, name: list('reviewers')[i] })))].map((r) => ({ name: r.name, text: r.text, stars: '★★★★★'.slice(0, r.n) + '☆☆☆☆☆'.slice(r.n), label: f('aStars', r.n), reply: (OWNER(who).reply || {})[r.id] ? f('answer', shop.place, OWNER(who).reply[r.id]) : '', replyStyle: { display: 'block', marginTop: 4, opacity: 0.8, fontSize: 15 } })), whereLine: OWNER(who).addr || '', hoursLine: f('hours', tm(OWNER(who).from ?? 0), tm(OWNER(who).to ?? 24)),
+nextLine: free0(who) > 200 ? t.full : f('nextAt', LONG[Math.floor(free0(who) / 25)], tm(free0(who) % 25)), bookPicked: f('hold', lc(picked[0])), toPage: () => this.setState({ who, phase: 'shop', from: 'home', sent: false }), seePage: f('see', shop.name),
+profile: { position: 'absolute', inset: 0, zIndex: 6, overflowY: 'auto', overscrollBehavior: 'contain', scrollbarWidth: 'none', maskImage: 'linear-gradient(to bottom, transparent 64px, #000 104px)', WebkitMaskImage: 'linear-gradient(to bottom, transparent 64px, #000 104px)' },
+profileTop: { padding: '300px 24px 18px', background: 'linear-gradient(to bottom, rgba(' + C.rgb + ',0) 200px, rgba(' + C.rgb + ',.75) 66%, ' + C.bg + ')' },
+profileBody: { padding: '0 24px 150px', background: C.bg }, head: { margin: '0 0 12px', paddingTop: 20, fontSize: 26, lineHeight: 1, fontWeight: 640, fontStretch: '75%' },
+profileBar: { position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 7, padding: '28px 24px 24px', background: 'linear-gradient(to top, ' + C.bg + ' 76%, rgba(' + C.rgb + ',0))' },
+send: () => { const w = isStory ? tale.w : isCard && booked ? booked.who : who; sendOut(f('shopMsg', SHOPS[w].name), '&shop=' + w); }, sendText: s.sent ? t.copied : t.send,
+openCalendar: sheet(who, Math.min(6, Math.floor(free0(who) / 25)), free0(who) % 25), ctaTight: { ...btn(C.acc, C.on), marginTop: 12 }, placeBox: { position: 'absolute', left: 24, right: 24, bottom: isHome ? 92 : 28, zIndex: 6 },
+panel: { position: 'absolute', inset: 0, background: C.bg, zIndex: 5 },
+navShade: { position: 'absolute', left: 0, right: 0, bottom: -2, height: 122, pointerEvents: 'none', background: 'linear-gradient(to top, ' + C.bg + ' 62%, rgba(' + C.rgb + ',0))' },
+findTitle: s.pick ? f('pickNear', LOOKS[s.pick][0]) : list('nav')[0], findSize: s.pick && li ? '30px' : rtl ? '36px' : '44px', toFind: () => (isOffers ? this.setState({ offer: null }) : isCard || (isShop && s.from === 'home') ? goTo('home')() : this.setState({ phase: (isShop || isStory) && s.from === 'store' ? 'store' : 'find' })),
+kinds: ['him', 'her', 'beauty'].map((k, i) => [k, i, isStore ? k === 'store' : kind === k]).map(([k, i, on]) => ({ name: list('kinds')[i], on, pick: () => this.setState(k === 'store' ? { phase: 'store', pick: null } : { phase: 'find', kind: k, sub: 0, pick: null }), style: { ...small(on), padding: '0 6px', flex: '1 1 auto', whiteSpace: 'nowrap', font: '600 14px ' + F } })),
+hasAds: !s.pick && STORIES.length > 0, adsMove: (e) => { const n = Math.round((Math.abs(e.currentTarget.scrollLeft) / Math.max(1, e.currentTarget.scrollWidth - e.currentTarget.clientWidth)) * (Math.ceil(STORIES.length / 4) - 1)); if (n !== s.adPage) this.setState({ adPage: n }); }, adsPages: STORIES.length > 4 ? Array.from({ length: Math.ceil(STORIES.length / 4) }, (_, i) => ({ style: { width: 5, height: 5, borderRadius: 3, background: i === s.adPage ? C.acc : C.ink, opacity: i === s.adPage ? 1 : 0.3 } })) : [], adsDots: { display: 'flex', justifyContent: 'center', gap: 5, padding: '4px 0 6px' }, adsRow: { display: 'flex', justifyContent: STORIES.length < 4 ? 'center' : 'flex-start', margin: '0 8px', padding: '6px 0 0', overflowX: 'auto', scrollbarWidth: 'none' }, kindBar: { position: 'sticky', top: 0, zIndex: 3, display: 'flex', gap: 6, padding: '8px 24px 10px', background: C.bg }, page: { position: 'absolute', inset: 0, paddingBottom: 110, boxSizing: 'border-box', overflowY: 'auto', scrollbarWidth: 'none' }, shelfHead0: { margin: '0 0 10px', fontSize: 22, lineHeight: 1.2, fontWeight: 640, fontStretch: '75%' },
+hasSubs: SUB.length > 0 && !s.pick, subs: SUB.length ? list(kind === 'her' ? 'subHer' : 'subBeauty').map((name, i) => ({ name, on: sub === i, pick: () => this.setState({ sub: i }), style: { height: 44, padding: '0 14px', flex: 'none', borderRadius: 22, border: '1.5px solid ' + (sub === i ? C.acc : 'rgba(255,255,255,.28)'), background: 'none', color: sub === i ? C.acc : C.ink, font: '600 15px ' + F, cursor: 'pointer' } })) : [],
+offTags: [...DEALS(who).map((o) => dealText(o, who)), ...(LOYAL(who) ? [f('loyal', LOYAL(who))] : [])].map((text) => ({ text })), offTag: { width: 'fit-content', margin: '8px 0 0', padding: '7px 14px', borderRadius: 16, background: C.acc, color: C.on, fontSize: 15, fontWeight: 650 },
+noShops: !shelves.length, shelves, shelfHead: { margin: '0 24px 10px', fontSize: 22, lineHeight: 1.2, fontWeight: 640, fontStretch: '75%' }, shelfRow: { display: 'flex', gap: 12, padding: '0 24px 22px', overflowX: 'auto', scrollbarWidth: 'none' }, shelfCard: { display: 'block', flex: 'none', width: 148, padding: 0, border: 0, background: 'none', color: C.ink, textAlign: 'start', font: '450 16px/1.4 ' + F, cursor: 'pointer' }, shelfPic: { display: 'block', position: 'relative', height: 148, borderRadius: 16, overflow: 'hidden', background: C.fill },
+isDeals, dealsTitle: list('nav')[3], dealList: { position: 'absolute', top: 84, left: 0, right: 0, bottom: 0, paddingBottom: 110, boxSizing: 'border-box', overflowY: 'auto', scrollbarWidth: 'none' }, dealShelves, noDeals: !dealShelves.length,
+bookedLine: bookedDone ? t.rate : booked ? booked.who === own ? LONG[booked.day] + ' ' + tm(booked.slot) : f('with', LONG[booked.day], tm(booked.slot), bs.name) : '',
+remind: s.remind, remindText: booked ? [LV.staffName(booked), booked.what].filter(Boolean).join(t.sep) : '', flipRemind: () => this.setState({ remind: !s.remind }),
+track: { display: 'block', width: 56, height: 32, marginInlineStart: 8, borderRadius: 16, background: s.remind ? C.acc : 'rgba(255,255,255,.3)', transition: 'background-color 200ms ease' },
+knob: { display: 'block', width: 26, height: 26, borderRadius: 13, background: s.remind ? C.on : '#FFFFFF', transform: 'translate(' + (s.remind ? 27 : 3) * x + 'px,3px)', transition: 'transform 220ms cubic-bezier(.23,1,.32,1)' },
+topScrim: { position: 'absolute', top: 0, left: 0, right: 0, height: 150, pointerEvents: 'none', background: 'linear-gradient(to bottom, rgba(' + C.rgb + ',.9), rgba(' + C.rgb + ',0))' },
+offerWhen: f('with', LONG[day] + (li ? '' : ','), time, shop.name), price: iqd(cost(slot)), priceNote: f('noteOff', offer.what, iqd(offer.base)), offerRule: offer.deal ? dealText(offer.deal, offer.who) : '',
+offerSpoken: time + t.sep + f('iqd', iqd(cost(slot))),
+offerTimes: offer.times.map((i) => ({ time: tm(i), price: iqd(cost(i)), on: i === slot, pick: () => this.setState({ slot: i }), style: { flex: 'none', minWidth: 82, height: 58, padding: '0 14px', border: 0, borderRadius: 16, background: i === slot ? C.acc : 'rgba(255,255,255,.14)', color: i === slot ? C.on : C.ink, font: '500 14px/1.3 ' + F, cursor: 'pointer' } })),
+offerCta: f('takeT', time), takeOffer: signed(() => LV.book(this, (m) => (LV.words[m] ? t[m] : t.failed), who, day, slot, offer.svc, own === null && shop.her === her)),
+sides: half.map((name, i) => ({ name, on: s.vote === i, sub: voted ? share[i] + '%' : t.tap, pick: () => { this.setState({ vote: i }); this.go(1.64, 700); }, style: { position: 'absolute', top: 72, height: 'calc(var(--h,844px) - 406px)', insetInlineStart: i ? 195 : 0, width: 195, padding: 0, paddingInlineStart: i ? 16 : 24, paddingInlineEnd: i ? 24 : 16, border: 0, background: 'none', color: C.ink, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: i ? 'flex-end' : 'flex-start', textAlign: i ? 'end' : 'start', font: '550 16px ' + F, cursor: 'pointer', zIndex: 6, transform: 'none', textShadow: '0 1px 12px rgba(' + C.rgb + ',.9)' } })),
+ask: voted ? f('withPct', share[s.vote]) : t.which, voted,
+pointTeeth: Array.from({ length: 60 }, (_, i) => ({ style: { ...tooth(i < points / 5 ? 1 : 0.4, i < points / 5 ? C.acc : C.ink, 3), height: 36, opacity: i < points / 5 ? 1 : 0.5 } })),
+pointsLine: (voted ? t.added : t.every) + ' ' + f('have', points),
+tryVotedText: voted ? f('tryOn', lc(half[s.vote])) : '', tryVoted: () => tryLook(s.vote === 0 ? 2 : 1),
+nav: [['find', list('nav')[0]], ['home', list('nav')[1]], ['offers', list('nav')[3]], ['me', t.account]].map(([p, name]) => ({ name, go: p === 'me' ? () => (s.user ? this.setState({ phase: 'me', sent: false }) : join(null)) : p === 'home' ? () => this.setState({ phase: p }) : goTo(p), current: p === tabNow ? 'page' : 'false',
+tooth: { display: 'block', width: her ? 6 : 4, height: 18, margin: '0 auto 6px', borderRadius: 3, background: p === tabNow ? C.acc : C.ink, transformOrigin: '50% 100%', transform: p === tabNow ? 'none' : 'scaleY(.4)', opacity: p === tabNow ? 1 : 0.6, transition: 'transform 260ms cubic-bezier(.23,1,.32,1)' },
+style: { flex: 1, height: 60, padding: 0, border: 0, background: 'none', color: C.ink, font: (p === tabNow ? 650 : 500) + ' 14px ' + F, cursor: 'pointer' } })),
+visits: (fresh ? Array.from({ length: N }, (_, k) => (k < nth ? 1 : 0)) : [1, 1, 1, 1, 0]).map((f) => ({ style: { display: 'block', width: her ? 9 : 6, height: 40, borderRadius: '5px 5px 0 0', background: f ? C.acc : C.ink, opacity: f ? 1 : 0.45, transformOrigin: '50% 100%', transform: f ? 'none' : 'scaleY(.45)' } }))
+};
+}
+}
+const q=Object.fromEntries(new URLSearchParams(location.search)); // ?start=book opens one screen for checks
+const KEY='barber-live',KEEP=['lang','world','own','shade'];
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+class App extends Component{constructor(p){super(p);this.state={...this.state,...Object.fromEntries(Object.entries(saved).filter(([,v])=>v!==null)),...(saved.own!=null?{phase:'home',pos:1}:{}),...(/^[0-9]{1,6}$/.test(q.shop)&&SHOPDATA[q.shop]&&!SHOPDATA[q.shop].hidden?{phase:'shop',who:+q.shop,from:null}:{})}}
+componentDidMount(){const again=async()=>{if(document.hidden||LV.wait)return;try{const gone=await LV.load(),li=Math.max(0,['en','ar','ckb','kmr'].indexOf(this.state.lang||'en'));if(gone){DB.toast(LV.words.gone[li]);if(['card','held'].includes(this.phase))this.setState({phase:this.state.own===null?'find':'home'})}this.forceUpdate()}catch{}};setInterval(again,10000);document.addEventListener('visibilitychange',again);this.forceUpdate();this.componentDidUpdate();if(this.state.phase===null)super.componentDidMount()}
+componentDidUpdate(){const o=Object.fromEntries(KEEP.map(k=>[k,this.state[k]])),j=JSON.stringify(o);if(j===this.last)return;this.last=j;try{localStorage.setItem(KEY,j)}catch{}}}
+LV.load().catch(e=>DB.toast(LV.words[e.message]?LV.words[e.message][0]:LV.words.failed[0])).then(()=>{delete q.start;ReactDOM.createRoot(document.getElementById('r')).render(React.createElement(App,q))});</script><script src="install.js"></script></body></html>

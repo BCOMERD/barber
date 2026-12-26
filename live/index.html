@@ -72,7 +72,8 @@ button:focus-visible,.r:focus-visible+div{outline:2px solid #fff;outline-offset:
 <div style="{{ grip }}" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"></path></svg></div>
 <div style="position: absolute; left: 24px; right: 24px; bottom: 28px; z-index: 6">
 <h1 class="h62" style="white-space: pre-line; margin: 0; font-size: 62px; line-height: .94; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em">{{ t.hero }}</h1>
-<button type="button" onClick="{{ skipTry }}" style="{{ cta }}">{{ skipText }}</button>
+<button type="button" onClick="{{ tryMe }}" style="{{ cta }}">{{ t.tryFree }}</button>
+<button type="button" onClick="{{ skipTry }}" style="{{ cta2 }}">{{ skipText }}</button>
 </div>
 </sc-if>
 
@@ -427,7 +428,10 @@ const DB = (() => {
 })();
 // The customer app on real data: shops, free times and this person's own bookings.
 const W1 = {
-  hero: ['Your chair,\nyour time.', 'كرسيك\nبوقتك.', 'کورسی خۆت،\nکاتی خۆت.', 'Kursiya te,\ndema te.'],
+  tryFree: ['Pick my haircut', '[اختر|اختاري] قَصّتك', 'قژبڕینەکەم هەڵبژێرە', 'Şêweya xwe hilbijêre'], beforeW: ['Before', 'قبل', 'پێشوو', 'Berê'],
+  onModel: ['Shown on a model. Your own photo comes later.', 'الصورة لعارض[|ة]. صورتك أنت لاحقاً.', 'لەسەر مۆدێل پیشان دراوە. وێنەی خۆت دواتر دێت.', 'Li ser modelekê ye. Wêneyê te paşê tê.'],
+  pickNear: ['Book {0}', 'حجز {0}', 'حیجزی {0}', 'Rezerva {0}'],
+  sample: [', sample shop', '، محل تجريبي', '، شوێنی نموونە', ', dikana nimûne'],
   joinP: ['Pick a password. No email, no code.', '[اختر|اختاري] كلمة سر. بلا إيميل وبلا رمز.', 'وشەی نهێنی هەڵبژێرە. بێ ئیمەیڵ و بێ کۆد.', 'Şîfreyekê hilbijêre. Bê e-name, bê kod.'],
   welcome: ['Welcome back', 'أهلاً بعودتك', 'بەخێربێیتەوە', 'Bi xêr hatî'], welcomeP: ['Your number and password.', 'رقمك وكلمة السر.', 'ژمارە و وشەی نهێنی.', 'Hejmar û şîfreya te.'],
   passL: ['Password, 8 or more', 'كلمة السر، 8 أو أكثر', 'وشەی نهێنی، 8 یان زیاتر', 'Şîfre, 8 an zêdetir'], create: ['Create my account', 'إنشاء حسابي', 'هەژمارەکەم دروست بکە', 'Hesabê min çêke'],
@@ -446,16 +450,16 @@ const W1 = {
 const LV = { words: W1, extra: [], booked: null, log: [], visits: 0, user: null, crew: {}, used: {}, pubs: {}, ver: {}, mine: [],
   // shop number n in the database is number n + 10 in the app; 0 to 10 are the samples, hidden here
   data() {
-    const img = (v) => typeof v === 'string' && v.startsWith('data:image/') ? v : null, top = Math.max(0, ...Object.keys(this.pubs).map(Number), ...this.mine.map((b) => b.shop_id)), out = {};
+    const img = (v) => typeof v === 'string' && (v.startsWith('data:image/') || /^\.\.\/img\/c_[a-z0-9]+\.webp$/.test(v)) ? v : null, top = Math.max(0, ...Object.keys(this.pubs).map(Number), ...this.mine.map((b) => b.shop_id)), out = {};
     for (let w = 0; w < 11; w++) out[w] = { hidden: true };
     this.extra = Array.from({ length: top }, (_, i) => { const p = this.pubs[i + 1]; return { name: p?.pub.name || '—', place: '', her: !!p && p.type !== 'barber', type: ['barber', 'hair', 'nails', 'beauty'].indexOf(p?.type ?? 'barber'), km: i + 1, rate: 0, votes: 0, mult: 1, live: true } });
     for (let id = 1; id <= top; id++) { const p = this.pubs[id]?.pub, crew = this.crew[id] || [];
-      out[id + 10] = !p ? { hidden: true, fresh: true, serv: [['', 0, 30]], offs: [], items: [], works: [], staff: 1, chairs: 1 } : { fresh: true, hidden: !crew.length || !p.serv.length, name: p.name, addr: p.addr || '', from: p.from ?? 0, to: p.to ?? 24, front: img(p.front), works: (p.works || []).map(img).filter(Boolean), staff: crew.length, chairs: p.chairs, serv: p.serv, items: [], loyal: +p.loyal || 0,
+      out[id + 10] = !p ? { hidden: true, fresh: true, serv: [['', 0, 30]], offs: [], items: [], works: [], staff: 1, chairs: 1 } : { fresh: true, demo: p.demo === true, hidden: !crew.length || !p.serv.length, name: p.name, addr: p.addr || '', from: p.from ?? 0, to: p.to ?? 24, front: img(p.front), works: (p.works || []).map(img).filter(Boolean), staff: crew.length, chairs: p.chairs, serv: p.serv, items: [], loyal: +p.loyal || 0,
         offs: (p.offs || []).map((o) => { if (!o.da) return o; const a = Math.max(0, DB.ago(o.da)), b = Math.min(6, DB.ago(o.db)); return a > b ? null : { ...o, a, b, days: [0, 1, 2, 3, 4, 5, 6].slice(a, b + 1).map((d) => (DB.dow() + d) % 7) } }).filter(Boolean) } }
     window.SHOPDATA = out;
   },
   setMine(rows) {
-    const had = this.booked, now = DB.now(), row = (b) => ({ id: b.id, who: b.shop_id + 10, day: DB.ago(b.day), slot: b.slot, svc: b.svc, k: +b.k, what: b.svc_name, staff: b.staff_id, look: false }), kept = rows.filter((b) => b.status === 'b' || b.status === 'd').sort((a, b) => a.id - b.id);
+    const had = this.booked, now = DB.now(), row = (b) => ({ id: b.id, who: b.shop_id + 10, day: DB.ago(b.day), slot: b.slot, svc: b.svc, k: +b.k, what: b.svc_name, staff: b.staff_id, cut: b.look, look: false }), kept = rows.filter((b) => b.status === 'b' || b.status === 'd').sort((a, b) => a.id - b.id);
     const next = kept.find((b) => b.status === 'b' && (DB.ago(b.day) > 0 || (DB.ago(b.day) === 0 && b.slot + b.len > now)));
     this.mine = rows; this.booked = next ? row(next) : null; this.log = [...kept.filter((b) => b !== next), ...(next ? [next] : [])].map(row); this.visits = rows.filter((b) => b.status === 'd').length;
     return !!had && rows.some((b) => b.id === had.id && b.status === 'x');
@@ -463,7 +467,7 @@ const LV = { words: W1, extra: [], booked: null, log: [], visits: 0, user: null,
   async loadMine() {
     if (!DB.in) { this.user = null; this.setMine([]); return false }
     if (!this.user || this.user.id !== DB.id) { const [me] = await DB.get('profiles?select=id,name,tel'); this.user = me || null }
-    return this.setMine(await DB.get('bookings?select=id,shop_id,staff_id,day,slot,len,svc,svc_name,k,status&customer=eq.' + DB.id + '&order=id.desc&limit=200'));
+    return this.setMine(await DB.get('bookings?select=id,shop_id,staff_id,day,slot,len,svc,svc_name,k,status,look&customer=eq.' + DB.id + '&order=id.desc&limit=200'));
   },
   async load() {
     const [list, crews, taken, gone] = await Promise.all([DB.get('shops?select=id,version&live=eq.true'), DB.rpc('crews'), DB.rpc('taken'), this.loadMine()]);
@@ -480,12 +484,16 @@ const LV = { words: W1, extra: [], booked: null, log: [], visits: 0, user: null,
     const hit = (this.used[w + '-' + d] || []).filter((b) => b.slot < i + n && i < b.slot + b.len && !(m && m.who === w && m.day === d && m.slot === b.slot && m.staff === b.staff_id));
     return hit.length >= (o?.chairs || 60) || pick.every((c) => hit.some((b) => b.staff_id === c.id));
   },
-  async book(app, say, w, day, slot, svc, own) {
+  // the starter services and the haircuts are known words, so they follow the language; anything a shop typed stays as typed
+  say(n, W, li) { for (const m of ['menuHim', 'menuHer', 'menuNails', 'menuSkin', 'menuFace']) { const i = W[m][0].split(';').indexOf(n); if (i >= 0) return W[m][li].split(';')[i] } return n },
+  what(b, W, li, sep) { const cut = b.cut && W.looks[li].split(';')[b.cut].replace(/\[([^|\]]*)\|([^\]]*)\]/, this.pubs[b.who - 10]?.type === 'barber' ? '$1' : '$2'); return [this.say(b.what, W, li), cut].filter(Boolean).join(sep) },
+  async book(app, say, w, day, slot, svc, own, cut) {
     if (this.wait) return; this.wait = true;
     const s = app.state, staff = this.names(w).some((c) => c.id === s.staff) ? s.staff : null;
     try {
-      await DB.rpc('book', { p_shop: w - 10, p_staff: staff, p_day: DB.iso(day), p_slot: slot, p_svc: svc, p_replace: s.back === 'card' && this.booked ? this.booked.id : null });
-      await this.load().catch(() => {}); app.setState({ phase: 'held', who: w, pos: 1, back: null, ...(own ? { own: w } : {}) });
+      const id = await DB.rpc('book', { p_shop: w - 10, p_staff: staff, p_day: DB.iso(day), p_slot: slot, p_svc: svc, p_replace: s.back === 'card' && this.booked ? this.booked.id : null });
+      if (cut) await DB.rpc('set_look', { p_id: id, p_look: cut }).catch(() => {});
+      await this.load().catch(() => {}); app.setState({ phase: 'held', who: w, pos: 1, back: null, pick: null, ...(own ? { own: w } : {}) });
     } catch (e) { DB.toast(say(e.message)); if (e.message === 'signin') { DB.out(); this.user = null } await this.load().catch(() => {}); app.forceUpdate() } finally { this.wait = false }
   },
   async cancel(app, say) { if (this.wait || !this.booked) return; this.wait = true; try { await DB.rpc('cancel_booking', { p_id: this.booked.id }); this.booked = null; await this.load().catch(() => {}); app.setState({ phase: app.state.own === null ? 'find' : 'home' }) } catch (e) { DB.toast(say(e.message)) } finally { this.wait = false } },
@@ -509,7 +517,7 @@ if(t==='sc-for')return val(n.getAttribute('list'),c).map((it,i)=>h(React.Fragmen
 const p={key:k};for(const a of n.attributes){let v=val(a.value,c);if(a.name==='style'&&typeof v==='string')v=cm(v);p[A[a.name]||a.name]=v}return h(t,p,...kids(c))}
 class DCLogic extends React.Component{render(){return[...document.getElementById('t').content.childNodes].map((x,i)=>R(x,this.renderVals(),i))}}
 class Component extends DCLogic {
-state = { shade: 0, phase: null, world: null, pos: null, slot: 14, day: 1, who: null, own: null, back: null, from: null, kind: 'all', pick: null, sent: false, coming: false, story: 0, seen: [], adPage: 0, peek: false, lang: null, langOpen: false, booked: null, remind: true, offer: null, vote: null, svc: 0, sub: 0, mine: false, want: 1, cat: 0, forWho: null, item: null, itemFrom: 'store', cart: {}, orders: [], user: null, jn: '', jp: '', jw: false, jc: '', jerr: '', sms: false, code: null, invited: null, bonus: 0, friends: 0, used: null, log: [], joinFrom: 'points', sureDel: false, rates: [], rt: null, rn: 0, rx: '' };
+state = { shade: 0, phase: null, world: null, pos: null, slot: 14, day: 1, who: null, own: null, back: null, from: null, kind: 'all', pick: null, sent: false, coming: false, story: 0, seen: [], adPage: 0, peek: false, lang: null, langOpen: false, booked: null, remind: true, offer: null, vote: null, svc: 0, sub: 0, mine: true, want: 1, cat: 0, forWho: null, item: null, itemFrom: 'store', cart: {}, orders: [], user: null, jn: '', jp: '', jw: false, jc: '', jerr: '', sms: false, code: null, invited: null, bonus: 0, friends: 0, used: null, log: [], joinFrom: 'points', sureDel: false, rates: [], rt: null, rn: 0, rx: '' };
 get phase() { return this.state.phase || this.props.start || 'open'; }
 get world() { return this.state.world || this.props.world || 'him'; }
 get pos() { return this.state.pos ?? (this.phase === 'open' ? 0.5 : this.phase === 'points' ? 1.5 : ['photo', 'camera', 'check'].includes(this.phase) ? 0 : Number(this.props.look || 1)); }
@@ -539,7 +547,7 @@ Object.assign(W, LV.words);
 const sex = (v) => v.replace(/\[([^|\]]*)\|([^\]]*)\]/g, her ? '$2' : '$1');
 const t = Object.fromEntries(Object.entries(W).map(([k, v]) => [k, sex(v[li])])), f = (k, ...a) => a.reduce((o, v, i) => o.replace('{' + i + '}', v), t[k]), list = (k) => t[k].split(';');
 const lc = (v) => v.toLowerCase(), NAMES = list('names'), PLACES = list('places');
-const LOOKS = list('looks').map((v, i) => [v, list('lookInfos')[i]]);
+const LOOKS = list('looks').map((v, i) => (i ? [v, list('lookInfos')[i].split(/[,،]/)[0] + '. ' + t.onModel] : [t.beforeW, t.onModel])); if (s.booked) s.booked = { ...s.booked, what: LV.what(s.booked, W, li, t.sep) };
 // what an owner filled in on the dashboard wins over the samples
 const OWNER = (w) => (window.SHOPDATA || {})[w] || {};
 const hid = (w) => !(window.SHOPDATA || {})[w] || !!OWNER(w).hidden, star = (h) => (h ? (OWNER(3).fresh ? 4 : 3) : OWNER(0).fresh ? 1 : 0), COVERS = ["../img/c_mb.webp", "../img/c_sa.webp", "../img/c_sr.webp", "../img/c_wb.webp", "../img/c_sn.webp", "../img/c_sv.webp", "../img/c_b1.webp", "../img/c_b2.webp", "../img/c_b3.webp", "../img/c_b4.webp", "../img/c_b5.webp"]; LV.extra.forEach((x) => COVERS.push(COVERS[[0, 3, 6, 7][x.type]]));
@@ -571,7 +579,7 @@ const seenAt = (w, log) => log.filter((b) => b.who === w && !(OWNER(w).missed ||
 const isFree = (w) => { const N = LOYAL(w); return N > 0 && seenAt(w, s.back === 'card' && s.phase === 'book' ? s.log.slice(0, -1) : s.log) % (N + 1) === N; };
 const cut = (w, k, i, d, x) => (isFree(w) ? 0 : off5(k, pct(w, d, i, x)));
 const inKind = (w) => !hid(w) && kind === ['him', 'her', 'beauty', 'beauty', 'beauty'][SHOPS[w].type] && (!sub || w in SUB[sub]), cuts = (w) => SHOPS[w].type < 2;
-const MENU = (w) => isRetail(w) ? [['', 0]] : ((d) => (OWNER(w).serv ? OWNER(w).serv.map(([name, k], i) => [name || (d[i] || ['?'])[0], +k]) : d))([[10, 15, 12, 8], [60, 80, 95], [20, 35, 45], [40, 60, 50], [50, 45, 85]][SHOPS[w].type].map((p, i) => [list(['menuHim', 'menuHer', 'menuNails', 'menuSkin', 'menuFace'][SHOPS[w].type])[i], Math.round(p * SHOPS[w].mult * 2) / 2]));
+const MENU = (w) => isRetail(w) ? [['', 0]] : ((d) => (OWNER(w).serv ? OWNER(w).serv.map(([name, k], i) => [LV.say(name, W, li) || '?', +k]) : d))([[10, 15, 12, 8], [60, 80, 95], [20, 35, 45], [40, 60, 50], [50, 45, 85]][SHOPS[w].type].map((p, i) => [list(['menuHim', 'menuHer', 'menuNails', 'menuSkin', 'menuFace'][SHOPS[w].type])[i], Math.round(p * SHOPS[w].mult * 2) / 2]));
 const MINS = [[30, 45, 30, 20], [90, 60, 150], [40, 60, 90], [50, 75, 60], [60, 90, 120]];
 const WORKS = [["../img/c_k00.webp", "../img/c_k01.webp", "../img/c_k02.webp", "../img/c_k03.webp"], ["../img/c_k10.webp", "../img/c_k11.webp", "../img/c_k12.webp", "../img/c_k13.webp"], ["../img/c_k20.webp", "../img/c_k21.webp", "../img/c_k22.webp", "../img/c_k23.webp"], ["../img/c_k30.webp", "../img/c_k31.webp", "../img/c_k32.webp", "../img/c_k33.webp"], ["../img/c_k40.webp", "../img/c_k41.webp", "../img/c_k42.webp", "../img/c_k43.webp"], ["../img/c_k50.webp", "../img/c_k51.webp", "../img/c_k52.webp", "../img/c_k53.webp"], ["../img/c_k60.webp", "../img/c_k61.webp", "../img/c_k62.webp", "../img/c_k63.webp"], ["../img/c_k70.webp", "../img/c_k71.webp", "../img/c_k72.webp", "../img/c_k73.webp"], ["../img/c_k80.webp", "../img/c_k81.webp", "../img/c_k82.webp", "../img/c_k83.webp"]], PICS = ["../img/c_p0.webp", "../img/c_p1.webp", "../img/c_p2.webp", "../img/c_p3.webp", "../img/c_p4.webp", "../img/c_p5.webp", "../img/c_p6.webp", "../img/c_p7.webp", "../img/c_p8.webp", "../img/c_p9.webp", "../img/c_p10.webp", "../img/c_p11.webp", "../img/c_p12.webp", "../img/c_p13.webp", "../img/c_p14.webp", "../img/c_p15.webp", "../img/c_p16.webp", "../img/c_p17.webp"], PRODS = list('prods'), PCAT = [1, 1, 2, 2, 2, 3, 2, 4, 4, 4, 5, 6, 5, 5, 5, 5, 1, 1], PFOR = [1, 2, 0, 0, 0, 1, 1, 0, 0, 0, 2, 2, 2, 2, 2, 2, 0, 0]; // 0 everyone, 1 men, 2 women
 const minsOf = (w, i) => (OWNER(w).serv || [])[i]?.[2] ?? (MINS[SHOPS[w].type] || [])[i];
@@ -584,7 +592,7 @@ const busy = (w, d, i, x) => (w > 10 && LV.busy(w, d, i, x ?? (s.who === w ? s.s
 const open = (w, d, v, dir) => { for (let k = 0; k < 25; k++) for (const x of dir ? [v + k * dir] : [v - k, v + k]) if (x >= 0 && x < 25 && !busy(w, d, x)) return x; return null; };
 const base = star(her), fresh = !this.props.start || ['find', 'shop', 'story'].includes(this.props.start), own = s.own !== null && !hid(s.own) ? s.own : fresh ? null : base;
 const onlyOf = (w, o) => o.only == null ? t.allOf : isRetail(w) ? goodsOf(w).find((g) => g.id === o.only)?.name : MENU(w)[o.only]?.[0], when = (i) => (i < 2 ? lc(LONG[i]) : LONG[i]), datesOf = (o) => (o.a === o.b ? LONG[o.a] : f('offSpan', LONG[o.a], when(o.b)));
-const dealText = (o, w) => { if (o.a != null) return f('offAd', o.pct, onlyOf(w, o), datesOf(o)); const d = o.days.length === 7 ? t.everyDay : [...o.days].sort((a, b) => (a + 1) % 7 - (b + 1) % 7).map((x) => WEEK0[(x + 2) % 7]).join(t.sep); return o.from === 0 && o.to === 25 ? f('offDay', o.pct, d) : f('offLine', o.pct, d, tm(o.from), tm(o.to)); };
+const dealText = (o, w) => { if (o.a != null) return f('offAd', o.pct, onlyOf(w, o), datesOf(o)); const d = (o.only == null ? '' : onlyOf(w, o) + t.sep) + (o.days.length === 7 ? t.everyDay : [...o.days].sort((a, b) => (a + 1) % 7 - (b + 1) % 7).map((x) => WEEK0[(x + 2) % 7]).join(t.sep)); return o.from === 0 && o.to === 25 ? f('offDay', o.pct, d) : f('offLine', o.pct, d, tm(o.from), tm(o.to)); };
 // one tab per running offer: this side first, then the biggest; the day is the first one with a free chair
 const OFFERS = ALL.filter((w) => !isRetail(w) && !hid(w)).flatMap((w) => DEALS(w).map((deal) => { const at = week7.map((day) => ({ day, times: Array.from({ length: 25 }, (_, i) => i).filter((i) => hits(deal, day, i, deal.only) && !busy(w, day, i, deal.only ?? (SHOPS[w].type || !MENU(w)[1] ? 0 : 1))) })).find((x) => x.times.length), svc = deal.only ?? (SHOPS[w].type || !MENU(w)[1] ? 0 : 1), m = MENU(w)[svc]; return at && m && { deal, who: w, svc, base: m[1], what: lc(m[0]), name: '⁦-' + deal.pct + '%⁩ ' + SHOPS[w].place, ...at }; })).filter(Boolean).sort((a, b) => (SHOPS[a.who].her !== her) - (SHOPS[b.who].her !== her) || b.deal.pct - a.deal.pct);
 const offerAt = OFFERS[s.offer] ? s.offer : 0, offer = OFFERS[offerAt] || { who: base, svc: 0, day: 0, base: 0, what: '', times: [] };
@@ -608,11 +616,11 @@ const isBook = phase === 'book', isHeld = phase === 'held', isCard = phase === '
 const isHome = phase === 'home' && own !== null, isEmpty = phase === 'home' && own === null, isDeals = phase === 'offers' && !OFFERS[s.offer], isOffers = phase === 'offers' && !isDeals, isPoints = phase === 'points', hasNav = phase === 'me' || isHome || isEmpty || isFind || phase === 'offers' || isPoints, isPlace = isHome || isShop;
 const logged = (who, day, slot) => ({ log: [...(s.back === 'card' && s.phase === 'book' ? s.log.slice(0, -1) : s.log), { who, day, slot }] });
 const booked = s.booked === null ? (fresh ? null : { who: own, day: 1, slot: open(own, 1, 14), look: true }) : s.booked || null, bs = booked ? SHOPS[booked.who] : shop;
-const face = (w) => cuts(w) && SHOPS[w].her === her && (s.mine || !fresh), faceNow = isBook ? face(who) : (isHeld || isCard) && booked ? !!booked.look : false;
+const face = (w) => cuts(w) && SHOPS[w].her === her && s.back === 'try', faceNow = isBook ? face(who) : (isHeld || isCard) && booked ? !!booked.look : false;
 const iqd = (n) => (n * 1000).toLocaleString('en-US'), cost = (i) => cut(offer.who, offer.base, i, offer.day, offer.svc);
 const sheet = (w, d, i) => () => { this.setState({ who: w, day: d, slot: i, back: phase, phase: 'book', staff: s.back === 'card' || phase === 'card' ? LV.booked?.staff ?? null : null, pos: Math.max(1, Math.min(3, near)) }); setTimeout(() => { const c = document.querySelector('.svcs [aria-pressed=true]'); if (c) c.parentElement.scrollLeft += c.getBoundingClientRect().left - c.parentElement.getBoundingClientRect().left - 60; document.querySelector('.times [aria-pressed=true]')?.scrollIntoView({ block: 'nearest' }); }, 80); };
 const goTo = (p) => () => { clearTimeout(this.timer); cancelAnimationFrame(this.raf); if (p === 'home' && own === null) p = 'find'; if (p === 'open') { this.setState({ phase: p }); this.go(0.5, 700); return; }
-this.setState({ phase: p, ...(p === 'points' ? { pos: s.vote === null ? 1.5 : 1.64 } : {}), ...(p === 'offers' ? { offer: null } : {}), ...(p === 'find' ? { kind: 'all', pick: null } : {}) }); };
+this.setState({ phase: p, ...(p === 'points' ? { pos: s.vote === null ? 1.5 : 1.64 } : {}), ...(p === 'offers' ? { offer: null } : {}), ...(p === 'try' ? {} : { pick: null }), ...(p === 'find' ? { kind: 'all' } : {}) }); };
 const make = (n) => { this.setState({ phase: 'making' }); this.go(0, 1, () => { this.go(n, 2200); this.timer = setTimeout(() => this.setState({ phase: 'try' }), 2300); }); };
 const week = Math.floor(Date.now() / 6048e5), used = s.used && s.used[0] === week ? s.used[1] : 0, left = Math.max(0, 2 - used) + s.bonus; // 2 a week, then the ones friends earned
 const tryLook = (n) => { clearTimeout(this.timer); cancelAnimationFrame(this.raf); this.setState({ want: n, from: hasNav ? phase : phase === 'open' ? 'open' : s.from }); if (s.mine) { this.setState({ phase: 'try' }); this.go(n, 600); } else this.setState({ phase: left ? 'photo' : 'notry', pos: 0 }); };
@@ -621,7 +629,7 @@ const free0 = (w) => { for (let d = 0; d < 7; d++) { let i = open(w, d, 0, 1); i
 const tabNow = phase === 'store' ? 'find' : phase;
 const kindOf = (w) => list('types')[SHOPS[w].type];
 // one shelf per question: [title, order, the line under the name]
-const FOCUS = [5, 11, 11, 20, 11, 9, 11, 11, 11, 23, 23], seen = ALL.filter((w) => inKind(w) && (!s.pick || cuts(w))), rated = (w) => (SHOPS[w].votes ? '⁦★ ' + SHOPS[w].rate.toFixed(1) + '⁩' : t.newHere.replace(/^[,،] */, '')), km = (w) => OWNER(w).addr || kindOf(w), priceOf = (w) => MENU(w)[line(w)] || MENU(w)[0];
+const FOCUS = [5, 11, 11, 20, 11, 9, 11, 11, 11, 23, 23], seen = ALL.filter((w) => inKind(w) && (!s.pick || cuts(w))), rated = (w) => (SHOPS[w].votes ? '⁦★ ' + SHOPS[w].rate.toFixed(1) + '⁩' : (OWNER(w).demo ? t.sample : t.newHere).replace(/^[,،] */, '')), km = (w) => OWNER(w).addr || kindOf(w), priceOf = (w) => MENU(w)[line(w)] || MENU(w)[0];
 const SORT = [[(w) => SHOPS[w].km, (w) => km(w) + t.sep + rated(w)], [(w) => -SHOPS[w].rate, (w) => rated(w) + t.sep + km(w)], [(w) => -OFF[w], (w) => km(w) + t.sep + rated(w)], [(w) => priceOf(w)[1], (w) => priceOf(w)[0] + '\n' + f('iqd', iqd(priceOf(w)[1]))]];
 const card = (w, pct, sub, open, was = '') => ({ src: OWNER(w).front || COVERS[w], name: SHOPS[w].name, sub, was, open, pic: { display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% ' + (FOCUS[w] ?? 12) + '%' }, tag: pct ? '⁦-' + pct + '%⁩' : '', tagStyle: { display: pct ? 'block' : 'none', position: 'absolute', top: 8, insetInlineStart: 8, padding: '4px 9px', borderRadius: 12, background: C.acc, color: C.on, fontSize: 15, lineHeight: 1.2, fontWeight: 650 } });
 // with one shop left every shelf would repeat it, so only the first stays
@@ -739,7 +747,7 @@ days: WEEK.map((name, i) => ({ name, num: DB.num(i), on: i === day, full: LONG[i
 slot, time,
 pickSlot: (e) => this.setState({ slot: nearest(Number(e.target.value)) }),
 slotKeys: (e) => { const d = { ArrowRight: x, ArrowUp: 1, ArrowLeft: -x, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); this.setState({ slot: nearest(slot + d, d) }); } },
-sheetCta: btn(C.sAcc, C.sOn), holdText: f(live ? 'hold' : 'askFor', time), hold: signed(() => LV.book(this, (m) => (LV.words[m] ? t[m] : t.failed), who, day, slot, svc, own === null && cuts(who) && shop.her === her)), oldHold: () => (() => ({ x: { who, day, slot, svc, k: cut(who, picked[1], slot, day, svc), look: false } })),
+sheetCta: btn(C.sAcc, C.sOn), holdText: f(live ? 'hold' : 'askFor', time), hold: signed(() => LV.book(this, (m) => (LV.words[m] ? t[m] : t.failed), who, day, slot, svc, own === null && cuts(who) && shop.her === her, !cuts(who) || shop.her !== her ? null : s.back === 'try' ? Math.max(1, near) : s.back === 'card' ? booked?.cut : s.pick)), oldHold: () => (() => ({ x: { who, day, slot, svc, k: cut(who, picked[1], slot, day, svc), look: false } })),
 heldTop: booked ? LONG[booked.day] : '', heldTime: booked ? tm(booked.slot) : '',
 heldLine: !booked ? '' : booked.k === 0 ? f('keepFree', withWho, lc(booked.what)) : f('keepPrice', withWho, lc(booked.what), iqd(booked.k)),
 cardLine: !booked ? '' : [bs.name, LV.staffName(booked), booked.what, OWNER(booked.who).addr].filter(Boolean).join(t.sep), comingText: t.done, coming: goTo('home'),
@@ -747,7 +755,7 @@ changeTime: booked ? () => { this.setState({ svc: booked.svc || 0 }); sheet(book
 visitLine: !fresh ? t.visit4 : nth > N ? t.visitFree : f('visitN', nth, N), hasVisits: !!booked && N > 0,
 live: !!booked && bs.live,
 isHome, isEmpty, isOffers, isPoints, hasNav, toHome: goTo('home'),
-placeLabel: isHome ? t.your : kindOf(who) + (shop.live && shop.votes ? '' : t.newHere), placeName: shop.name, placeLine: li === 3 ? 1.02 : 0.9, placeGap: rtl ? "24px" : "8px", hasReviews: s.rates.some((r) => r.w === who) || !OWNER(who).fresh, placeInfo: isRetail(who) ? f('km', shop.km) + (shop.votes ? t.sep + f('rated', shop.rate.toFixed(1)) : t.newHere) : OWNER(who).addr || '',
+placeLabel: isHome ? t.your : kindOf(who) + (OWNER(who).demo ? t.sample : t.newHere), placeName: shop.name, placeLine: li === 3 ? 1.02 : 0.9, placeGap: rtl ? "24px" : "8px", hasReviews: s.rates.some((r) => r.w === who) || !OWNER(who).fresh, placeInfo: isRetail(who) ? f('km', shop.km) + (shop.votes ? t.sep + f('rated', shop.rate.toFixed(1)) : t.newHere) : OWNER(who).addr || '',
 showChip: !!booked && !s.pick, homeBooked: isHome && !!booked, chip: small(false), chipText: booked ? (booked.day < 2 ? LONG[booked.day] : WEEK[booked.day] + ' ' + DB.num(booked.day)) + ' ' + tm(booked.slot) : '',
 services: MENU(who).map(([name, p], i) => ({ name, on: i === svc, price: f('iqd', iqd(p)), time: f('mins', minsOf(who, i)), pick: () => this.setState({ svc: i }),
 style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', minHeight: 64, marginBottom: 8, padding: '8px 16px', boxSizing: 'border-box', border: 0, borderRadius: 16, background: i === svc ? C.acc : 'rgba(255,255,255,.1)', color: i === svc ? C.on : C.ink, textAlign: 'start', font: '500 16px/1.35 ' + F, cursor: 'pointer' },
@@ -783,7 +791,7 @@ ask: voted ? f('withPct', share[s.vote]) : t.which, voted,
 pointTeeth: Array.from({ length: 60 }, (_, i) => ({ style: { ...tooth(i < points / 5 ? 1 : 0.4, i < points / 5 ? C.acc : C.ink, 3), height: 36, opacity: i < points / 5 ? 1 : 0.5 } })),
 pointsLine: (voted ? t.added : t.every) + ' ' + f('have', points),
 tryVotedText: voted ? f('tryOn', lc(half[s.vote])) : '', tryVoted: () => tryLook(s.vote === 0 ? 2 : 1),
-nav: [['find', list('nav')[0]], ['home', list('nav')[1]], ['offers', list('nav')[3]], ['me', t.account]].map(([p, name]) => ({ name, go: p === 'me' ? () => (s.user ? this.setState({ phase: 'me', sent: false }) : join(null)) : p === 'home' ? () => this.setState({ phase: p }) : goTo(p), current: p === tabNow ? 'page' : 'false',
+nav: [['find', list('nav')[0]], ['home', list('nav')[1]], ['try', list('nav')[2]], ['offers', list('nav')[3]], ['me', t.account]].map(([p, name]) => ({ name, go: p === 'try' ? () => tryLook(1) : p === 'me' ? () => (s.user ? this.setState({ phase: 'me', sent: false }) : join(null)) : p === 'home' ? () => this.setState({ phase: p }) : goTo(p), current: p === tabNow ? 'page' : 'false',
 tooth: { display: 'block', width: her ? 6 : 4, height: 18, margin: '0 auto 6px', borderRadius: 3, background: p === tabNow ? C.acc : C.ink, transformOrigin: '50% 100%', transform: p === tabNow ? 'none' : 'scaleY(.4)', opacity: p === tabNow ? 1 : 0.6, transition: 'transform 260ms cubic-bezier(.23,1,.32,1)' },
 style: { flex: 1, height: 60, padding: 0, border: 0, background: 'none', color: C.ink, font: (p === tabNow ? 650 : 500) + ' 14px ' + F, cursor: 'pointer' } })),
 visits: (fresh ? Array.from({ length: N }, (_, k) => (k < nth ? 1 : 0)) : [1, 1, 1, 1, 0]).map((f) => ({ style: { display: 'block', width: her ? 9 : 6, height: 40, borderRadius: '5px 5px 0 0', background: f ? C.acc : C.ink, opacity: f ? 1 : 0.45, transformOrigin: '50% 100%', transform: f ? 'none' : 'scaleY(.45)' } }))

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-app="add"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>تسجيل محل</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;background:#0E1F18;color:#F4F0E4;font:17px/1.5 system-ui,sans-serif}main{max-width:480px;margin:auto;padding:20px 20px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{margin:0;font-size:30px}h2{font-size:20px;margin:32px 0 8px}form{display:grid;gap:18px;margin-top:18px}label,fieldset{display:grid;gap:6px;border:0;margin:0;padding:0;min-width:0;font-weight:600}legend{padding:0 0 6px}input,textarea,button{font:inherit;box-sizing:border-box}input:not([type=radio],[type=checkbox]),textarea{width:100%;min-height:52px;border:1px solid #4a6357;border-radius:14px;background:#182E25;color:inherit;padding:12px 16px}button{min-height:52px;border:0;border-radius:26px;background:#2A4438;color:inherit;font-weight:600;padding:0 20px;cursor:pointer}.go{background:#E2BC6B;color:#14200F}.ks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ks label{display:block;position:relative}.ks input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.ks span{display:grid;place-items:center;min-height:52px;border-radius:14px;background:#2A4438}.ks input:checked+span{background:#E2BC6B;color:#14200F}:focus-visible,.ks input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}.ok{display:flex;gap:12px;align-items:center;min-height:48px}.ok input{width:26px;height:26px;flex:none;accent-color:#E2BC6B}.list{display:grid;gap:8px}.list button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;border-radius:14px;padding:10px 16px}.list small,#where{font-weight:400;font-size:15px}.bad{color:#FFB4A8}p{margin:0}[hidden]{display:none!important}</style></head><body><main>
+<header><h1 data-t="title"></h1><button type="button" id="lang"></button></header>
+<form id="in"><label><span data-t="code"></span><input id="code" autocomplete="off" autocapitalize="none" dir="ltr" required></label><label><span data-t="who"></span><input id="who" autocomplete="name" minlength="2" maxlength="40" required></label><button class="go" data-t="enter"></button><p id="err" class="bad" role="alert"></p></form>
+<div id="all" hidden><p id="sum" role="status"></p>
+<form id="f"><button type="button" id="loc" data-t="loc"></button><p id="where" role="status"></p>
+<div id="near" hidden><p data-t="near"></p><div class="list"></div></div>
+<label><span data-t="name"></span><input id="name" autocomplete="off" minlength="2" maxlength="80" required></label>
+<fieldset><legend data-t="kind"></legend><div class="ks"><label><input type="radio" name="k" value="him" required><span data-t="him"></span></label><label><input type="radio" name="k" value="her"><span data-t="her"></span></label><label><input type="radio" name="k" value="beauty"><span data-t="beauty"></span></label><label><input type="radio" name="k" value="store"><span data-t="store"></span></label></div></fieldset>
+<label><span data-t="tel"></span><input id="tel" type="tel" inputmode="tel" autocomplete="off" dir="ltr" placeholder="0750 000 0000"></label>
+<label class="ok"><input id="agreed" type="checkbox"><span data-t="agreed"></span></label>
+<label><span data-t="note"></span><textarea id="note4" maxlength="300" rows="2"></textarea></label>
+<p id="bad" class="bad" role="alert"></p><button class="go" id="save"></button><button type="button" id="stop" data-t="stop" hidden></button></form>
+<h2 data-t="mine"></h2><p data-t="none" id="none"></p><div class="list" id="list"></div></div>
+</main><script>// Talks to the trial database with plain fetch. The key is the public one: what a person may see is decided in the database.
+const DB = (() => {
+  const URL = 'https://lrmcptyqgiaijypwhhwg.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxybWNwdHlxZ2lhaWp5cHdoaHdnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODExNDcsImV4cCI6MjExMzg1NzE0N30.ZEwk1F_AqQPhZ7erHdUjU24K2s1YRU4B65ZqokMzJU0', BOX = 'barber-live-' + (document.body?.dataset.app || document.documentElement.dataset.app || 'app');
+  let ses = null, turn = null;
+  const read = () => { try { ses = JSON.parse(localStorage.getItem(BOX)) } catch { ses = null } }, keep = (s) => { ses = s; try { s ? localStorage.setItem(BOX, JSON.stringify(s)) : localStorage.removeItem(BOX) } catch {} };
+  read();
+  const send = async (path, body, tok) => {
+    let r; try { r = await fetch(URL + path, { method: body === undefined ? 'GET' : 'POST', cache: 'no-store', headers: { apikey: KEY, Authorization: 'Bearer ' + (tok || KEY), 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) }) } catch { throw Error('offline') }
+    const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null } catch {}
+    if (!r.ok) throw Object.assign(Error(j?.message || j?.error_code || j?.msg || 'failed'), { status: r.status });
+    return j;
+  };
+  const keepNew = (j) => keep({ a: j.access_token, r: j.refresh_token, end: Date.now() + j.expires_in * 1000, id: j.user.id });
+  const token = async () => {
+    if (!ses || Date.now() < ses.end - 60000) return ses?.a;
+    return turn ||= (async () => {
+      read(); if (!ses || Date.now() < ses.end - 60000) return ses?.a; // another tab already did it
+      try { keepNew(await send('/auth/v1/token?grant_type=refresh_token', { refresh_token: ses.r })) } catch (e) { if (e.status === 400 || e.status === 401 || e.status === 403) keep(null); else throw e }
+      return ses?.a;
+    })().finally(() => { turn = null });
+  };
+  const mail = (tel) => tel.slice(1) + '@phone.invalid', latin = (v) => v.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) & 15);
+  const login = async (tel, pass) => { try { keepNew(await send('/auth/v1/token?grant_type=password', { email: mail(tel), password: pass })) } catch (e) { throw e.status === 400 ? Error('bad_login') : e } };
+  const here = () => new Date(Date.now() + 3 * 36e5); // Baghdad, no summer time; read with getUTC*
+  const iso = (d) => new Date(Date.UTC(here().getUTCFullYear(), here().getUTCMonth(), here().getUTCDate() + d)).toISOString().slice(0, 10);
+  return {
+    get in() { return !!ses }, get id() { return ses?.id }, login, out: () => keep(null),
+    signup: async (name, tel, pass) => { await send('/functions/v1/signup', { name, tel, pass }); await login(tel, pass) },
+    rpc: async (n, b = {}) => send('/rest/v1/rpc/' + n, b, await token()), get: async (p) => send('/rest/v1/' + p, undefined, await token()),
+    tel: (v) => { let n = latin(v).replace(/[^0-9+]/g, '').replace(/^00/, '+').replace(/^[+]?964/, ''); if (n[0] === '+') return /^[+][0-9]{8,15}$/.test(n) ? n : null; n = n.replace(/^0/, ''); return /^7[0-9]{9}$/.test(n) ? '+964' + n : null },
+    iso, ago: (day) => Math.round((Date.parse(day) - Date.parse(iso(0))) / 864e5), dow: () => here().getUTCDay(), date: (d) => { const x = iso(d); return +x.slice(8) + '/' + +x.slice(5, 7) }, num: (d) => +iso(d).slice(8),
+    now: () => Math.floor((here().getUTCHours() * 60 + here().getUTCMinutes() - 600) / 30),
+    toast: (text) => { let b = document.getElementById('note'); if (!b) { b = document.body.appendChild(document.createElement('div')); b.id = 'note'; b.setAttribute('role', 'alert'); b.style.cssText = "position:fixed;z-index:99;left:50%;top:18px;transform:translateX(-50%);width:max-content;max-width:min(340px,calc(100vw - 40px));padding:14px 20px;border-radius:18px;background:#F4F0E4;color:#14200F;font:600 16px/1.35 'Mona Sans','Noto Sans Arabic',system-ui,sans-serif;box-shadow:0 14px 40px rgba(7,17,13,.45)" } b.textContent = text; b.dir = 'auto'; b.hidden = false; clearTimeout(b.t); b.t = setTimeout(() => { b.hidden = true }, 5000) },
+  };
+})();
+
+const W={title:['تسجيل محل','تۆمارکردنی شوێن'],code:['الرمز','کۆد'],who:['اسمك','ناوت'],enter:['ابدأ','دەستپێبکە'],loc:['خد موقعي (قدام المحل)','شوێنەکەم وەربگرە (لەبەردەم شوێنەکە)'],near:['قريب منك وموجود عنا. إذا هو نفسه، اكبسه:','نزیکتە و لای ئێمە هەیە. ئەگەر هەمانە، دایبگرە:'],name:['اسم المحل','ناوی شوێن'],kind:['النوع','جۆر'],him:['حلاق رجال','سەرتاشخانە'],her:['كوافير نساء','ئارایشتگای ژنان'],beauty:['تجميل وأظافر','جوانکاری و نینۆک'],store:['مكياج وعطور','مکیاج و بۆن'],tel:['رقم المحل','ژمارەی شوێن'],agreed:['صاحب المحل وافق ينعرض رقمه بالتطبيق','خاوەنەکەی ڕازییە ژمارەکەی لە ئەپەکە دەربکەوێت'],note:['ملاحظة (إذا بدك)','تێبینی (ئەگەر دەتەوێت)'],save:['احفظ المحل','پاشەکەوتی بکە'],edit:['احفظ التعديل','گۆڕانکارییەکە پاشەکەوت بکە'],stop:['إلغاء التعديل','پاشگەزبوونەوە'],mine:['اللي سجلتهم','ئەوانەی تۆمارت کردوون'],none:['لسا ما سجلت ولا محل.','هێشتا هیچ شوێنێکت تۆمار نەکردووە.'],sum:['اليوم: {0}، بالمجموع: {1}','ئەمڕۆ: {0}، کۆی گشتی: {1}'],sent:['وصل','گەیشت'],wait:['ناطر النت','چاوەڕێی ئینتەرنێت'],fix:['في غلط، اكبس وصلّح','هەڵەیەک هەیە، دایبگرە و ڕاستی بکەرەوە'],badCode:['الرمز غلط.','کۆدەکە هەڵەیە.'],offline:['ما في اتصال. جرّب مرة تانية.','پەیوەندی نییە. دووبارە هەوڵ بدەوە.'],badTel:['الرقم مو صحيح. لازم يكون مثل 0750 000 0000.','ژمارەکە دروست نییە. دەبێت وەک 0750 000 0000 بێت.'],noLoc:['ما قدرت آخد الموقع. اسمح للمتصفح بالموقع من الإعدادات.','نەتوانرا شوێنەکەت وەربگیرێت. لە ڕێکخستنەکان ڕێگە بدە.'],needLoc:['خد الموقع أول، لنعرف وين المحل.','سەرەتا شوێنەکە وەربگرە.'],getting:['عم ياخد الموقع...','شوێن وەردەگیرێت...'],got:['انأخد الموقع، الدقة {0} متر.','شوێنەکە وەرگیرا، وردی {0} مەتر.'],far:['الدقة ضعيفة. اطلع لبرا وجرّب مرة تانية.','وردییەکەی کەمە. بڕۆ دەرەوە و دووبارە هەوڵ بدەوە.'],away:['الموقع مو بأربيل.','شوێنەکە لە هەولێر نییە.'],saved:['انحفظ','پاشەکەوت کرا'],full:['ما انحفظ على الموبايل. لا تسكّر الصفحة وجرّب مرة تانية.','لەسەر مۆبایل پاشەکەوت نەکرا. پەڕەکە دامەخە و دووبارە هەوڵ بدەوە.'],noTel:['بلا رقم','بێ ژمارە']};
+const $=(i)=>document.getElementById(i),t=(k,...a)=>W[k][S.li].replace(/\{(\d)\}/g,(m,i)=>a[i]);
+let S={li:0,code:'',who:'',list:[]},P=[],at=null,place=null,editing=null,busy=false;
+try{S={...S,...JSON.parse(localStorage.getItem('barber-add')||'{}')}}catch{}
+if(location.hash.length>4){S.code=decodeURIComponent(location.hash.slice(1));history.replaceState(null,'',location.pathname)}
+const keep=()=>{try{localStorage.setItem('barber-add',JSON.stringify(S));return true}catch{return false}};
+const words=()=>{document.documentElement.lang=S.li?'ckb':'ar';document.title=t('title');document.querySelectorAll('[data-t]').forEach((e)=>{e.textContent=t(e.dataset.t)});$('lang').textContent=S.li?'عربي':'کوردی';$('save').textContent=t(editing?'edit':'save');near();draw()};
+const draw=()=>{const day=new Date().toDateString();$('sum').textContent=t('sum',S.list.filter((x)=>new Date(x.at).toDateString()===day).length,S.list.length);$('none').hidden=!!S.list.length;$('list').replaceChildren(...S.list.slice().reverse().map((x)=>row(x.name,t(x.bad?'fix':x.sent?'sent':'wait'),()=>edit(x),x.bad)))};
+const row=(a,b,go,bad)=>{const e=document.createElement('button'),n=document.createElement('span'),m=document.createElement('small');e.type='button';n.dir='auto';n.textContent=a;m.textContent=b;if(bad)m.className='bad';e.append(n,m);e.onclick=go;return e};
+const metres=(g)=>{const [a,b]=g.split(',').map(Number);return Math.hypot(a-at[0],(b-at[1])*.808)*111200};
+const near=()=>{const r=at&&!place?P.filter((p)=>p.g).map((p)=>[p,metres(p.g)]).filter((x)=>x[1]<120).sort((a,b)=>a[1]-b[1]).slice(0,5):[];$('near').hidden=!r.length;$('near').querySelector('.list').replaceChildren(...r.map(([p])=>row(p.n[S.li?2:1]||p.n[0],p.t?'\u2066'+p.t+'\u2069':t('noTel'),()=>{place=p.id;$('name').value=p.n[S.li?2:1]||p.n[0];document.querySelector(`[name=k][value=${p.k}]`).checked=true;near();$('tel').focus()})))};
+const clear=()=>{$('f').reset();at=place=editing=null;$('where').textContent=$('bad').textContent='';$('stop').hidden=true;$('save').textContent=t('save');near()};
+const edit=(x)=>{clear();editing=x.id;at=[x.lat,x.lon];place=x.place;$('name').value=x.name;document.querySelector(`[name=k][value=${x.k}]`).checked=true;$('tel').value=x.tel;$('agreed').checked=x.agreed;$('note4').value=x.note;$('stop').hidden=false;$('save').textContent=t('edit');near();scrollTo(0,0)};
+const sync=async()=>{if(busy)return;busy=true;try{for(;;){const x=S.list.find((x)=>!x.sent&&!x.bad);if(!x)break;const v=x.v;try{await DB.rpc('add_found',{p_code:S.code,p_id:x.id,p_name:x.name,p_k:x.k,p_tel:x.tel,p_lat:x.lat,p_lon:x.lon,p_place:x.place,p_agreed:x.agreed,p_who:S.who,p_note:x.note});const y=S.list.find((y)=>y.id===x.id);if(y.v===v)y.sent=true}catch(e){if(e.message==='bad_code'){$('err').textContent=t('badCode');$('in').hidden=false;$('all').hidden=true;break}if(e.status>=400&&e.status<500&&e.status!==429)S.list.find((y)=>y.id===x.id).bad=true;else break}keep();draw()}}finally{busy=false}};
+const open=()=>{$('in').hidden=true;$('all').hidden=false;draw();sync();if(!P.length)fetch('places.json').then((r)=>r.json()).then((d)=>{P=d.p;near()}).catch(()=>{})};
+$('lang').onclick=()=>{S.li=S.li?0:1;keep();words()};
+$('in').onsubmit=async(e)=>{e.preventDefault();$('err').textContent='';const code=$('code').value.trim(),who=$('who').value.trim();if(who.length<2)return $('who').focus();try{await DB.rpc('add_found',{p_code:code});S.code=code;S.who=who;S.in=true;keep();open()}catch(x){$('err').textContent=t(x.message==='bad_code'?'badCode':'offline')}};
+$('loc').onclick=()=>{$('where').textContent=t('getting');if(!navigator.geolocation)return $('where').textContent=t('noLoc');navigator.geolocation.getCurrentPosition(({coords:c})=>{if(c.latitude<35.5||c.latitude>37||c.longitude<43||c.longitude>45){at=null;$('where').textContent=t('away')}else{at=[+c.latitude.toFixed(5),+c.longitude.toFixed(5)];$('bad').textContent='';$('where').textContent=c.accuracy>80?t('far'):t('got',Math.round(c.accuracy))}near()},()=>{$('where').textContent=t('noLoc')},{enableHighAccuracy:true,timeout:15000,maximumAge:0})};
+$('f').onsubmit=(e)=>{e.preventDefault();const raw=$('tel').value.trim(),tel=raw?DB.tel(raw):'',name=$('name').value.trim();if(!at){$('bad').textContent=t('needLoc');return $('loc').focus()}if(name.length<2)return $('name').focus();if(tel===null||tel&&!/^\+9647\d{9}$/.test(tel)){$('bad').textContent=t('badTel');return $('tel').focus()}
+ const old=S.list.find((x)=>x.id===editing),x={id:old?.id||crypto.randomUUID(),name,k:new FormData($('f')).get('k'),tel,lat:at[0],lon:at[1],place,agreed:$('agreed').checked,note:$('note4').value.trim(),at:old?.at||Date.now(),v:(old?.v||0)+1},before=S.list;
+ S.list=old?S.list.map((y)=>y===old?x:y):[...S.list,x];if(!keep()){S.list=before;$('bad').textContent=t('full');return}
+ clear();draw();DB.toast(t('saved')+': '+name);scrollTo(0,0);sync()};
+$('stop').onclick=clear;addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(sync,30000);
+$('code').value=S.code;$('who').value=S.who;words();if(S.in&&S.who)open();
+</script></body></html>

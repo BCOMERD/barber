@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-app="numbers"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>أرقام المحلات</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;background:#F2F4F2;color:#0E1F18;font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px 16px}h1{margin:0 0 4px;font-size:32px}form,.bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}input,button{height:48px;box-sizing:border-box;border-radius:14px;border:1px solid #b9c4bd;padding:0 16px;font:inherit;background:#fff;color:inherit}input{flex:1;min-width:180px}button{background:#0E1F18;color:#fff;cursor:pointer}table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}th,td{padding:12px;text-align:start;border-bottom:1px solid #dfe5e1;vertical-align:top}th{font-weight:600}td.n{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}small{display:block}[hidden]{display:none!important}#err{color:#a3201a;font-weight:600}</style></head><body><main>
+<h1>أرقام المحلات</h1><p id="sum">كم زبون فتح صفحة كل محل، وكم واحد كبس اتصال.</p>
+<form id="in"><input id="code" type="password" autocomplete="current-password" aria-label="الرمز" placeholder="الرمز"><button>دخول</button></form><p id="err" role="alert"></p>
+<div id="all" hidden><div class="bar"><input id="month" type="month" aria-label="الشهر"><input id="q" type="search" aria-label="اسم المحل" placeholder="اسم المحل أو المنطقة"></div><table><thead><tr><th>المحل</th><th>فتحوا الصفحة</th><th>كبسوا اتصال</th></tr></thead><tbody></tbody></table></div>
+</main><script>// Talks to the trial database with plain fetch. The key is the public one: what a person may see is decided in the database.
+const DB = (() => {
+  const URL = 'https://lrmcptyqgiaijypwhhwg.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxybWNwdHlxZ2lhaWp5cHdoaHdnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODExNDcsImV4cCI6MjExMzg1NzE0N30.ZEwk1F_AqQPhZ7erHdUjU24K2s1YRU4B65ZqokMzJU0', BOX = 'barber-live-' + (document.body?.dataset.app || document.documentElement.dataset.app || 'app');
+  let ses = null, turn = null;
+  const read = () => { try { ses = JSON.parse(localStorage.getItem(BOX)) } catch { ses = null } }, keep = (s) => { ses = s; try { s ? localStorage.setItem(BOX, JSON.stringify(s)) : localStorage.removeItem(BOX) } catch {} };
+  read();
+  const send = async (path, body, tok) => {
+    let r; try { r = await fetch(URL + path, { method: body === undefined ? 'GET' : 'POST', cache: 'no-store', headers: { apikey: KEY, Authorization: 'Bearer ' + (tok || KEY), 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) }) } catch { throw Error('offline') }
+    const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null } catch {}
+    if (!r.ok) throw Object.assign(Error(j?.message || j?.error_code || j?.msg || 'failed'), { status: r.status });
+    return j;
+  };
+  const keepNew = (j) => keep({ a: j.access_token, r: j.refresh_token, end: Date.now() + j.expires_in * 1000, id: j.user.id });
+  const token = async () => {
+    if (!ses || Date.now() < ses.end - 60000) return ses?.a;
+    return turn ||= (async () => {
+      read(); if (!ses || Date.now() < ses.end - 60000) return ses?.a; // another tab already did it
+      try { keepNew(await send('/auth/v1/token?grant_type=refresh_token', { refresh_token: ses.r })) } catch (e) { if (e.status === 400 || e.status === 401 || e.status === 403) keep(null); else throw e }
+      return ses?.a;
+    })().finally(() => { turn = null });
+  };
+  const mail = (tel) => tel.slice(1) + '@phone.invalid', latin = (v) => v.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) & 15);
+  const login = async (tel, pass) => { try { keepNew(await send('/auth/v1/token?grant_type=password', { email: mail(tel), password: pass })) } catch (e) { throw e.status === 400 ? Error('bad_login') : e } };
+  const here = () => new Date(Date.now() + 3 * 36e5); // Baghdad, no summer time; read with getUTC*
+  const iso = (d) => new Date(Date.UTC(here().getUTCFullYear(), here().getUTCMonth(), here().getUTCDate() + d)).toISOString().slice(0, 10);
+  return {
+    get in() { return !!ses }, get id() { return ses?.id }, login, out: () => keep(null),
+    signup: async (name, tel, pass) => { await send('/functions/v1/signup', { name, tel, pass }); await login(tel, pass) },
+    rpc: async (n, b = {}) => send('/rest/v1/rpc/' + n, b, await token()), get: async (p) => send('/rest/v1/' + p, undefined, await token()),
+    tel: (v) => { let n = latin(v).replace(/[^0-9+]/g, '').replace(/^00/, '+').replace(/^[+]?964/, ''); if (n[0] === '+') return /^[+][0-9]{8,15}$/.test(n) ? n : null; n = n.replace(/^0/, ''); return /^7[0-9]{9}$/.test(n) ? '+964' + n : null },
+    iso, ago: (day) => Math.round((Date.parse(day) - Date.parse(iso(0))) / 864e5), dow: () => here().getUTCDay(), date: (d) => { const x = iso(d); return +x.slice(8) + '/' + +x.slice(5, 7) }, num: (d) => +iso(d).slice(8),
+    now: () => Math.floor((here().getUTCHours() * 60 + here().getUTCMinutes() - 600) / 30),
+    toast: (text) => { let b = document.getElementById('note'); if (!b) { b = document.body.appendChild(document.createElement('div')); b.id = 'note'; b.setAttribute('role', 'alert'); b.style.cssText = "position:fixed;z-index:99;left:50%;top:18px;transform:translateX(-50%);width:max-content;max-width:min(340px,calc(100vw - 40px));padding:14px 20px;border-radius:18px;background:#F4F0E4;color:#14200F;font:600 16px/1.35 'Mona Sans','Noto Sans Arabic',system-ui,sans-serif;box-shadow:0 14px 40px rgba(7,17,13,.45)" } b.textContent = text; b.dir = 'auto'; b.hidden = false; clearTimeout(b.t); b.t = setTimeout(() => { b.hidden = true }, 5000) },
+  };
+})();
+
+const $=(i)=>document.getElementById(i),esc=(s)=>String(s).replace(/[&<>"]/g,(c)=>'&#'+c.charCodeAt(0)+';');let P=[],N={},code='';
+try{code=localStorage.getItem('barber-numbers')||''}catch{}
+$('month').value=DB.iso(0).slice(0,7);
+const draw=()=>{const q=$('q').value.trim().toLowerCase(),r=P.map((p)=>({...p,v:N[p.id]?.views||0,c:N[p.id]?.calls||0})).filter((p)=>!q||[...p.n,...p.a].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.v+b.c-a.v-a.c||a.id-b.id);
+ $('sum').textContent='بهالشهر: '+r.reduce((a,p)=>a+p.v,0)+' فتحوا الصفحة، '+r.reduce((a,p)=>a+p.c,0)+' كبسوا اتصال، '+r.length+' محل.';
+ document.querySelector('tbody').innerHTML=r.map((p)=>`<tr><td><b>${esc(p.n[0])}</b><small>${esc(p.a[1]||p.a[0])}${p.t?` <a dir="ltr" href="tel:${esc(p.t)}">${esc(p.t)}</a>`:''}</small></td><td class="n">${+p.v}</td><td class="n">${+p.c}</td></tr>`).join('')};
+const load=async()=>{$('err').textContent='';try{const m=$('month').value||DB.iso(0).slice(0,7);[P,N]=await Promise.all([P.length?P:fetch('places.json').then((r)=>r.json()),DB.rpc('place_numbers',{p_code:code,p_month:m+'-01'}).then((l)=>Object.fromEntries(l.map((x)=>[x.place,x])))]);try{localStorage.setItem('barber-numbers',code)}catch{}$('in').hidden=true;$('all').hidden=false;draw()}catch(e){$('in').hidden=false;$('all').hidden=true;$('err').textContent=e.message==='bad_code'?'الرمز غلط.':'ما زبط الاتصال. جرّب مرة تانية.'}};
+$('in').onsubmit=(e)=>{e.preventDefault();code=$('code').value.trim();load()};$('month').onchange=load;$('q').oninput=draw;if(code)load();
+</script></body></html>

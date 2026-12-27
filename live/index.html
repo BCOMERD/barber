@@ -257,6 +257,7 @@ button:focus-visible,.r:focus-visible+div{outline:2px solid #fff;outline-offset:
 <p role="status" style="margin: 10px 0 0; font-size: 18px; line-height: 1.45; text-wrap: balance">{{ cardLine }}</p>
 <button type="button" onClick="{{ coming }}" style="{{ cta }}">{{ comingText }}</button>
 <sc-if value="{{ notCame }}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><button type="button" onClick="{{ changeTime }}" style="{{ cta2 }}">{{ t.change }}</button><button type="button" onClick="{{ cancel }}" style="{{ cta2 }}">{{ t.cancelIt }}</button></div></sc-if>
+<sc-if value="{{ askPush }}"><button type="button" onClick="{{ pushGo }}" style="{{ pushBtn }}">{{ pushText }}</button></sc-if>
 </div>
 </sc-if>
 
@@ -344,7 +345,7 @@ button:focus-visible,.r:focus-visible+div{outline:2px solid #fff;outline-offset:
 <div style="{{ panel }}"><div role="group" aria-label="{{ t.aShade }}" style="{{ shadeBox }}"><sc-for list="{{ shades }}" as="v" hint-placeholder-count="2"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.style }}">{{ v.name }}</button></sc-for></div><div style="position: absolute; top: 84px; left: 24px; right: 24px">
 <h1 style="margin: 0; font-weight: 640; font-stretch: 75%; letter-spacing: -0.025em; font-size: 40px; line-height: 1.05">{{ meName }}</h1><p style="margin: 8px 0 0; font-size: 18px"><bdi dir="ltr">{{ meTel }}</bdi></p>
 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px"><sc-for list="{{ stats }}" as="v" hint-placeholder-count="3"><p style="margin: 0; font-size: 14px; line-height: 1.3"><strong style="display: block; font-size: 40px; line-height: 1.1; font-weight: 640; font-stretch: 75%">{{ v.n }}</strong>{{ v.name }}</p></sc-for></div>
-<h2 style="{{ head }}">{{ t.invH }}</h2><p style="margin: 0; font-size: 16px; line-height: 1.45">{{ t.invP }}</p><p role="status" style="margin: 8px 0 0; font-size: 15px; font-weight: 600">{{ invLine }}</p>
+<p style="margin: 22px 0 0; font-size: 16px; line-height: 1.4">{{ pushNote }}</p><sc-if value="{{ canPush }}"><button type="button" onClick="{{ pushGo }}" style="{{ pushBtn }}">{{ pushText }}</button></sc-if><h2 style="{{ head }}">{{ t.invH }}</h2><p style="margin: 0; font-size: 16px; line-height: 1.45">{{ t.invP }}</p><p role="status" style="margin: 8px 0 0; font-size: 15px; font-weight: 600">{{ invLine }}</p>
 <button type="button" onClick="{{ invite }}" style="{{ cta }}">{{ inviteText }}</button>
 <div style="display: flex; justify-content: space-between; gap: 16px; margin-top: 14px"><button type="button" onClick="{{ leave }}" style="{{ quietBtn }}">{{ t.signOut }}</button><button type="button" onClick="{{ delMe }}" style="{{ quietBtn }}">{{ delText }}</button></div>
 </div></div>
@@ -431,8 +432,24 @@ const DB = (() => {
   const login = async (tel, pass) => { try { keepNew(await send('/auth/v1/token?grant_type=password', { email: mail(tel), password: pass })) } catch (e) { throw e.status === 400 ? Error('bad_login') : e } };
   const here = () => new Date(Date.now() + 3 * 36e5); // Baghdad, no summer time; read with getUTC*
   const iso = (d) => new Date(Date.UTC(here().getUTCFullYear(), here().getUTCMonth(), here().getUTCDate() + d)).toISOString().slice(0, 10);
+  // notices on this phone. The mark remembers whose they are; a phone shared by the app and the dashboard has one address and two rows
+  const APP = BOX.slice(12), MARK = BOX + '-push', PUSH = 'BEdWF4ZgfUl2WnD0_14vR8_vwKVN7Xkak4yVi2sSMEhiWIcDcznmah3H-zzjSNoS1r2mI1sVrNJEK_uCKn2swt8';
+  const mark = (v) => { try { if (v === undefined) return localStorage.getItem(MARK); v ? localStorage.setItem(MARK, v) : localStorage.removeItem(MARK) } catch {} }, mySub = async () => (await navigator.serviceWorker.getRegistration('./'))?.pushManager.getSubscription();
+  const push = {
+    get state() {
+      if (!('PushManager' in window && 'serviceWorker' in navigator && 'Notification' in window)) return 'standalone' in navigator && !navigator.standalone ? 'install' : 'no';
+      return Notification.permission === 'denied' ? 'blocked' : ses && Notification.permission === 'granted' && mark() === ses.id ? 'on' : 'off';
+    },
+    async on(lang) {
+      if (await Notification.requestPermission() !== 'granted') return;
+      await navigator.serviceWorker.register('sw.js'); const g = await navigator.serviceWorker.ready;
+      const j = (await g.pushManager.getSubscription() || await g.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: PUSH })).toJSON();
+      await send('/rest/v1/rpc/save_push', { p_app: APP, p_endpoint: j.endpoint, p_key: j.keys.p256dh, p_auth: j.keys.auth, p_lang: lang }, await token()); mark(ses.id);
+    },
+    async off(tok) { const s = await mySub(); if (s) await send('/rest/v1/rpc/drop_push', { p_app: APP, p_endpoint: s.endpoint }, tok || await token()); mark(null) },
+  };
   return {
-    get in() { return !!ses }, get id() { return ses?.id }, login, out: () => keep(null),
+    push, get in() { return !!ses }, get id() { return ses?.id }, login, out: () => { if (ses && push.state === 'on') push.off(ses.a).catch(() => {}); keep(null) },
     signup: async (name, tel, pass) => { await send('/functions/v1/signup', { name, tel, pass }); await login(tel, pass) },
     rpc: async (n, b = {}) => send('/rest/v1/rpc/' + n, b, await token()), get: async (p) => send('/rest/v1/' + p, undefined, await token()),
     tel: (v) => { let n = latin(v).replace(/[^0-9+]/g, '').replace(/^00/, '+').replace(/^[+]?964/, ''); if (n[0] === '+') return /^[+][0-9]{8,15}$/.test(n) ? n : null; n = n.replace(/^0/, ''); return /^7[0-9]{9}$/.test(n) ? '+964' + n : /^[0-9]{7,14}$/.test(n) ? '+0' + n : null }, // trial: partners abroad use any number. No real number starts with +0, so these are easy to find later
@@ -475,6 +492,11 @@ const W1 = {
   taken: ['Someone just took this time. Pick another.', 'حجز أحدهم هذا الوقت الآن. [اختر|اختاري] وقتاً آخر.', 'ئەم کاتە گیرا. کاتێکی تر هەڵبژێرە.', 'Ev dem hat girtin. Yeke din hilbijêre.'], past: ['This time has passed. Pick another.', 'مضى هذا الوقت. [اختر|اختاري] غيره.', 'ئەم کاتە بەسەرچوو. کاتێکی تر هەڵبژێرە.', 'Ev dem derbas bû. Yeke din hilbijêre.'],
   closed: ['The shop is not taking bookings at this time.', 'المحل لا يستقبل حجوزات في هذا الوقت.', 'شوێنەکە لەم کاتەدا حیجز وەرناگرێت.', 'Dikan niha rezervasyonan nagire.'], have_one: ['You already have a booking. Change or cancel it first.', 'لديك حجز. غيّره أو ألغه أولاً.', 'حیجزێکت هەیە. سەرەتا بیگۆڕە یان هەڵیبوەشێنەوە.', 'Rezerveya te heye. Pêşî wê biguhere an betal bike.'],
   gone: ['The shop cancelled your booking.', 'ألغى المحل حجزك.', 'شوێنەکە حیجزەکەتی هەڵوەشاندەوە.', 'Dikanê rezerveya te betal kir.'], ownerDel: ['This account has a shop, so it cannot be deleted here.', 'هذا الحساب له محل، فلا يمكن حذفه من هنا.', 'ئەم هەژمارە شوێنێکی هەیە، لێرە ناسڕدرێتەوە.', 'Dikanek bi vî hesabî heye, ji vir nayê jêbirin.'],
+  nOn: ['Turn on notifications', 'فعّل[|ي] الإشعارات', 'ئاگادارکردنەوە چالاک بکە', 'Agahdariyan veke'], nOff: ['Turn off notifications', 'أوقف[|ي] الإشعارات', 'ئاگادارکردنەوە بوەستێنە', 'Agahdariyan bigire'],
+  nWhy: ['We tell you if the shop cancels your booking.', 'نخبرك إذا ألغى المحل حجزك.', 'ئەگەر شوێنەکە حیجزەکەت هەڵبوەشێنێتەوە، پێت دەڵێین.', 'Heke dikan rezerveya te betal bike, em ji te re dibêjin.'],
+  nInstall: ['For notifications on iPhone, add this page to your Home Screen and open it from there.', 'للإشعارات على الآيفون، أضف[|أضيفي] الصفحة إلى الشاشة الرئيسية وافتح[|ي]ها من هناك.', 'بۆ ئاگادارکردنەوە لە ئایفۆن، پەڕەکە بخە سەر شاشەی سەرەکی و لەوێوە بیکەرەوە.', 'Ji bo agahdariyan li iPhone, rûpelê li ser ekrana sereke zêde bike û ji wir veke.'],
+  nBlocked: ['Notifications are blocked. Allow them in your phone settings.', 'الإشعارات ممنوعة. اسمح[|ي] بها من إعدادات الهاتف.', 'ئاگادارکردنەوە قەدەغەیە. لە ڕێکخستنی مۆبایل ڕێگەی پێ بدە.', 'Agahdarî qedexe ne. Di mîhengên telefonê de destûrê bide.'],
+  nNo: ['This browser cannot show notifications. Open the page in Chrome.', 'هذا المتصفح لا يدعم الإشعارات. افتح[|ي] الصفحة في Chrome.', 'ئەم وێبگەڕە ئاگادارکردنەوەی نییە. پەڕەکە لە Chrome بکەرەوە.', 'Ev gerok agahdariyan nîşan nade. Rûpelê di Chrome de veke.'],
   anyone: ['Anyone', 'أي شخص', 'هەر کەسێک', 'Her kes'], aWho: ['With', 'مع من', 'لەگەڵ', 'Bi kê re'], account: ['Account', 'حسابي', 'هەژمار', 'Hesab'], signOut: ['Sign out', 'خروج', 'چوونەدەرەوە', 'Derkeve'],
   full: ['No free time this week', 'لا وقت فارغ هذا الأسبوع', 'ئەم هەفتەیە کاتی بەتاڵ نییە', 'Vê hefteyê dem tune'], allShops: ['All', 'الكل', 'هەموو', 'Hemû'], noShops: ['No shops here yet.', 'لا محلات هنا بعد.', 'هێشتا هیچ شوێنێک لێرە نییە.', 'Hê dikan li vir tune.'],
   invP: ['Send them the app.', 'أرسل[|ي] له[|ا] التطبيق.', 'ئەپەکەی بۆ بنێرە.', 'Sepanê jê re bişîne.'], invMsg: ['Book your barber or salon here:', 'احجز عند حلاقك أو صالونك هنا:', 'لێرە لە سەرتاش یان سالۆنەکەت حیجز بکە:', 'Li vir berber an salona xwe veqetîne:'],
@@ -586,6 +608,7 @@ const LV = { words: W1, extra: [], booked: null, log: [], visits: 0, user: null,
     if (ok) then();
   },
   async bye(app, say) { try { await DB.rpc('delete_me'); this.leave(app) } catch (e) { DB.toast(say(e.message === 'owner' ? 'ownerDel' : e.message)) } },
+  async push(app, li, say) { if (this.wait) return; this.wait = true; try { await (DB.push.state === 'on' ? DB.push.off() : DB.push.on(li)) } catch (e) { console.error(e); DB.toast(say('failed')) } finally { this.wait = false; app.forceUpdate() } },
   leave(app) { DB.out(); this.user = null; this.setMine([]); this.data(); app.setState({ phase: 'find', own: null, sureDel: false, jn: '', jp: '', jc: '' }) },
 };
 LV.data();
@@ -792,7 +815,7 @@ setCode: (e) => { const jc = latin(e.target.value).replace(/[^0-9]/g, ''); if (j
 codeLine: f(s.sms ? 'codeSms' : 'codeWa', '⁦' + local(tel(s.jp) || '') + '⁩'), canSms: !s.sms, toSms: () => this.setState({ sms: true, jc: '', jerr: '' }),
 meText: s.user ? s.user.name.slice(0, 16) : t.signIn, toMe: () => (s.user ? this.setState({ phase: 'me', sent: false }) : join(null)), meChip: { ...small(false), position: 'absolute', top: 20, insetInlineEnd: 24, zIndex: 7 },
 meName: s.user?.name || '', meTel: s.user ? local(s.user.tel) : '', editMe: () => join(null), delText: s.sureDel ? t.delSure : t.delMe,
-leave: () => LV.leave(this), delMe: () => (s.sureDel ? LV.bye(this, (m) => (LV.words[m] ? t[m] : t.failed)) : this.setState({ sureDel: true })),
+canPush: ['on', 'off'].includes(DB.push.state), askPush: DB.push.state === 'off', pushText: DB.push.state === 'on' ? t.nOff : t.nOn, pushNote: { install: t.nInstall, blocked: t.nBlocked, no: t.nNo }[DB.push.state] || t.nWhy, pushGo: () => LV.push(this, li, (m) => (LV.words[m] ? t[m] : t.failed)), pushBtn: { marginTop: 10, minHeight: 48, width: '100%', border: '1.5px solid ' + C.acc, borderRadius: 24, background: 'none', color: C.ink, font: '600 16px ' + F, cursor: 'pointer' }, leave: () => LV.leave(this), delMe: () => (s.sureDel ? LV.bye(this, (m) => (LV.words[m] ? t[m] : t.failed)) : this.setState({ sureDel: true })),
 lab: { display: 'block', marginBottom: 14, fontSize: 15, fontWeight: 550 }, field: inputBox, fieldLtr: { ...inputBox, direction: 'ltr', textAlign: rtl ? 'right' : 'left' }, codeField: { ...inputBox, height: 76, direction: 'ltr', textAlign: 'center', letterSpacing: '.4em', fontSize: 34 },
 errLine: { margin: 0, minHeight: 22, fontSize: 15, fontWeight: 600, color: her ? '#FFB4A8' : '#FFC09A' }, waRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', height: 48, padding: 0, border: 0, background: 'none', color: C.ink, font: '550 16px ' + F, cursor: 'pointer' },
 waTrack: { display: 'block', flex: 'none', width: 56, height: 32, borderRadius: 16, background: s.jw ? C.acc : 'rgba(255,255,255,.3)' }, waKnob: { display: 'block', width: 26, height: 26, borderRadius: 13, background: s.jw ? C.on : '#FFFFFF', transform: 'translate(' + (s.jw ? 27 : 3) * x + 'px,3px)' },
@@ -919,4 +942,4 @@ let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
 class App extends Component{constructor(p){super(p);this.state={...this.state,...Object.fromEntries(Object.entries(saved).filter(([,v])=>v!==null)),...(saved.own!=null?{phase:'home',pos:1}:{}),...(/^[0-9]{1,6}$/.test(q.shop)&&SHOPDATA[q.shop]&&!SHOPDATA[q.shop].hidden?{phase:'shop',who:+q.shop,from:null}:{})}}
 componentDidMount(){const again=async()=>{if(document.hidden||LV.wait)return;try{const gone=await LV.load(),li=Math.max(0,['en','ar','ckb','kmr'].indexOf(this.state.lang||'en'));if(gone){DB.toast(LV.words.gone[li]);if(['card','held'].includes(this.phase))this.setState({phase:this.state.own===null?'find':'home'})}this.forceUpdate()}catch{}};setInterval(again,10000);document.addEventListener('visibilitychange',again);this.forceUpdate();this.componentDidUpdate();if(this.state.phase===null)super.componentDidMount()}
 componentDidUpdate(){const o=Object.fromEntries(KEEP.map(k=>[k,this.state[k]])),j=JSON.stringify(o);if(j===this.last)return;this.last=j;try{localStorage.setItem(KEY,j)}catch{}}}
-Promise.all([LV.readPlaces(),LV.load().catch(e=>DB.toast(LV.words[e.message]?LV.words[e.message][0]:LV.words.failed[0]))]).then(()=>{delete q.start;ReactDOM.createRoot(document.getElementById('r')).render(React.createElement(App,q))});</script><script src="install.js"></script></body></html>
+Promise.all([LV.readPlaces(),LV.load().catch(e=>DB.toast(LV.words[e.message]?LV.words[e.message][0]:LV.words.failed[0]))]).then(()=>{if(DB.push.state==='on')DB.push.on(Math.max(0,['en','ar','ckb','kmr'].indexOf(q.lang||'en'))).catch(()=>{});delete q.start;ReactDOM.createRoot(document.getElementById('r')).render(React.createElement(App,q))});</script><script src="install.js"></script></body></html>

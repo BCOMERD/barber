@@ -29,8 +29,24 @@ const DB = (() => {
   const login = async (tel, pass) => { try { keepNew(await send('/auth/v1/token?grant_type=password', { email: mail(tel), password: pass })) } catch (e) { throw e.status === 400 ? Error('bad_login') : e } };
   const here = () => new Date(Date.now() + 3 * 36e5); // Baghdad, no summer time; read with getUTC*
   const iso = (d) => new Date(Date.UTC(here().getUTCFullYear(), here().getUTCMonth(), here().getUTCDate() + d)).toISOString().slice(0, 10);
+  // notices on this phone. The mark remembers whose they are; a phone shared by the app and the dashboard has one address and two rows
+  const APP = BOX.slice(12), MARK = BOX + '-push', PUSH = 'BEdWF4ZgfUl2WnD0_14vR8_vwKVN7Xkak4yVi2sSMEhiWIcDcznmah3H-zzjSNoS1r2mI1sVrNJEK_uCKn2swt8';
+  const mark = (v) => { try { if (v === undefined) return localStorage.getItem(MARK); v ? localStorage.setItem(MARK, v) : localStorage.removeItem(MARK) } catch {} }, mySub = async () => (await navigator.serviceWorker.getRegistration('./'))?.pushManager.getSubscription();
+  const push = {
+    get state() {
+      if (!('PushManager' in window && 'serviceWorker' in navigator && 'Notification' in window)) return 'standalone' in navigator && !navigator.standalone ? 'install' : 'no';
+      return Notification.permission === 'denied' ? 'blocked' : ses && Notification.permission === 'granted' && mark() === ses.id ? 'on' : 'off';
+    },
+    async on(lang) {
+      if (await Notification.requestPermission() !== 'granted') return;
+      await navigator.serviceWorker.register('sw.js'); const g = await navigator.serviceWorker.ready;
+      const j = (await g.pushManager.getSubscription() || await g.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: PUSH })).toJSON();
+      await send('/rest/v1/rpc/save_push', { p_app: APP, p_endpoint: j.endpoint, p_key: j.keys.p256dh, p_auth: j.keys.auth, p_lang: lang }, await token()); mark(ses.id);
+    },
+    async off(tok) { const s = await mySub(); if (s) await send('/rest/v1/rpc/drop_push', { p_app: APP, p_endpoint: s.endpoint }, tok || await token()); mark(null) },
+  };
   return {
-    get in() { return !!ses }, get id() { return ses?.id }, login, out: () => keep(null),
+    push, get in() { return !!ses }, get id() { return ses?.id }, login, out: () => { if (ses && push.state === 'on') push.off(ses.a).catch(() => {}); keep(null) },
     signup: async (name, tel, pass) => { await send('/functions/v1/signup', { name, tel, pass }); await login(tel, pass) },
     rpc: async (n, b = {}) => send('/rest/v1/rpc/' + n, b, await token()), get: async (p) => send('/rest/v1/' + p, undefined, await token()),
     tel: (v) => { let n = latin(v).replace(/[^0-9+]/g, '').replace(/^00/, '+').replace(/^[+]?964/, ''); if (n[0] === '+') return /^[+][0-9]{8,15}$/.test(n) ? n : null; n = n.replace(/^0/, ''); return /^7[0-9]{9}$/.test(n) ? '+964' + n : /^[0-9]{7,14}$/.test(n) ? '+0' + n : null }, // trial: partners abroad use any number. No real number starts with +0, so these are easy to find later

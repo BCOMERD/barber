@@ -34,6 +34,8 @@ const DB = (() => {
     signup: async (name, tel, pass) => { await send('/functions/v1/signup', { name, tel, pass }); await login(tel, pass) },
     rpc: async (n, b = {}) => send('/rest/v1/rpc/' + n, b, await token()), get: async (p) => send('/rest/v1/' + p, undefined, await token()),
     tel: (v) => { let n = latin(v).replace(/[^0-9+]/g, '').replace(/^00/, '+').replace(/^[+]?964/, ''); if (n[0] === '+') return /^[+][0-9]{8,15}$/.test(n) ? n : null; n = n.replace(/^0/, ''); return /^7[0-9]{9}$/.test(n) ? '+964' + n : /^[0-9]{7,14}$/.test(n) ? '+0' + n : null }, // trial: partners abroad use any number. No real number starts with +0, so these are easy to find later
+  // money is typed whole, 25000 or 25,000 or in Arabic digits, and kept in thousands. Empty is null, 0 is free
+  money: (v) => { const d = latin(v).replace(/[^0-9]/g, ''); return d ? +d.slice(0, 10) / 1000 : null },
   telShow: (n) => (n || '').replace(/^[+]0/, '0'),
     iso, ago: (day) => Math.round((Date.parse(day) - Date.parse(iso(0))) / 864e5), dow: () => here().getUTCDay(), date: (d) => { const x = iso(d); return +x.slice(8) + '/' + +x.slice(5, 7) }, num: (d) => +iso(d).slice(8),
     now: () => Math.floor((here().getUTCHours() * 60 + here().getUTCMinutes() - 600) / 30),

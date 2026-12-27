@@ -108,6 +108,8 @@ nav button{display:flex;align-items:center;gap:12px}nav svg{flex:none;width:22px
 [data-f=open],[data-f=shop],[data-f=hours]{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:480px){[data-f=open],[data-f=shop]{grid-template-columns:1fr}}
 @media(max-width:899px){header>div:first-child{flex-wrap:nowrap}header b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}header>div .row{flex:0 0 auto!important;width:auto;flex-wrap:nowrap}}
 .card>label+label{margin-top:12px}
+/* one clean arrow on every list, the browser's own sat on the edge */
+select{appearance:none;-webkit-appearance:none;padding-inline-end:34px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667069' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-size:14px!important;background-position:right 13px center!important}[dir=rtl] select{background-position:left 13px center!important}
 </style></head><body><header></header><main></main><div id="toast" class="off" role="status"></div>
 <script>// Talks to the trial database with plain fetch. The key is the public one: what a person may see is decided in the database.
 const DB = (() => {

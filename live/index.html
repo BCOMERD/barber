@@ -552,69 +552,30 @@ const LV = { words: W1, extra: [], booked: null, log: [], visits: 0, user: null,
   leave(app) { DB.out(); this.user = null; this.setMine([]); this.data(); app.setState({ phase: 'find', own: null, sureDel: false, jn: '', jp: '', jc: '' }) },
 };
 LV.data();
-// "Try it on my photo": pick or take a photo, choose a haircut, see it on yourself. It all happens on the phone: the photo is never sent.
+// Your own photo next to the haircut. The photo is shown as it is: no pasting, no changes, and it never leaves the phone.
 Object.assign(LV.words, {
   onModel: ['Shown on a model.', 'الصورة لعارض[|ة].', 'لەسەر مۆدێل پیشان دراوە.', 'Li ser modelekê ye.'],
-  ownPic: ['Try it on my photo', '[جرّب|جرّبي] على صورتي', 'لەسەر وێنەی خۆم تاقی بکەمەوە', 'Li ser wêneyê min biceribîne'],
+  ownPic: ['Compare with my photo', '[قارن|قارني] مع صورتي', 'لەگەڵ وێنەی خۆم بەراورد بکە', 'Bi wêneyê min re bide ber hev'],
   keepNone: ['Your photo stays on your phone.', 'صورتك تبقى على هاتفك.', 'وێنەکەت لەسەر مۆبایلەکەت دەمێنێتەوە.', 'Wêneyê te li ser telefona te dimîne.'],
-  roughPic: ['A quick preview. The real cut follows your own hair.', 'معاينة سريعة. القصّة الحقيقية تتبع شعرك أنت.', 'پێشبینینێکی خێرایە. بڕینی ڕاستەقینە بەپێی قژی خۆتە.', 'Pêşdîtineke bilez e. Jêkirina rastîn li gorî porê te ye.'],
-  waitPic: ['One moment. The first time takes a little longer.', 'لحظة. المرة الأولى تأخذ وقتاً أطول قليلاً.', 'ساتێک. یەکەم جار کەمێک زیاتر دەخایەنێت.', 'Demekê. Cara yekem hinekî dirêjtir dikişîne.'],
-  savePic: ['Save the picture', 'حفظ الصورة', 'وێنەکە پاشەکەوت بکە', 'Wêne tomar bike'],
-  bad_photo: ['This photo does not work. Pick another.', 'هذه الصورة لا تعمل. [اختر|اختاري] غيرها.', 'ئەم وێنەیە کار ناکات. یەکێکی تر هەڵبژێرە.', 'Ev wêne nabe. Yekî din hilbijêre.'], no_face: ['We need one clear face in the photo. Pick another.', 'نحتاج وجهاً واحداً واضحاً في الصورة. [اختر|اختاري] غيرها.', 'پێویستە یەک دەموچاوی ڕوون لە وێنەکەدا بێت. یەکێکی تر هەڵبژێرە.', 'Divê di wêneyê de rûyekî zelal hebe. Yekî din hilbijêre.'],
+  sideBy: ['You and the haircut, side by side. Show them to your barber.', 'أنت والقصّة جنباً إلى جنب. [أرِهما|أريهما] للحلاق.', 'خۆت و قژبڕینەکە لە تەنیشت یەک. پیشانی سەرتاشەکەی بدە.', 'Tu û şêwe li kêleka hev. Nîşanî berberê xwe bide.'],
+  bad_photo: ['This photo does not work. Pick another.', 'هذه الصورة لا تعمل. [اختر|اختاري] غيرها.', 'ئەم وێنەیە کار ناکات. یەکێکی تر هەڵبژێرە.', 'Ev wêne nabe. Yekî din hilbijêre.'],
 });
-// The person's eyes, nose and mouth go onto the haircut picture; hair, beard and light stay as in that picture.
-// MediaPipe (Apache 2.0) finds the face, about 7 MB, fetched only here and only the first time.
-LV.finder = () => LV.finder.got ||= (async () => {
-  const at = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0', { FilesetResolver, FaceLandmarker } = await import(at + '/vision_bundle.mjs');
-  return FaceLandmarker.createFromOptions(await FilesetResolver.forVisionTasks(at + '/wasm'), { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task', delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 2 });
-})().catch((e) => { LV.finder.got = null; console.error(e); throw Error('offline') });
-LV.wear = async function (shot, world, look) {
-  const pic = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i }, sheet = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d', { willReadFrequently: true }) };
-  const [find, me, cut] = await Promise.all([LV.finder(), pic(shot), pic('../img/c_' + (world === 'her' ? 'w' : 'm') + look + '.webp')]), W = cut.naturalWidth, H = cut.naturalHeight;
-  const face = (i) => { const f = find.detect(i).faceLandmarks; if (f.length !== 1) throw Error('no_face'); return f[0].map((p) => [p.x * i.naturalWidth, p.y * i.naturalHeight]) }, a = face(me), b = face(cut);
-  // turn, size and place that bring this face onto the other one, best over eyes, nose and mouth
-  const K = [33, 133, 362, 263, 2, 61, 291], mid = (f) => [0, 1].map((d) => K.reduce((s, k) => s + f[k][d], 0) / K.length), ma = mid(a), mb = mid(b); let p = 0, q = 0, n = 0;
-  for (const k of K) { const x = a[k][0] - ma[0], y = a[k][1] - ma[1], u = b[k][0] - mb[0], v = b[k][1] - mb[1]; p += x * u + y * v; q += x * v - y * u; n += x * x + y * y } p /= n; q /= n;
-  const on = ([x, y]) => [p * (x - ma[0]) - q * (y - ma[1]) + mb[0], q * (x - ma[0]) + p * (y - ma[1]) + mb[1]], g = b.map((_, i) => on(a[i])), size = Math.hypot(b[33][0] - b[263][0], b[33][1] - b[263][1]);
-  const mine = sheet(W, H); mine.setTransform(p, q, -q, p, mb[0] - p * ma[0] + q * ma[1], mb[1] - q * ma[0] - p * ma[1]); mine.drawImage(me, 0, 0);
-  // a man keeps the beard and moustache of the haircut, so only eyes with nose, and lips
-  const brow = [156, 70, 63, 105, 66, 107, 9, 336, 296, 334, 293, 300, 383], lips = [61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 375, 321, 405, 314, 17, 84, 181, 91, 146];
-  const parts = world === 'her' ? [[...brow, 345, 352, 376, 433, 434, 430, 262, 199, 32, 210, 214, 213, 147, 123, 116]] : [[...brow, 345, 280, 425, 327, 2, 98, 205, 50, 116], lips];
-  const mask = sheet(W, H); mask.shadowColor = '#000'; mask.shadowOffsetX = W * 2; // the shadow of a shape far outside is a soft shape, in every browser
-  parts.forEach((l, i) => { mask.shadowBlur = size * (i ? 0.05 : 0.14); mask.beginPath(); l.forEach((k, j) => { const up = !i && j < brow.length ? size * 0.07 : 0; mask.lineTo(g[k][0] - W * 2, g[k][1] - up) }); mask.closePath(); mask.fill() });
-  // same light: match the average and the spread of each colour inside the soft shape
-  const out = sheet(W, H); out.drawImage(cut, 0, 0); const X = out.getImageData(0, 0, W, H), x = X.data, y = mine.getImageData(0, 0, W, H).data, m = mask.getImageData(0, 0, W, H).data, sum = [0, 1, 2].map(() => [0, 0, 0, 0]); let w = 0;
-  for (let i = 0; i < x.length; i += 4) { if (y[i + 3] < 255) m[i + 3] = 0; const k = m[i + 3]; if (k > 200) { w++; for (let c = 0; c < 3; c++) { const s = sum[c]; s[0] += y[i + c]; s[1] += y[i + c] ** 2; s[2] += x[i + c]; s[3] += x[i + c] ** 2 } } }
-  if (!w) throw Error('no_face');
-  const fit = sum.map((s) => { const am = s[0] / w, bm = s[2] / w; return [am, bm, Math.min(1.12, Math.max(0.7, Math.sqrt((s[3] / w - bm * bm) / Math.max(1, s[1] / w - am * am))))] });
-  for (let i = 0; i < x.length; i += 4) { const k = m[i + 3] / 255; if (k) for (let c = 0; c < 3; c++) x[i + c] += k * ((y[i + c] - fit[c][0]) * fit[c][2] + fit[c][1] - x[i + c]) }
-  out.putImageData(X, 0, 0); const end = sheet(W, W * 4 / 3); end.drawImage(out.canvas, 0, Math.min(H - W * 4 / 3, Math.max(0, b[1][1] - W * 0.66)), W, W * 4 / 3, 0, 0, W, W * 4 / 3);
-  return end.canvas.toDataURL('image/jpeg', 0.9);
-};
 LV.photo = function (t, dir, world, names, want, book) {
-  const box = document.createElement('dialog'), done = {}, esc = (v) => String(v).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt() + ';'); let shot = null, look = Math.max(1, want), busy = false, note = '';
+  const box = document.createElement('dialog'), esc = (v) => String(v).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt() + ';'); let shot = null, look = Math.max(1, want), note = '';
   box.id = 'try'; box.dir = dir; box.setAttribute('aria-label', t.ownPic); document.body.append(box);
   const file = (label, cls, cam) => `<label class="${cls}">${esc(label)}<input type="file" accept="image/*" ${cam ? 'capture="user"' : ''}></label>`;
   const draw = () => {
-    const out = done[look];
     box.innerHTML = `<button type="button" class="x" data-t="shut" aria-label="${esc(t.shut)}">✕</button>` + (!shot ? `<h2>${esc(t.ownPic)}</h2><p>${esc(t.photoP)}</p>${file(t.take, 'go', 1)}${file(t.choose, 'alt')}<p class="s">${esc(t.keepNone)}</p>`
-      : `<div class="pic"><img src="${out || shot}" alt="">${out ? `<button type="button" class="was" data-t="was">${esc(t.beforeW)}</button>` : ''}</div><div class="chips">${names.map((n, i) => i ? `<button type="button" data-t="look" data-v="${i}" aria-pressed="${i === look}" ${busy ? 'disabled' : ''}>${esc(n)}</button>` : '').join('')}</div>`
-      + (busy ? `<p role="status">${esc(t.waitPic)}</p>` : out ? `<button type="button" class="go" data-t="book">${esc(t.bookLook)}</button><a class="alt" download="barber.jpg" href="${out}">${esc(t.savePic)}</a><p class="s">${esc(t.roughPic)}<br>${esc(t.keepNone)}</p>`
-        : '')
-      + (busy ? '' : file(t.another, 'alt')))
+      : `<div class="two"><img src="${shot}" alt="${esc(t.beforeW)}"><img src="../img/c_${world === 'her' ? 'w' : 'm'}${look}.webp" alt="${esc(names[look])}"></div><div class="chips">${names.map((n, i) => i ? `<button type="button" data-t="look" data-v="${i}" aria-pressed="${i === look}">${esc(n)}</button>` : '').join('')}</div><button type="button" class="go" data-t="book">${esc(t.bookLook)}</button>${file(t.another, 'alt')}<p class="s">${esc(t.sideBy)}<br>${esc(t.keepNone)}</p>`)
       + `<p class="err" role="alert">${esc(note)}</p>`;
   };
   // upright, 3 by 4, at most 768 wide: enough for the picture, light to send. Redrawing also drops the place the photo was taken
   const read = async (f) => { const p = await createImageBitmap(f, { imageOrientation: 'from-image' }), w = Math.min(p.width, p.height * 3 / 4), h = w * 4 / 3, c = document.createElement('canvas'); c.width = Math.min(768, Math.round(w)); c.height = Math.round(c.width * 4 / 3); c.getContext('2d').drawImage(p, (p.width - w) / 2, (p.height - h) / 2, w, h, 0, 0, c.width, c.height); p.close(); return c.toDataURL('image/jpeg', 0.86) };
-  const make = async () => {
-    if (done[look]) { note = ''; return draw() } busy = true; note = ''; draw(); const at = look, from = shot;
-    try { await new Promise((r) => setTimeout(r, 30)); const p = await LV.wear(from, world, at); if (from === shot) done[at] = p } catch (e) { note = LV.words[e.message] ? t[e.message] : t.failed } finally { busy = false; if (box.isConnected) draw() }
-  };
-  box.onclick = (e) => { const b = e.target.closest('[data-t]'), k = b?.dataset.t; if (k === 'shut') box.close(); if (k === 'look') { look = +b.dataset.v; make() } if (k === 'was') { const i = box.querySelector('.pic img'), now = i.src === shot; i.src = now ? done[look] : shot; b.setAttribute('aria-pressed', !now) } if (k === 'book') { box.close(); book(look) } };
-  box.onchange = async (e) => { const f = e.target.files?.[0]; if (!f) return; try { shot = await read(f); for (const k in done) delete done[k]; make() } catch { note = t.bad_photo; draw() } };
+  box.onclick = (e) => { const b = e.target.closest('[data-t]'), k = b?.dataset.t; if (k === 'shut') box.close(); if (k === 'look') { look = +b.dataset.v; note = ''; draw() } if (k === 'book') { box.close(); book(look) } };
+  box.onchange = async (e) => { const f = e.target.files?.[0]; if (!f) return; try { shot = await read(f); note = '' } catch { note = t.bad_photo } draw() };
   box.onclose = () => box.remove(); draw(); box.showModal();
 };
-document.head.insertAdjacentHTML('beforeend', `<style>#try{box-sizing:border-box;width:min(420px,100vw);max-width:none;height:100dvh;max-height:none;margin:auto;border:0;padding:64px 24px 28px;background:#14200F;background:#101C16;color:#F4F0E4;font:500 16px/1.45 'Mona Sans','Noto Sans Arabic',system-ui,sans-serif;overflow-y:auto}#try::backdrop{background:rgba(0,0,0,.6)}#try h2{margin:0 0 10px;font-size:32px;line-height:1.1;font-weight:650}#try p{margin:0 0 18px;white-space:pre-line}#try .s{margin-top:16px;text-align:center;font-size:15px}#try .x{position:absolute;top:10px;inset-inline-end:14px;width:48px;height:48px;border:0;background:none;color:inherit;font-size:20px}#try .go,#try .alt{position:relative;overflow:hidden;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:10px;border:0;border-radius:28px;font-family:inherit;font-weight:600;font-size:17px;color:#F4F0E4;background:rgba(255,255,255,.14);text-decoration:none;cursor:pointer}#try .go{background:#DDB766;color:#14200F}#try [type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:60px}#try label:focus-within{outline:2px solid #DDB766;outline-offset:3px}#try .pic{position:relative}#try .pic img{display:block;width:100%;aspect-ratio:3/4;max-height:52dvh;object-fit:contain;border-radius:20px;background:#0A130E}#try .was{position:absolute;bottom:12px;inset-inline-end:12px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:rgba(10,19,14,.75);color:#F4F0E4;font-family:inherit;font-weight:600;font-size:15px}#try .was[aria-pressed=true]{background:#F4F0E4;color:#14200F}#try .chips{display:flex;gap:8px;overflow-x:auto;margin:14px 0}#try .chips button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(255,255,255,.12);color:inherit;font-family:inherit;font-weight:600;font-size:15px}#try .chips [aria-pressed=true]{background:#F4F0E4;color:#14200F}#try .err{min-height:22px;margin:12px 0 0;font-weight:600;color:#FFC9B8}</style>`);
+document.head.insertAdjacentHTML('beforeend', `<style>#try{box-sizing:border-box;width:min(420px,100vw);max-width:none;height:100dvh;max-height:none;margin:auto;border:0;padding:64px 24px 28px;background:#14200F;background:#101C16;color:#F4F0E4;font:500 16px/1.45 'Mona Sans','Noto Sans Arabic',system-ui,sans-serif;overflow-y:auto}#try::backdrop{background:rgba(0,0,0,.6)}#try h2{margin:0 0 10px;font-size:32px;line-height:1.1;font-weight:650}#try p{margin:0 0 18px;white-space:pre-line}#try .s{margin-top:16px;text-align:center;font-size:15px}#try .x{position:absolute;top:10px;inset-inline-end:14px;width:48px;height:48px;border:0;background:none;color:inherit;font-size:20px}#try .go,#try .alt{position:relative;overflow:hidden;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:10px;border:0;border-radius:28px;font-family:inherit;font-weight:600;font-size:17px;color:#F4F0E4;background:rgba(255,255,255,.14);text-decoration:none;cursor:pointer}#try .go{background:#DDB766;color:#14200F}#try [type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:60px}#try label:focus-within{outline:2px solid #DDB766;outline-offset:3px}#try .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}#try .two img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 38%;border-radius:18px;background:#0A130E}#try .chips{display:flex;gap:8px;overflow-x:auto;margin:14px 0}#try .chips button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(255,255,255,.12);color:inherit;font-family:inherit;font-weight:600;font-size:15px}#try .chips [aria-pressed=true]{background:#F4F0E4;color:#14200F}#try .err{min-height:22px;margin:12px 0 0;font-weight:600;color:#FFC9B8}</style>`);
 </script>
 <script>const h=React.createElement,cm=s=>Object.fromEntries(s.split(';').filter(x=>x.trim()).map(x=>{const i=x.indexOf(':');return[x.slice(0,i).trim().replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),x.slice(i+1).trim()]}));
 const get=(p,c)=>p==='true'?true:p==='false'?false:p.split('.').reduce((o,k)=>o?.[k],c);

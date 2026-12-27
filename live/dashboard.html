@@ -143,7 +143,6 @@ const DB = (() => {
   return {
     get in() { return !!ses }, get id() { return ses?.id }, login, out: () => keep(null),
     signup: async (name, tel, pass) => { await send('/functions/v1/signup', { name, tel, pass }); await login(tel, pass) },
-    tryon: async (b) => send('/functions/v1/tryon', b, await token()),
     rpc: async (n, b = {}) => send('/rest/v1/rpc/' + n, b, await token()), get: async (p) => send('/rest/v1/' + p, undefined, await token()),
     tel: (v) => { let n = latin(v).replace(/[^0-9+]/g, '').replace(/^00/, '+').replace(/^[+]?964/, ''); if (n[0] === '+') return /^[+][0-9]{8,15}$/.test(n) ? n : null; n = n.replace(/^0/, ''); return /^7[0-9]{9}$/.test(n) ? '+964' + n : /^[0-9]{7,14}$/.test(n) ? '+0' + n : null }, // trial: partners abroad use any number. No real number starts with +0, so these are easy to find later
   // money is typed whole, 25000 or 25,000 or in Arabic digits, and kept in thousands. Empty is null, 0 is free

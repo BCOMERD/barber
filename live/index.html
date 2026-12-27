@@ -88,8 +88,8 @@ button:focus-visible,.r:focus-visible+div{outline:2px solid #fff;outline-offset:
 <p style="margin: 10px 0 0; font-size: 16px; opacity: .9">{{ lookInfo }}</p>
 </div>
 <div role="group" aria-label="{{ t.aLook }}" style="display: flex; gap: 8px; margin: 18px -24px 0; padding: 0 24px; overflow-x: auto; scrollbar-width: none"><sc-for list="{{ lookChips }}" as="v" hint-placeholder-count="4"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.style }}">{{ v.name }}</button></sc-for></div>
-<button type="button" onClick="{{ toBook }}" style="{{ cta }}">{{ t.bookLook }}</button>
-<button type="button" onClick="{{ toLook }}" style="{{ cta2 }}">{{ t.skip }}</button>
+<button type="button" onClick="{{ ownPic }}" style="{{ cta }}">{{ t.ownPic }}</button>
+<button type="button" onClick="{{ toBook }}" style="{{ cta2 }}">{{ t.bookLook }}</button>
 </div>
 </sc-if>
 
@@ -430,6 +430,7 @@ const DB = (() => {
   return {
     get in() { return !!ses }, get id() { return ses?.id }, login, out: () => keep(null),
     signup: async (name, tel, pass) => { await send('/functions/v1/signup', { name, tel, pass }); await login(tel, pass) },
+    tryon: async (b) => send('/functions/v1/tryon', b, await token()),
     rpc: async (n, b = {}) => send('/rest/v1/rpc/' + n, b, await token()), get: async (p) => send('/rest/v1/' + p, undefined, await token()),
     tel: (v) => { let n = latin(v).replace(/[^0-9+]/g, '').replace(/^00/, '+').replace(/^[+]?964/, ''); if (n[0] === '+') return /^[+][0-9]{8,15}$/.test(n) ? n : null; n = n.replace(/^0/, ''); return /^7[0-9]{9}$/.test(n) ? '+964' + n : /^[0-9]{7,14}$/.test(n) ? '+0' + n : null }, // trial: partners abroad use any number. No real number starts with +0, so these are easy to find later
   // money is typed whole, 25000 or 25,000 or in Arabic digits, and kept in thousands. Empty is null, 0 is free
@@ -443,7 +444,6 @@ const DB = (() => {
 // The customer app on real data: shops, free times and this person's own bookings.
 const W1 = {
   tryFree: ['Pick my haircut', '[اختر|اختاري] قَصّتك', 'قژبڕینەکەم هەڵبژێرە', 'Şêweya xwe hilbijêre'], beforeW: ['Before', 'قبل', 'پێشوو', 'Berê'],
-  onModel: ['Shown on a model. Your own photo comes later.', 'الصورة لعارض[|ة]. صورتك أنت لاحقاً.', 'لەسەر مۆدێل پیشان دراوە. وێنەی خۆت دواتر دێت.', 'Li ser modelekê ye. Wêneyê te paşê tê.'],
   pickNear: ['Book {0}', 'حجز {0}', 'حیجزی {0}', 'Rezerva {0}'],
   aZone: ['Area', 'المنطقة', 'گەڕەک', 'Tax'], allErbil: ['All Erbil', 'كل أربيل', 'هەموو هەولێر', 'Hemû Hewlêr'], picNote: ['Illustration, not this shop', 'صورة توضيحية، ليست صورة المحل', 'وێنەی نموونەیی، وێنەی ئەم شوێنە نییە', 'Wêneyê nimûneyî ye, ne yê vê dikanê ye'], page4: ['Open their page', 'صفحة المحل', 'پەڕەی شوێنەکە', 'Rûpela dikanê'], look4: ['Name or area', 'اسم أو منطقة', 'ناو یان گەڕەک', 'Nav an tax'], none4: ['Nothing with that name.', 'لا شيء بهذا الاسم.', 'هیچ بەم ناوە نییە.', 'Bi vî navî tiştek tune.'],
   more4: ['Show more', 'عرض المزيد', 'زیاتر پیشان بدە', 'Bêtir nîşan bide'], call: ['Call', '[اتصل|اتصلي]', 'پەیوەندی', 'Telefon'], map: ['Map', 'الخريطة', 'نەخشە', 'Nexşe'], shut: ['Close', 'إغلاق', 'داخستن', 'Bigire'],
@@ -553,6 +553,43 @@ const LV = { words: W1, extra: [], booked: null, log: [], visits: 0, user: null,
   leave(app) { DB.out(); this.user = null; this.setMine([]); this.data(); app.setState({ phase: 'find', own: null, sureDel: false, jn: '', jp: '', jc: '' }) },
 };
 LV.data();
+// "Try it on my photo": pick or take a photo, choose a haircut, see it on yourself. Nothing is sent before the person ticks the box.
+Object.assign(LV.words, {
+  onModel: ['Shown on a model.', 'الصورة لعارض[|ة].', 'لەسەر مۆدێل پیشان دراوە.', 'Li ser modelekê ye.'],
+  ownPic: ['Try it on my photo', '[جرّب|جرّبي] على صورتي', 'لەسەر وێنەی خۆم تاقی بکەمەوە', 'Li ser wêneyê min biceribîne'],
+  okGoogle: ['I am 18 or over, this is my photo, and it may be sent to Google to make the picture.', 'عمري 18 أو أكثر، وهذه صورتي، وأوافق على إرسالها إلى Google لصنع الصورة.', 'تەمەنم 18 یان زیاترە، ئەمە وێنەی خۆمە، و ڕازیم بنێردرێت بۆ Google بۆ دروستکردنی وێنەکە.', 'Ez 18 salî an mezintir im, ev wêneyê min e, û dibe ku ji Google re were şandin da ku wêne were çêkirin.'],
+  keepNone: ['We do not keep your photo.', 'نحن لا نحتفظ بصورتك.', 'ئێمە وێنەکەت هەڵناگرین.', 'Em wêneyê te nagirin.'],
+  makePic: ['Show me', '[أرِني|أريني] النتيجة', 'پیشانم بدە', 'Nîşanî min bide'], tickFirst: ['Tick the box first.', '[ضع|ضعي] علامة في المربع أولاً.', 'سەرەتا خانەکە نیشان بکە.', 'Pêşî qutiyê nîşan bike.'],
+  waitPic: ['Making your picture. This can take a minute.', 'نصنع صورتك. قد يستغرق ذلك دقيقة.', 'وێنەکەت دروست دەکەین. لەوانەیە خولەکێک بخایەنێت.', 'Em wêneyê te çêdikin. Dibe ku deqeyekê bikişîne.'],
+  savePic: ['Save the picture', 'حفظ الصورة', 'وێنەکە پاشەکەوت بکە', 'Wêne tomar bike'],
+  not_ready: ['Pictures are not switched on yet. Your photo was not sent anywhere.', 'صنع الصور لم يُفعّل بعد. لم تُرسل صورتك إلى أي مكان.', 'دروستکردنی وێنە هێشتا چالاک نەکراوە. وێنەکەت بۆ هیچ شوێنێک نەنێردراوە.', 'Çêkirina wêneyan hê nehatiye vekirin. Wêneyê te neçû tu deverê.'],
+  no_tries: ['You used your 2 pictures for this week.', 'استعملت صورتيك لهذا الأسبوع.', '2 وێنەکەی ئەم هەفتەیەت بەکارهێنا.', 'Te 2 wêneyên vê hefteyê bi kar anîn.'], busy: ['Too many pictures today. Try tomorrow.', 'صور كثيرة اليوم. حاول[|ي] غداً.', 'ئەمڕۆ وێنەی زۆر دروستکرا. سبەی هەوڵ بدە.', 'Îro pir wêne çêbûn. Sibê biceribîne.'],
+  bad_photo: ['This photo does not work. Pick another.', 'هذه الصورة لا تعمل. [اختر|اختاري] غيرها.', 'ئەم وێنەیە کار ناکات. یەکێکی تر هەڵبژێرە.', 'Ev wêne nabe. Yekî din hilbijêre.'], no_face: ['We need one clear face in the photo. Pick another.', 'نحتاج وجهاً واحداً واضحاً في الصورة. [اختر|اختاري] غيرها.', 'پێویستە یەک دەموچاوی ڕوون لە وێنەکەدا بێت. یەکێکی تر هەڵبژێرە.', 'Divê di wêneyê de rûyekî zelal hebe. Yekî din hilbijêre.'],
+});
+LV.photo = function (t, dir, world, names, want, book) {
+  const box = document.createElement('dialog'), done = {}, esc = (v) => String(v).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt() + ';'); let shot = null, look = Math.max(1, want), busy = false, ok = false, note = '';
+  box.id = 'try'; box.dir = dir; box.setAttribute('aria-label', t.ownPic); document.body.append(box);
+  const file = (label, cls, cam) => `<label class="${cls}">${esc(label)}<input type="file" accept="image/*" ${cam ? 'capture="user"' : ''}></label>`;
+  const draw = () => {
+    const out = done[look];
+    box.innerHTML = `<button type="button" class="x" data-t="shut" aria-label="${esc(t.shut)}">✕</button>` + (!shot ? `<h2>${esc(t.ownPic)}</h2><p>${esc(t.photoP)}</p>${file(t.take, 'go', 1)}${file(t.choose, 'alt')}<p class="s">${esc(t.keepNone)}</p>`
+      : `<div class="pic"><img src="${out || shot}" alt="">${out ? `<button type="button" class="was" data-t="was">${esc(t.before)}</button>` : ''}</div><div class="chips">${names.map((n, i) => i ? `<button type="button" data-t="look" data-v="${i}" aria-pressed="${i === look}" ${busy ? 'disabled' : ''}>${esc(n)}</button>` : '').join('')}</div>`
+      + (busy ? `<p role="status">${esc(t.waitPic)}</p>` : out ? `<button type="button" class="go" data-t="book">${esc(t.bookLook)}</button><a class="alt" download="barber.jpg" href="${out}">${esc(t.savePic)}</a>`
+        : `<label class="ok"><input type="checkbox" ${ok ? 'checked' : ''}><span>${esc(t.okGoogle)}</span></label><button type="button" class="go" data-t="make">${esc(t.makePic)}</button>`)
+      + (busy ? '' : file(t.another, 'alt')))
+      + `<p class="err" role="alert">${esc(note)}</p>`;
+  };
+  // upright, 3 by 4, at most 768 wide: enough for the picture, light to send. Redrawing also drops the place the photo was taken
+  const read = async (f) => { const p = await createImageBitmap(f, { imageOrientation: 'from-image' }), w = Math.min(p.width, p.height * 3 / 4), h = w * 4 / 3, c = document.createElement('canvas'); c.width = Math.min(768, Math.round(w)); c.height = Math.round(c.width * 4 / 3); c.getContext('2d').drawImage(p, (p.width - w) / 2, (p.height - h) / 2, w, h, 0, 0, c.width, c.height); p.close(); return c.toDataURL('image/jpeg', 0.86) };
+  const make = async () => {
+    if (!ok) { note = t.tickFirst; return draw() } busy = true; note = ''; draw(); const at = look;
+    try { if (!(await DB.tryon({ ask: true })).left) throw Error('no_tries'); done[at] = (await DB.tryon({ world, look: at, photo: shot.split(',')[1], adult: true })).photo } catch (e) { note = LV.words[e.message] ? t[e.message] : t.failed } finally { busy = false; if (box.isConnected) draw() }
+  };
+  box.onclick = (e) => { const b = e.target.closest('[data-t]'), k = b?.dataset.t; if (k === 'shut') box.close(); if (k === 'look') { look = +b.dataset.v; note = ''; draw() } if (k === 'make') make(); if (k === 'was') { const i = box.querySelector('.pic img'), now = i.src === shot; i.src = now ? done[look] : shot; b.setAttribute('aria-pressed', !now) } if (k === 'book') { box.close(); book(look) } };
+  box.onchange = async (e) => { if (e.target.type === 'checkbox') { ok = e.target.checked; return } const f = e.target.files?.[0]; if (!f) return; try { shot = await read(f); for (const k in done) delete done[k]; note = '' } catch { note = t.bad_photo } draw() };
+  box.onclose = () => box.remove(); draw(); box.showModal();
+};
+document.head.insertAdjacentHTML('beforeend', `<style>#try{box-sizing:border-box;width:min(420px,100vw);max-width:none;height:100dvh;max-height:none;margin:auto;border:0;padding:64px 24px 28px;background:#14200F;background:#101C16;color:#F4F0E4;font:500 16px/1.45 'Mona Sans','Noto Sans Arabic',system-ui,sans-serif;overflow-y:auto}#try::backdrop{background:rgba(0,0,0,.6)}#try h2{margin:0 0 10px;font-size:32px;line-height:1.1;font-weight:650}#try p{margin:0 0 18px;white-space:pre-line}#try .s{margin-top:16px;text-align:center;font-size:15px}#try .x{position:absolute;top:10px;inset-inline-end:14px;width:48px;height:48px;border:0;background:none;color:inherit;font-size:20px}#try .go,#try .alt{position:relative;overflow:hidden;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:10px;border:0;border-radius:28px;font-family:inherit;font-weight:600;font-size:17px;color:#F4F0E4;background:rgba(255,255,255,.14);text-decoration:none;cursor:pointer}#try .go{background:#DDB766;color:#14200F}#try [type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:60px}#try label:focus-within{outline:2px solid #DDB766;outline-offset:3px}#try .pic{position:relative}#try .pic img{display:block;width:100%;aspect-ratio:3/4;max-height:52dvh;object-fit:contain;border-radius:20px;background:#0A130E}#try .was{position:absolute;bottom:12px;inset-inline-end:12px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:rgba(10,19,14,.75);color:#F4F0E4;font-family:inherit;font-weight:600;font-size:15px}#try .was[aria-pressed=true]{background:#F4F0E4;color:#14200F}#try .chips{display:flex;gap:8px;overflow-x:auto;margin:14px 0}#try .chips button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(255,255,255,.12);color:inherit;font-family:inherit;font-weight:600;font-size:15px}#try .chips [aria-pressed=true]{background:#F4F0E4;color:#14200F}#try .ok{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4}#try .ok input{flex:none;width:24px;height:24px;margin:0;accent-color:#DDB766}#try .err{min-height:22px;margin:12px 0 0;font-weight:600;color:#FFC9B8}</style>`);
 </script>
 <script>const h=React.createElement,cm=s=>Object.fromEntries(s.split(';').filter(x=>x.trim()).map(x=>{const i=x.indexOf(':');return[x.slice(0,i).trim().replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),x.slice(i+1).trim()]}));
 const get=(p,c)=>p==='true'?true:p==='false'?false:p.split('.').reduce((o,k)=>o?.[k],c);
@@ -782,7 +819,7 @@ toOpen: () => { this.setState({ peek: false }); goTo(s.from || 'open')(); },
 skipTry: goTo('home'), skipText: t.skip,
 backTry: () => this.setState({ phase: s.back || 'try' }),
 toLook: goTo('find'), lookChips: LOOKS.map((l, i) => ({ name: l[0], on: i === near, pick: () => this.go(i, 600), style: { ...small(i === near), flex: 'none', padding: '0 16px' } })),
-toBook: () => { if (near === 0) { this.go(1, 700); return; } this.go(near, 200); if (own === null) this.setState({ phase: 'find', kind: her ? 'her' : 'him', pick: near }); else sheet(own, 1, 14)(); },
+ownPic: signed(() => LV.photo(t, document.documentElement.dir === 'rtl' || li === 1 || li === 2 ? 'rtl' : 'ltr', her ? 'her' : 'him', LOOKS.map((l) => l[0]), near, (n) => { this.go(n, 200); this.setState({ phase: 'find', kind: her ? 'her' : 'him', pick: n }); })), toBook: () => { if (near === 0) { this.go(1, 700); return; } this.go(near, 200); if (own === null) this.setState({ phase: 'find', kind: her ? 'her' : 'him', pick: near }); else sheet(own, 1, 14)(); },
 peekOn: () => this.setState({ peek: true }), peekOff: () => this.setState({ peek: false }),
 lookName: LOOKS[near][0], lookInfo: LOOKS[near][1],
 nameMove: { opacity: Math.max(0, 1 - Math.abs(off) * 2.4), transform: 'translateX(' + off * -70 * x + 'px)' },
